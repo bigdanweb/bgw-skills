@@ -16,6 +16,10 @@ Walk the happy path first, then each edge case named in the plan.
 Screenshot the final state of each path, and every failure. Not every click.
 Check console and network once per path.
 
+Then walk the checks of `C:\Users\dimoi\Desktop\WORK\app-ui-guidelines.md` that
+apply to the change, at 375, 1024, 1440 and 1920px, light and dark.
+Each check's "Verificare" line says what to measure. Respect the repo `DESIGN.md` Exceptions.
+
 ## Reporting
 
 A table: path | expected | observed | pass/fail.
