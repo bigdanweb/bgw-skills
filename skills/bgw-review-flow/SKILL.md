@@ -69,8 +69,9 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    also match the audience of the file they sit in.
 8. Complexity: run `ponytail:ponytail-review` as a lens.
 9. UI, when the diff touches anything a user sees: check it against
-   `C:\Users\dimoi\Desktop\WORK\app-ui-guidelines.md` and the repo's `DESIGN.md`.
+   `~/Desktop/WORK/app-ui-guidelines.md` and the repo's `DESIGN.md`.
    Cite the rule id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not a finding.
+   Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.
    A broken rule in code the diff did not touch goes under "Out of scope".
 
 Then ask each lesson in ~/.claude/bgw/lessons.md tagged `general` or with this
