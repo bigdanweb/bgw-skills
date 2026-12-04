@@ -36,6 +36,9 @@ analysis file, or says there is none, for Escapes.
 
 Someone else's PR: run /bgw-pr-brief first for purpose and reading order.
 Read the CI status, read-only (`gh pr checks`). A red run is a blocker.
+Read what other reviewers already left (`gh api repos/<owner>/<repo>/pulls/<n>/reviews`
+and `.../comments`). Each comment is a claim to check, not a finding to copy.
+Write in the analysis file which ones hold and which do not, with evidence.
 
 Then run /bgw-analysis-flow with the diff as the problem. Its analysis file is
 ~/.claude/analyses/<repo>/<target>.md, target being `pr-<n>` or the branch name.
@@ -50,7 +53,13 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    passes, unchanged lines included: validator, rule, stored row, converter,
    audit, response. Each layer must see the same value. Accepted by one
    layer and dropped or changed by the next is a finding.
+   For each write the diff adds, list every other write in the same operation,
+   unchanged lines included, and the connection and transaction each one uses.
+   Writes meant to commit or roll back together that do not is a finding.
 2. Contracts and types: callers and consumers still hold.
+   When the diff makes a field mandatory or rejects a request it used to accept,
+   find each client that calls it, other repos included, and check that it
+   already sends what is now required. If one does not, state the deploy order.
 3. Security and personal data: input, auth, secrets, what reaches logs.
 4. Errors and edge cases: empty, null, failure, concurrency, retries.
 5. Tests: they exist, and they fail if the logic breaks. Tests that do not
@@ -64,6 +73,12 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    Cite the rule id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not a finding.
    A broken rule in code the diff did not touch goes under "Out of scope".
 
+Then ask each lesson in ~/.claude/bgw/lessons.md tagged `general` or with this
+repo's tag (its `<repo>` folder under ~/.claude/analyses/) against the diff.
+Write one line per lesson in the analysis file, in the /bgw-task-flow 2b format:
+`- lesson (<source>): <finding id> - <why>`, `does not apply - <why>`, or
+`not asked - <why>`. Missing or empty file: say so in the analysis file.
+
 A finding belongs in the review only if the diff causes it, even when it shows
 up in another file. Everything else goes under "Out of scope".
 
@@ -76,6 +91,10 @@ A finding below its bar drops one severity, or becomes a question.
 When the code fact is `read` or `verified` and only its consequence is
 `assumed`, it stays a finding at the fact's bar. The consequence becomes
 its question. Do not turn the whole finding into a question.
+A "checked, fine" claim that a verdict, a closed question, or a retraction rests
+on needs the `warning` bar: `read` with file:line for each path it covers. A
+claim over several paths (create, update, delete) cites each one. Below that
+bar it stays an open question.
 
 Each finding: id (B1, W1, N1 by severity; on re-review, continue the numbering),
 severity, label, file:line, problem, why it matters, suggested fix as code plus
@@ -105,6 +124,8 @@ In chat, short:
 - Each finding in one line, with its label.
 - Questions for the author, or for me on my own code.
 - Out of scope leads, one line each.
+- Overlap with other reviewers: each finding one of them already raised, with
+  their thread, and each of their claims that did not hold.
 - Escapes, on my own code: each with its proposed lesson and tag, the "seen,
   not applied" items, and any skipped or `## Plan`-only line.
   On re-review: "Escapes: n/a on re-review".
@@ -123,6 +144,8 @@ Someone else's PR, after my yes:
 - Stage a pending review: inline comments on anchorable lines, the rest and the
   summary in the body. Omit the event, so it stays a draft. I submit it.
 - Follow the repo's comment format where it has one.
+- A finding another reviewer already raised is not repeated. Propose a reply on
+  their thread instead, with only what we add.
 
 My own code: nothing leaves the machine. The findings stay in the file and chat.
 No code is changed. I write the fixes, or ask for one explicitly through /bgw-task-flow.

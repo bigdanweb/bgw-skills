@@ -101,19 +101,24 @@ your own changes, and re-reviews after fixes.
    branch, `staged`, or `commit`. Code written in the same session is reviewed
    by a fresh sub-agent.
 2. Orient and analyse: `bgw-pr-brief` for someone else's PR, CI status read with
-   `gh pr checks` (red is a blocker), then `bgw-analysis-flow` with the diff as
-   the problem.
+   `gh pr checks` (red is a blocker), other reviewers' comments read as claims
+   to check, then `bgw-analysis-flow` with the diff as the problem.
 3. Findings: eight criteria, with `ponytail:ponytail-review` for complexity. A
    finding counts only if the diff causes it. Evidence bar: a `blocker` needs
    `verified`, a `warning` needs `read` with the exact path, an `assumed` becomes
    a question for the author. Each finding comes with a suggested fix.
+   A "checked, fine" claim that a verdict rests on needs `read` with file:line
+   for every path it covers. Each lesson in `~/.claude/bgw/lessons.md` is asked
+   against the diff.
    On your own code, a `blocker` or `warning` that neither the plan nor its
    challenge foresaw is an escape, and gets a proposed lesson: the question that
    would have caught it at planning.
-4. Checkpoint: severity counts, findings, questions, out-of-scope leads, escapes,
-   lessons to delete, and a recommended verdict. Then it stops.
+4. Checkpoint: severity counts, findings, questions, out-of-scope leads, overlap
+   with other reviewers, escapes, lessons to delete, and a recommended verdict.
+   Then it stops.
 5. Deliver: for someone else's PR, after your yes, a pending review that you
-   submit yourself. For your own code, nothing leaves the machine and no code
+   submit yourself. A finding another reviewer already raised becomes a reply
+   on their thread, not a new comment. For your own code, nothing leaves the machine and no code
    is changed; lessons you approved are appended to `~/.claude/bgw/lessons.md`,
    and lessons you approved for deletion are removed.
 
@@ -122,9 +127,10 @@ committed code, then reviews only the new diff.
 
 `~/.claude/bgw/lessons.md` stays local and is not in this repository. Each line is
 one question, tagged `general` or with the repo's folder name under
-`~/.claude/analyses/`. `bgw-task-flow` reads it in 2b.
+`~/.claude/analyses/`. `bgw-task-flow` reads it in 2b, and `bgw-review-flow` in
+phase 3.
 
-2b writes one line per lesson per challenge round: `- lesson (<source>): ` followed
+2b and review-flow phase 3 write one line per lesson per round: `- lesson (<source>): ` followed
 by a finding id, `does not apply`, or `not asked`. [`scripts/lesson-stats.sh`](scripts/lesson-stats.sh)
 counts those lines; a lesson asked 10 times since its last finding is marked `DELETE?`,
 and `bgw-review-flow` proposes deleting it at the checkpoint.
