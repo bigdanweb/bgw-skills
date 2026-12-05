@@ -131,6 +131,9 @@ your own changes, and re-reviews after fixes.
    finding counts only if the diff causes it. Evidence bar: a `blocker` needs
    `verified`, a `warning` needs `read` with the exact path, an `assumed` becomes
    a question for the author. Each finding comes with a suggested fix.
+   The one or two facts a "fine" verdict rests on may be proven by a probe, in a
+   temporary worktree at the reviewed head, never in your checkout. Same-repo
+   branches only, never a fork; tests run unchanged first; local or dev only.
    A "checked, fine" claim that a verdict rests on needs `read` with file:line
    for every path it covers. Each lesson in `~/.claude/bgw/lessons.md` is asked
    against the diff.

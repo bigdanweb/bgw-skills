@@ -7,7 +7,8 @@ description: Structured code review - orient, analyse what the diff touches, gra
 
 Read around the diff, report only on the diff.
 Runs in phases. Stop and wait for confirmation between every phase.
-Never touches the code under review, and never posts anything without my yes.
+Never changes the code under review: probes run only in a temporary worktree.
+Never posts anything without my yes.
 
 ## Repo rules win
 
@@ -97,6 +98,22 @@ on needs the `warning` bar: `read` with file:line for each path it covers. A
 claim over several paths (create, update, delete) cites each one. Below that
 bar it stays an open question.
 
+The one or two facts a "fine" verdict rests on may be proven by running them,
+when that is cheap: a test, a small script, a read-only query on local or dev.
+Never on staging or production. A probe that ran is `verified`: name the command
+and what it showed. Not run: the fact stays `read`, and the checkpoint says so.
+- Only in a temporary worktree in the scratchpad, at the reviewed head: fetch
+  the full head SHA, then `git worktree add --detach <path> <head SHA>`. Run `git worktree list` at the
+  start and at the end. Remove only the worktree this review added.
+- Someone else's PR: only from a branch in the same repo. A PR from a fork is
+  untrusted code: no probes.
+- `staged`, or any diff that is not committed: the worktree starts at `HEAD`.
+  Apply the same diff in it (`git diff --cached | git -C <path> apply`) and say
+  so. The apply fails: no probes.
+- First run the tests the probe relies on, unchanged. Red or not runnable (a
+  secret the worktree lacks): no probe on them; say so.
+- The worktree cannot be created: no probes.
+
 Each finding: id (B1, W1, N1 by severity; on re-review, continue the numbering),
 severity, label, file:line, problem, why it matters, suggested fix as code plus
 a short explanation. Write them all to the analysis file.
@@ -168,7 +185,8 @@ Recommend approve only when every earlier finding is closed.
 
 ## Never
 
-- Edit, stage, or commit the code under review.
+- Edit, stage, or commit the code under review. Probes change only the
+  temporary worktree.
 - Submit a review, or post anything, without my yes.
 - Write or delete a lesson in ~/.claude/bgw/lessons.md without my yes.
 - Copy tokens, identity numbers, salary, or bank details into comments, chat, or the file.
