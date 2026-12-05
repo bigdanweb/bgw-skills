@@ -77,7 +77,11 @@ between every phase and every step.
    `HEAD` and the tree id it ran on; a result on an older tree id is run again.
    A step that changes an endpoint is also driven live through the repo's verify
    profile, then cleaned up; without a working profile it is "not verified live".
-5. Summarise: `## Summary` in the analysis file, and `docs/<task-name>.md` too when
+5. Summarise: starts with "Before the PR": E2E once on the final code, logged in
+   the analysis file with `HEAD` and the tree id, and every saved spec run again.
+   A red E2E in the touched area sends the task back to phases 3 and 4. E2E runs
+   again before the PR only if code (not docs) changed since the logged run.
+   Then `## Summary` in the analysis file, and `docs/<task-name>.md` too when
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
 

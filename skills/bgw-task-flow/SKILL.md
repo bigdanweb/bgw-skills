@@ -134,8 +134,9 @@ read back), Cleanup. A live call is not E2E.
   Cleanup leaves a port busy or data changed: name what failed. The step is
   "not verified live"; the flow goes on.
 A text-only change with no suite: write its checks as a spec for
-`<this skill's folder>/../../scripts/check-text.sh` and run it. `=1` for the new
-wording, `=0` for the wording it replaces.
+`<this skill's folder>/../../scripts/check-text.sh`, save it as
+~/.claude/analyses/<repo>/specs/<task>/step-<n>.spec, and run it. `=1` for the
+new wording, `=0` for the wording it replaces.
 Review your own diff for structure, security, scalability, dead code.
 Confirm the step matches what phase 2 said it would do, and that each table row
 the step names behaves as the table says.
@@ -148,6 +149,25 @@ before calling the step done.
 If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
 ## 5. Summarize (once)
+
+### Before the PR
+
+Runs first, on the final code, before the summary is written.
+- Run E2E once. Log one line in the analysis file under `## E2E log`, never in
+  docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that.
+- Red in an area the task touched: back to phases 3 and 4 with a fix step, then
+  phase 5 starts again here. The summary is written once, after a green run.
+- Red only in areas the task did not touch: report and stop.
+- Cannot run (environment, access): log "E2E not run" and why. The PR is not
+  called ready.
+- Run every spec in ~/.claude/analyses/<repo>/specs/<task>/ again. One fails:
+  name the step whose text broke it. Fix the text, or, if that step meant the
+  change, update the spec and say so.
+- Right before the PR is opened, compare the logged tree id with the current one:
+  `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E and the
+  specs again, and log a new line; the summary stays. Empty: no new run.
+
+### Summary
 
 Write the summary into the analysis file as `## Summary`. If the repo already
 has a docs/ folder, also write it as docs/<task-name>.md. Aim it at both a
