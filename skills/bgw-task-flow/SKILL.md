@@ -181,3 +181,14 @@ future developer and a future Claude session with no context:
 - Open challenge items: warnings and questions from `## Challenge` still open.
 
 Concise throughout. No detail unless asked.
+
+### After the PR is opened
+
+Some lesson scripts can only check a PR, so they run now. Take each lesson in
+`~/.claude/bgw/lessons.md` marked `[enforced by <name>.sh]` and tagged `general`
+or with this repo's tag. Run `<this skill's folder>/../../scripts/<name>.sh`.
+Write one line per lesson in the analysis file under `## After the PR`, in the
+2b form:
+- exit 0: `does not apply - <name>.sh passed`.
+- exit 1: a finding, `B1`, `B2`... Tell me before the PR is called ready.
+- exit 2, or no such script: `not asked - <why>`.

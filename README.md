@@ -84,6 +84,7 @@ between every phase and every step.
    Then `## Summary` in the analysis file, and `docs/<task-name>.md` too when
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
+   Once the PR is open, lesson scripts that check a PR run and log their lesson lines.
 
 ### bgw-debug-flow
 
