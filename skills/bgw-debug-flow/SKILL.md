@@ -7,7 +7,8 @@ description: Structured debugging workflow - reproduce, hypothesise, prove the c
 
 Phases 1 to 3 run once, until the cause is proven.
 Phase 4 loops, once per step from the phase 3 fix plan.
-Phase 5 runs once at the end, over the final diff.
+Phase 5 runs at the end, over the final diff. A red E2E in the touched area
+sends the bug back to phase 4; the summary is still written once.
 Stop and wait for confirmation between every phase and every loop.
 No fix before the cause is proven in phase 3.
 
@@ -68,10 +69,12 @@ Output, plain language, no code:
 
 Write the regression test first. Run it. It must fail, for the reason from phase 3.
 Smallest diff that fixes the cause. Match the patterns already in those files.
-Run the test again: it passes. Run the suite.
+Run the test again: it passes. Run the suite: everything except E2E. E2E does
+not run here; it runs once, before the PR, in phase 5.
 Run the phase 1 loop again, on the same surface: the same command, endpoint, or
 browser path. Quote its output from before the fix and after: it failed, now it
-passes. Inconclusive, or a pass on another surface, is not a pass.
+passes. Inconclusive, or a pass on another surface, is not a pass. A loop that
+is an E2E test runs again in phase 5 instead.
 Break each condition the fix adds (filter, join key, bound, validation) once:
 - First run the tests that cover it unchanged. Red or not runnable: no mutation
   on them; say so.
@@ -93,6 +96,22 @@ before calling the step done.
 If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
 ## 5. Summarize (once)
+
+### Before the PR
+
+Runs first, on the final code, before the summary is written.
+- Run E2E once. Log one line in the analysis file under `## E2E log`, never in
+  docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that.
+- Red in an area the fix touched: back to phase 4 with a fix step, then phase 5
+  starts again here. The summary is written once, after a green run.
+- Red only in areas the fix did not touch: report and stop.
+- Cannot run (environment, access): log "E2E not run" and why. The PR is not
+  called ready.
+- Right before the PR is opened, compare the logged tree id with the current one:
+  `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E again
+  and log a new line; the summary stays. Empty: no new run.
+
+### Summary
 
 Write the summary into the analysis file as `## Summary`. If the repo already
 has a docs/ folder, also write it as docs/<bug-name>.md. Aim it at both a

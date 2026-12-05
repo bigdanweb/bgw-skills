@@ -106,7 +106,9 @@ No fix before the cause is proven.
    loop runs again on the same surface and must go from fail to pass. Each
    condition the fix adds is broken once, as in `bgw-task-flow`. Each result names
    `HEAD` and the tree id it ran on.
-5. Summarise: `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
+5. Summarise: starts with "Before the PR", as in `bgw-task-flow`: E2E once on the
+   final code, logged with `HEAD` and the tree id; the suite in phase 4 never runs
+   E2E. Then `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
    the repo already has a `docs/` folder. Symptom, cause, fix, why it was missed,
    and a diagram of the failing path before and after.
 
