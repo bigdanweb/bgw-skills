@@ -87,6 +87,9 @@ between every phase and every step.
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
    Once the PR is open, lesson scripts that check a PR run and log their lesson lines.
+   A script that exits 1 only because checks on the head have not finished is held
+   as pending: the PR is not called ready until it runs again, after you say CI has
+   finished.
 
 ### bgw-debug-flow
 
@@ -194,10 +197,10 @@ one per line, for example `build` and `e2e`. Use the `name` field of
 `gh pr checks <n> --json name`; the terminal table adds the workflow and event.
 `gh pr checks` keeps the newest run of each check. A named check must be on the head with
 state `SUCCESS`; any other check passes as `SUCCESS`, `SKIPPED` or `NEUTRAL`, and a check
-still running is a finding. A run started with `gh workflow run` is not seen: re-run from
-the PR's Checks tab instead. Every outcome lists the head's checks. Exit 2 when the
-argument is not a number, `gh` fails, or the repository has no names file; the lesson is
-then not asked there.
+still running is a finding (the flows hold that run as pending until CI finishes). A run
+started with `gh workflow run` is not seen: re-run from the PR's Checks tab instead. Every
+outcome lists the head's checks. Exit 2 when the argument is not a number, `gh` fails, or
+the repository has no names file; the lesson is then not asked there.
 
 ### bgw-improve-flow
 
