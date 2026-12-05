@@ -166,6 +166,7 @@ A fresh sub-agent runs /bgw-review-flow, with the changed skill, on that case:
 - Review it as someone else's PR, from the local diff only: no /bgw-pr-brief, no
   `gh` call, no other reviewers' comments, no earlier analyses, no re-review, no
   blind pass. Its lessons.md leaves out the lessons written from that miss.
+  Threads and the spec check are then n/a, so a miss in either cannot be replayed.
 - It writes to ~/.claude/bgw/replays/, never ~/.claude/analyses/, so lesson-stats
   does not count it. It stops at the checkpoint and posts nothing.
 - Caught: the missed case is at the checkpoint as a finding or a question, with

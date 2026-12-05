@@ -31,7 +31,8 @@ Re-review: an analysis file for this target already exists. Go to "Re-review".
 
 Code written in this session: run phases 2 and 3 in a fresh sub-agent,
 so the author does not grade its own work. Its brief names this skill's folder,
-for the scripts, and the task's analysis file, or says there is none, for Escapes.
+for the scripts; the task's analysis file, or says there is none, for Escapes; the
+PR, or "no PR"; and the ticket text the main session read or I pasted, for the spec check.
 
 ## 2. Orient and analyse
 
@@ -66,6 +67,18 @@ My own threads (`[mine]`) go through the same steps. On my branch, when the loca
 is not the PR's head, say so at the checkpoint; the labels use the PR's head.
 Identity numbers, salary and bank details from comments never reach the file or chat;
 mark each cut, for example `[CPR removed]`.
+
+Read the ticket for the spec check. Its key comes from the head branch, then the PR
+title, then the body (`[A-Z][A-Z0-9]+-\d+`). A key found only in the body may be a mere
+mention: read its sentence before taking it. Several keys in the branch or title: the
+spec is all of them. No key: `Spec: skipped, no ticket key`; never rebuild a spec from
+the title. Through the Atlassian tool, read the description, every comment, and the
+parent or epic when the ticket is thin; also the PR body, for scope the author declared.
+No tool or no access: `Spec: skipped, Jira not reachable` (or the error), and ask me to
+paste the ticket or to authenticate with /mcp. Pasted text is `told`. Write the sources
+read under `## Spec` in the analysis file, with how many ticket comments came back
+against the ticket's total; any missing is a source not read.
+In a replay: `Spec: n/a in a replay`.
 
 Then run /bgw-analysis-flow with the diff as the problem. Its analysis file is
 ~/.claude/analyses/<repo>/<target>.md, target being `pr-<n>` or the branch name.
@@ -177,12 +190,29 @@ a short explanation. Write them all to the analysis file.
 Then compare each finding with every `[mine]` comment from phase 2. A finding that
 reverses one of them is stated as a change of mind, with the new evidence, or dropped.
 
+### Spec check
+
+Judge the diff against the ticket from phase 2, in its own section. Four kinds only:
+`missing` (asked, not built), `partial` (built for the stated case, not for another
+case the requirement covers), `unasked` (built, not asked), `wrong` (looks built, does
+not satisfy the requirement). Each quotes the requirement exactly, with its source;
+identity numbers, salary and bank details are cut and marked, for example `[CPR removed]`.
+Judge the PR against its own ticket, not the whole epic. A mechanical sweep the ticket
+asks for is not `unasked`; `unasked` is usually a nit, higher when it widens a shared path.
+A vague or contradictory ticket is a spec gap: a question for me, never a finding
+against the author. Same evidence bar and ids as the other findings, ordered only
+within this section, never ranked against the code findings.
+On my own code, once the code findings are written, read the task's plan as a source
+too: the last `## Plan` and the `told` decisions, not the facts or `## Challenge`.
+When I paste the ticket at the checkpoint, run this section then (on my own code,
+through `SendMessage` to the same sub-agent), and stop at a short checkpoint for Spec only.
+
 ### Blind pass (not on re-review)
 
 By decision, the main session starts one more fresh sub-agent, alongside phases
 2 and 3. It gets only the diff and the change's intent (PR title and body, or the
 task's goal in a sentence or two): not our analysis, not other reviewers'
-comments. Its brief: "break this change". It returns findings with file:line.
+comments, not the ticket. Its brief: "break this change". It returns findings with file:line.
 
 Each of its findings is checked again on the code before it counts: by the review
 sub-agent when the code was written in this session (send it the findings with
@@ -219,6 +249,8 @@ In chat, short:
 - Threads: each thread's label with its link, the bot claims that did not hold
   with their reason, and a local HEAD that is not the PR's head. Or `n/a, no PR`,
   `n/a in a replay`, or `not read` with the output.
+- Spec: the ticket key and sources read, the spec findings, and the spec gaps as
+  questions for me. Or why it was skipped. Never left out.
 - Blind pass: the findings it added, and the Dropped list with reasons. No
   result: "Blind pass: no result". On re-review: "Blind pass: n/a on re-review".
 - Escapes, on my own code: each with its proposed lesson and tag, the "seen,
@@ -242,6 +274,7 @@ Someone else's PR, after my yes:
 - Follow the repo's comment format where it has one.
 - A finding another reviewer already raised is not repeated. Propose a reply on
   their thread instead, with only what we add.
+- A `missing` spec finding goes in the body: it has no line. Spec gaps never go on the PR.
 
 My own code: nothing leaves the machine. The findings stay in the file and chat.
 No code is changed. I write the fixes, or ask for one explicitly through /bgw-task-flow.
@@ -265,6 +298,9 @@ For each earlier finding, check the fix in the committed code, not the author's
 claim: `fixed`, `declined-accepted`, `declined-held`, or `still open`, with evidence.
 Run review-threads.sh again. A `[mine]` thread that is an earlier finding takes that
 finding's status, matched by file and text, not by line.
+The spec check runs again over the whole PR. A spec finding found again keeps its id
+and takes a status. Without Jira, reuse the pasted text from `## Spec` and say so; ask
+again only if I say the ticket changed.
 Then run phases 3 to 5 on the new diff only, without Escapes and without the
 blind pass: what changed since the last review.
 Recommend approve only when every earlier finding is closed.
