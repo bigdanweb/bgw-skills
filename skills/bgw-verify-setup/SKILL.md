@@ -67,6 +67,10 @@ README.md has these sections, each from what phase 1 found, no placeholders:
 - **Doctor:** after Launch, changes nothing the app uses. The process in
   `launch.pid` is alive, its command line names this checkout, it or a process
   it started owns the profile's ports, and auth works, without printing a token.
+  An orchestrator can leave the tree and watch the launcher instead (Aspire's
+  `dcp.exe --monitor <AppHost PID>`): it counts as started by the launcher, its
+  PIDs go to `run/`, and Cleanup stops any that outlive the launcher, by PID.
+  Containers the run starts are recorded by id and removed by id.
   It lists the uncommitted files on the Launch path, because the run uses them,
   and keeps the tree id from `bash <this skill's folder>/../../scripts/tree-id.sh`
   in `run/`, taken before Drive writes any data.
