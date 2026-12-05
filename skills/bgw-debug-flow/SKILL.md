@@ -74,7 +74,8 @@ not run here; it runs once, before the PR, in phase 5.
 Run the phase 1 loop again, on the same surface: the same command, endpoint, or
 browser path. Quote its output from before the fix and after: it failed, now it
 passes. Inconclusive, or a pass on another surface, is not a pass. A loop that
-is an E2E test runs again in phase 5 instead.
+is an E2E test runs again in phase 5 instead. A live loop follows the phase 1
+rules, Cleanup included.
 Break each condition the fix adds (filter, join key, bound, validation) once:
 - First run the tests that cover it unchanged. Red or not runnable: no mutation
   on them; say so.
