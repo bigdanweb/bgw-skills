@@ -130,10 +130,17 @@ your own changes, and re-reviews after fixes.
    branch, `staged`, or `commit`. Code written in the same session is reviewed
    by a fresh sub-agent.
 2. Orient and analyse: `bgw-pr-brief` for someone else's PR, CI status read with
-   `gh pr checks` (red is a blocker), other reviewers' comments read as claims
-   to check, then `bgw-analysis-flow` with the diff as the problem.
+   `gh pr checks` (red is a blocker), then `bgw-analysis-flow` with the diff as the problem.
+   When the target has a PR, `scripts/review-threads.sh` reads every review comment.
+   Each one from another reviewer is a claim, checked on the commit it was written on;
+   each thread is then labelled at the PR's head (`fixed`, `declined-accepted`,
+   `declined-held`, `still open`, `no claim`). "Resolved" is a click, not evidence.
+   The PR's ticket is read for the spec check: its description, every comment, and the
+   parent when the ticket is thin. Without Jira access it is skipped, and says so.
 3. Findings: eight criteria, with `ponytail:ponytail-review` for complexity. A
-   finding counts only if the diff causes it. Evidence bar: a `blocker` needs
+   finding counts only if the diff causes it; `scripts/diff-gate.sh` says whether
+   its line is one the diff changed, and anything else is checked again, never
+   dropped by the script. Evidence bar: a `blocker` needs
    `verified`, a `warning` needs `read` with the exact path, an `assumed` becomes
    a question for the author. Each finding comes with a suggested fix.
    The one or two facts a "fine" verdict rests on may be proven by a probe, in a
@@ -151,12 +158,18 @@ your own changes, and re-reviews after fixes.
    A blind pass runs alongside, except on re-review: a fresh sub-agent that sees
    only the diff and its intent tries to break the change. Its findings are
    checked again before they count; the rest go on a Dropped list with the reason.
+   The spec check judges the diff against its ticket in its own section, never
+   ranked against the code findings: `missing`, `partial`, `unasked` or `wrong`,
+   each with the requirement quoted exactly. A vague ticket is a question for you,
+   never a finding against the author.
 4. Checkpoint: severity counts, findings, questions, out-of-scope leads, overlap
-   with other reviewers, blind pass and Dropped list, escapes, lessons to delete,
-   and a recommended verdict.
+   with other reviewers, threads, spec, blind pass and Dropped list, escapes,
+   lessons to delete, and a recommended verdict.
    Then it stops.
 5. Deliver: for someone else's PR, after your yes, a pending review that you
-   submit yourself. A finding another reviewer already raised becomes a reply
+   submit yourself. If the head moved since the review, it stops and reviews the
+   new head first. Every inline anchor goes through `scripts/diff-gate.sh` before
+   the review is created. A finding another reviewer already raised becomes a reply
    on their thread, not a new comment. For your own code, nothing leaves the machine and no code
    is changed; lessons you approved are appended to `~/.claude/bgw/lessons.md`,
    and lessons you approved for deletion are removed.
@@ -201,6 +214,26 @@ still running is a finding (the flows hold that run as pending until CI finishes
 started with `gh workflow run` is not seen: re-run from the PR's Checks tab instead. Every
 outcome lists the head's checks. Exit 2 when the argument is not a number, `gh` fails, or
 the repository has no names file; the lesson is then not asked there.
+
+[`scripts/review-threads.sh`](scripts/review-threads.sh) `<PR URL | owner/repo#number>` prints
+every review comment on a PR, for review-flow phase 2: each review thread (open or resolved,
+outdated, path and line, permalink) with all its comments, then the review bodies and the
+Conversation tab's comments. Each comment shows its author, `[bot]`, `[mine]` (the `gh` user),
+`[pending]` (a review not yet submitted) and the commit it was written on. It pages through
+everything; a thread with more than 100 comments gets a `WARNING` line. The first line is the
+PR's URL. A bare number is refused, because `gh` would read that number's PR in the current
+folder's repository. Exit 2 when the argument is wrong, `gh` fails, or its output is
+unexpected; 127 when `gh` or `awk` is missing.
+
+[`scripts/diff-gate.sh`](scripts/diff-gate.sh) `<diff-file> <anchor>...` says, for each anchor
+(`path:line`, `path:start-end`, either with `:LEFT` for a deleted line), whether the diff changed
+that line and whether GitHub can anchor an inline comment there: `changed`, `context` (inside a
+hunk, unchanged), `outside` (with the nearest hunk), or `no-file` (a renamed file names its new
+path). Each anchor that can be anchored also prints a `payload` line with `path`, `line`, `side`,
+and `start_line` and `start_side` for a range, to build the review's `comments[]` from.
+Review-flow uses it to place findings in phase 3 and to check every inline comment before the
+pending review in phase 5. Exit 1 when an anchor cannot be anchored; 2 when it could not run
+(no anchors, unreadable or empty diff, malformed anchor); 127 when `awk` is missing.
 
 ### bgw-improve-flow
 
@@ -356,3 +389,9 @@ repository changes it in Claude Code at once. It copies
 to `~/.claude/bgw-backup-<timestamp>` first.
 
 `CLAUDE.md` is a copy, not a link: edit it in the repository and run the script again.
+
+## Credits
+
+Some ideas are adapted from [mattpocock/skills](https://github.com/mattpocock/skills),
+[cursor/plugins](https://github.com/cursor/plugins) (`pstack`) and a colleague's review
+skills. The text and scripts here are written for this repository.
