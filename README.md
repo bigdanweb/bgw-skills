@@ -94,7 +94,8 @@ Reproduce, hypothesise, prove the cause, fix with a regression test, summarise.
 No fix before the cause is proven.
 
 1. Reproduce: runs `bgw-analysis-flow`, then builds a loop that shows the bug on
-   demand. Stops if it cannot reproduce, instead of guessing.
+   demand. Stops if it cannot reproduce, instead of guessing. For an endpoint bug
+   the loop may drive the app live through the repo's verify profile, then clean up.
 2. Hypothesise: two to four ranked causes, each with a check that rules it out.
    One change at a time.
 3. Prove the cause: you can switch the bug on and off through it.

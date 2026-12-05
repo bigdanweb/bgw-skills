@@ -19,6 +19,16 @@ Phases 2 and 3 start from the analysis file it wrote.
 Collect the exact symptom: error text, stack, URL or command, environment, time.
 Build a loop that shows the bug on demand: a failing test, a script, a command,
 or a browser path. Make it as small and fast as you can.
+The loop may drive the app live, locally, when the bug is in an endpoint and the
+analysis file names a verify profile. Only for this loop. Follow the profile's
+sections in order: Launch, Doctor, Drive, Evidence (the response, and the stored
+value read back), Cleanup.
+- Never drive an instance you did not start. Launch finds the profile's ports
+  busy: no drive.
+- Cleanup runs before the checkpoint, and after any failure. It stops only the
+  process tree it started, never by name, then checks the ports are free and the
+  data is as before.
+- No profile, or a part fails: name what failed, and build the loop another way.
 Find what differs between where it breaks and where it works:
 environment, versions, data, user, feature flags.
 Cannot reproduce: say so, list what you tried, and stop. Do not guess a fix.
