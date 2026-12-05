@@ -167,7 +167,8 @@ phase 3.
 2b and review-flow phase 3 write one line per lesson per round: `- lesson (<source>): ` followed
 by a finding id, `does not apply`, or `not asked`. [`scripts/lesson-stats.sh`](scripts/lesson-stats.sh)
 counts those lines; a lesson asked 10 times since its last finding is marked `DELETE?`,
-and `bgw-review-flow` proposes deleting it at the checkpoint.
+and `bgw-review-flow` proposes deleting it at the checkpoint. Only a finding id (B1, W2,
+N3, C4, R5) counts as a hit; any other status, such as `Q1`, counts as asked.
 
 ### bgw-improve-flow
 

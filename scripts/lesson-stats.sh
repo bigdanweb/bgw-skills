@@ -10,6 +10,8 @@
 #   - lesson (<source>): not asked - <why>
 # <source> is the lesson's parenthesis in lessons.md. Analysis files are read oldest
 # first by modification time, lines in file order. "not asked" is not counted.
+# Only a finding id (B1, W2, N3, C4, R5) is a hit. Any other status, such as
+# "does not apply" or a question id like Q1, counts as asked without a hit.
 
 lessons=${1:-$HOME/.claude/bgw/lessons.md}
 dir=${2:-$HOME/.claude/analyses}
@@ -37,8 +39,8 @@ while IFS= read -r raw || [ -n "$raw" ]; do
       status=${hit#"$key"}
       case $status in
         'not asked'*) ;;
-        'does not apply'*) asked=$((asked + 1)); since=$((since + 1)) ;;
-        *) asked=$((asked + 1)); hits=$((hits + 1)); since=0 ;;
+        [BWNCR][0-9]*) asked=$((asked + 1)); hits=$((hits + 1)); since=0 ;;
+        *) asked=$((asked + 1)); since=$((since + 1)) ;;
       esac
     done < <(tr -d '\r' < "$f" | grep -F -- "$key")
   done
