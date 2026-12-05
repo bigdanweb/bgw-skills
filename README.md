@@ -66,8 +66,9 @@ between every phase and every step.
    analysis, the repo's rules, and `~/.claude/bgw/lessons.md`. A `blocker` is a
    contradiction with both sides cited, a probe on the existing system, a silent
    behaviour with no stated reason, a missing dependencies table, or the answer a
-   lesson warns against. At
-   most two rounds; the second only if the design changed. Run without stops,
+   lesson warns against. A lesson enforced by a script is still asked here; its
+   script runs once the PR is open. At most two rounds; the second only if the
+   design changed. Run without stops,
    it applies blockers itself and leaves the rest for the summary.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
 4. Verify, per step: run the suite (never E2E here), review the diff, say what was

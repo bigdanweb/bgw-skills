@@ -61,7 +61,9 @@ It looks for:
   analysis, plan vs itself, and two claims in the analysis that disagree.
 - Failure paths missing from the dependencies table.
 - Each lesson tagged `general` or with this repo's tag, asked against this
-  plan. A lesson that does not apply to this plan is not a finding.
+  plan. A lesson that does not apply to this plan is not a finding. A lesson
+  marked `[enforced by <name>.sh]` is asked too: its script needs code or a PR,
+  which do not exist yet. The script runs after the PR is opened (phase 5).
 - Steps that cannot be verified on their own.
 
 Evidence bar. No new code exists yet, so nothing new can be run:
@@ -215,9 +217,9 @@ Concise throughout. No detail unless asked.
 
 Some lesson scripts can only check a PR, so they run now. Take each lesson in
 `~/.claude/bgw/lessons.md` marked `[enforced by <name>.sh]` and tagged `general`
-or with this repo's tag. Run `<this skill's folder>/../../scripts/<name>.sh`.
-Write one line per lesson in the analysis file under `## After the PR`, in the
-2b form:
+or with this repo's tag. From the repo, run
+`<this skill's folder>/../../scripts/<name>.sh <PR number>`. Write one line per
+lesson in the analysis file under `## After the PR`, in the 2b form:
 - exit 0: `does not apply - <name>.sh passed`.
 - exit 1: a finding, `B1`, `B2`... Tell me before the PR is called ready.
 - exit 2, or no such script: `not asked - <why>`.
