@@ -179,6 +179,14 @@ PR. Exit 0: passed. Exit 1: a finding, its output the evidence. Exit 2: could no
 (for example, the PR does not exist yet). `bgw-review-flow` runs it in phase 3 and
 proposes new scripts at Deliver; writing one is a separate `bgw-task-flow` task.
 
+[`scripts/pr-investment-label.sh`](scripts/pr-investment-label.sh) `<PR number>` checks the
+lesson on investment labels: the PR has exactly one label whose name starts
+with `investment/`, case-sensitive, the rule of the org-wide `check-labels` job
+(`label_check_shared.yml`). Exit 0 prints the PR URL and the label. Exit 1 prints the URL,
+the count and every label. Exit 2 when the argument is not a number or `gh` fails; it
+then names the folder and `GH_REPO`. `gh` picks the repository from the current folder's
+git remote, or from `GH_REPO` when set.
+
 ### bgw-improve-flow
 
 ![bgw-improve-flow](assets/bgw-improve-flow.svg)
