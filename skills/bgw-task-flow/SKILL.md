@@ -128,6 +128,9 @@ Confirm the step matches what phase 2 said it would do, and that each table row
 the step names behaves as the table says.
 Unrelated failures: report and stop.
 End with an explicit line on what you verified and what you could not.
+Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.
+A result whose tree id is not the current one covers older code. Run it again
+before calling the step done.
 
 If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 

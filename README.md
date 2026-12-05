@@ -73,7 +73,8 @@ between every phase and every step.
 4. Verify, per step: run the suite (never E2E here), review the diff, say what was
    and was not verified. Points you to `bgw-qa-walk` when the change is user-facing.
    Each condition the step adds is broken once: removed, its tests run, one must
-   fail, then reverted and checked with `scripts/tree-id.sh`.
+   fail, then reverted and checked with `scripts/tree-id.sh`. Each result names
+   `HEAD` and the tree id it ran on; a result on an older tree id is run again.
 5. Summarise: `## Summary` in the analysis file, and `docs/<task-name>.md` too when
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
