@@ -153,6 +153,15 @@ approve. A re-review runs it again; with no new commits, only that script runs.
 
 A finding belongs in the review only if the diff causes it, even when it shows
 up in another file. Everything else goes under "Out of scope".
+Save the target's diff to a file once: someone else's PR, `gh pr diff <n>` at the
+reviewed head (note its `headRefOid`); my branch, `git diff <base>...HEAD`; `staged`,
+`git diff --cached`; `commit`, `git diff HEAD~1 HEAD`; a replay, `git diff <base>...<head>`.
+On re-review, phase 3 uses the new diff, `git diff <reviewed head>...<new head>`.
+Run `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/diff-gate.sh" <diff file> <file:line>...`
+on every finding. `changed`: the diff changed that line. Any other verdict: check
+again that the diff causes it. Yes: anchor it on the changed line that reaches it, or
+put it in the body. No: Out of scope. The gate never drops a finding by itself.
+Exit 2 or 127: place the findings by judgement; the checkpoint says `gate not run` and why.
 
 Evidence bar, using the labels from /bgw-analysis-flow:
 - `blocker`: needs `verified`. Something was run that shows the problem.
@@ -269,8 +278,19 @@ Then stop. I cut, adjust, or approve findings.
 Someone else's PR, after my yes:
 - Check for an existing pending review of mine first. If one exists, do not
   create a second or touch it. Print the findings in chat instead.
+- Is the PR's head (`gh pr view --json headRefOid`) the reviewed one? If not, stop:
+  "head moved from <a> to <b>". Nothing was posted, so it is still the first review:
+  run phase 3 again over the whole PR at the new head, keep the ids, and checkpoint again.
+- Run diff-gate.sh on the whole PR's diff with every inline anchor (`path:start-end`
+  for a multi-line comment, `:LEFT` for a deleted line). Exit 1: move each one that
+  fails into the body, or fix its anchor, and run it again. Exit 2 because the diff is
+  missing (HTTP 406, empty): a body-only review, no inline comments, and say so. Exit 2
+  for any other reason, or 127: create nothing; print the findings in chat.
 - Stage a pending review: inline comments on anchorable lines, the rest and the
   summary in the body. Omit the event, so it stays a draft. I submit it.
+  Build `comments[]` one to one from the gate's `payload` lines.
+- GitHub rejects it (HTTP 422): print the findings in chat. No partial review, and no
+  retrying piece by piece.
 - Follow the repo's comment format where it has one.
 - A finding another reviewer already raised is not repeated. Propose a reply on
   their thread instead, with only what we add.
