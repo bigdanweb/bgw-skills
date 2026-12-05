@@ -69,6 +69,9 @@ Output, plain language, no code:
 Write the regression test first. Run it. It must fail, for the reason from phase 3.
 Smallest diff that fixes the cause. Match the patterns already in those files.
 Run the test again: it passes. Run the suite.
+Run the phase 1 loop again, on the same surface: the same command, endpoint, or
+browser path. Quote its output from before the fix and after: it failed, now it
+passes. Inconclusive, or a pass on another surface, is not a pass.
 Unrelated failures: report and stop.
 Remove the temporary logging from phase 2.
 End with an explicit line on what you verified and what you could not.

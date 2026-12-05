@@ -102,7 +102,8 @@ No fix before the cause is proven.
    behind the symptom should never exist, the fix goes where that state is made,
    not in a guard where it surfaced.
 4. Fix, per step: the regression test first and failing for the right reason,
-   then the smallest fix, then the suite. Temporary logging is removed.
+   then the smallest fix, then the suite. Temporary logging is removed. The phase 1
+   loop runs again on the same surface and must go from fail to pass.
 5. Summarise: `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
    the repo already has a `docs/` folder. Symptom, cause, fix, why it was missed,
    and a diagram of the failing path before and after.
