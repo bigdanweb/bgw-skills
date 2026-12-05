@@ -61,7 +61,11 @@ Bots get the same bar. A bot claim that does not hold goes only on the checkpoin
 Then label each thread at the PR's head:
 - `fixed`: file:line at the head shows the change. A commit alone is not enough.
 - `declined-accepted` or `declined-held`: no change; the reply's reason holds, or not.
-- `still open`: the claim holds and the head does not do it, resolved or not.
+  A reply that gives a reason makes it `declined-*`, even if part of the claim stays
+  open. A reason that cannot be checked makes it `still open`, the reason `not checked`.
+- `still open`: the claim holds and the head does not do it, resolved or not. When it
+  waits on an answer no commit can give (a question for the PO, a deploy order), write
+  `still open (waiting on <who>)`, so it does not read as ignored.
 - `no claim`: only the author's notes or a bot status, no reviewer claim.
 Read every comment, the middle ones too. Resolved is a click, not evidence. For an
 outdated thread, find the code by its symbol, not by the line number.
