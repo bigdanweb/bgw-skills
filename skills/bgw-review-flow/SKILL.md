@@ -37,9 +37,35 @@ for the scripts, and the task's analysis file, or says there is none, for Escape
 
 Someone else's PR: run /bgw-pr-brief first for purpose and reading order.
 Read the CI status, read-only (`gh pr checks`). A red run is a blocker.
-Read what other reviewers already left (`gh api repos/<owner>/<repo>/pulls/<n>/reviews`
-and `.../comments`). Each comment is a claim to check, not a finding to copy.
+
+When the target has a PR (someone else's, or my branch with an open PR), read what
+other reviewers already left:
+`bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/review-threads.sh" <PR URL or owner/repo#n>`.
+Given a bare number, build `owner/repo#n` from the PR's repository first.
+No PR: `Threads: n/a, no PR`, only when `gh pr view` says "no pull requests found".
+Any other error, exit 2, or exit 127 (then the `ls` check from phase 3's lesson
+scripts too): `Threads: not read`, with the output, at the checkpoint.
+In a replay (/bgw-task-flow): `Threads: n/a in a replay`.
+
+Each comment by another reviewer, in a thread, a review body or the Conversation tab,
+is a claim to check, not a finding to copy. Judge it on the commit it was written on
+(its `@<sha>`), at the `warning` bar: `read` with file:line for each path it covers.
 Write in the analysis file which ones hold and which do not, with evidence.
+Bots get the same bar. A bot claim that does not hold goes only on the checkpoint's
+`Threads:` line, with its reason and file:line.
+Then label each thread at the PR's head:
+- `fixed`: file:line at the head shows the change. A commit alone is not enough.
+- `declined-accepted` or `declined-held`: no change; the reply's reason holds, or not.
+- `still open`: the claim holds and the head does not do it, resolved or not.
+- `no claim`: only the author's notes or a bot status, no reviewer claim.
+Read every comment, the middle ones too. Resolved is a click, not evidence. For an
+outdated thread, find the code by its symbol, not by the line number.
+For `still open`, `declined-held`, and a human's claim that does not hold, propose a
+reply on that thread, with the evidence. Proposals stay in chat and the file; I post them.
+My own threads (`[mine]`) go through the same steps. On my branch, when the local HEAD
+is not the PR's head, say so at the checkpoint; the labels use the PR's head.
+Identity numbers, salary and bank details from comments never reach the file or chat;
+mark each cut, for example `[CPR removed]`.
 
 Then run /bgw-analysis-flow with the diff as the problem. Its analysis file is
 ~/.claude/analyses/<repo>/<target>.md, target being `pr-<n>` or the branch name.
@@ -148,6 +174,8 @@ and what it showed. Not run: the fact stays `read`, and the checkpoint says so.
 Each finding: id (B1, W1, N1 by severity; on re-review, continue the numbering),
 severity, label, file:line, problem, why it matters, suggested fix as code plus
 a short explanation. Write them all to the analysis file.
+Then compare each finding with every `[mine]` comment from phase 2. A finding that
+reverses one of them is stated as a change of mind, with the new evidence, or dropped.
 
 ### Blind pass (not on re-review)
 
@@ -188,6 +216,9 @@ In chat, short:
 - Out of scope leads, one line each.
 - Overlap with other reviewers: each finding one of them already raised, with
   their thread, and each of their claims that did not hold.
+- Threads: each thread's label with its link, the bot claims that did not hold
+  with their reason, and a local HEAD that is not the PR's head. Or `n/a, no PR`,
+  `n/a in a replay`, or `not read` with the output.
 - Blind pass: the findings it added, and the Dropped list with reasons. No
   result: "Blind pass: no result". On re-review: "Blind pass: n/a on re-review".
 - Escapes, on my own code: each with its proposed lesson and tag, the "seen,
@@ -232,6 +263,8 @@ Nothing else changes there.
 Start from the existing analysis file.
 For each earlier finding, check the fix in the committed code, not the author's
 claim: `fixed`, `declined-accepted`, `declined-held`, or `still open`, with evidence.
+Run review-threads.sh again. A `[mine]` thread that is an earlier finding takes that
+finding's status, matched by file and text, not by line.
 Then run phases 3 to 5 on the new diff only, without Escapes and without the
 blind pass: what changed since the last review.
 Recommend approve only when every earlier finding is closed.
