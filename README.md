@@ -130,10 +130,17 @@ your own changes, and re-reviews after fixes.
    branch, `staged`, or `commit`. Code written in the same session is reviewed
    by a fresh sub-agent.
 2. Orient and analyse: `bgw-pr-brief` for someone else's PR, CI status read with
-   `gh pr checks` (red is a blocker), other reviewers' comments read as claims
-   to check, then `bgw-analysis-flow` with the diff as the problem.
+   `gh pr checks` (red is a blocker), then `bgw-analysis-flow` with the diff as the problem.
+   When the target has a PR, `scripts/review-threads.sh` reads every review comment.
+   Each one from another reviewer is a claim, checked on the commit it was written on;
+   each thread is then labelled at the PR's head (`fixed`, `declined-accepted`,
+   `declined-held`, `still open`, `no claim`). "Resolved" is a click, not evidence.
+   The PR's ticket is read for the spec check: its description, every comment, and the
+   parent when the ticket is thin. Without Jira access it is skipped, and says so.
 3. Findings: eight criteria, with `ponytail:ponytail-review` for complexity. A
-   finding counts only if the diff causes it. Evidence bar: a `blocker` needs
+   finding counts only if the diff causes it; `scripts/diff-gate.sh` says whether
+   its line is one the diff changed, and anything else is checked again, never
+   dropped by the script. Evidence bar: a `blocker` needs
    `verified`, a `warning` needs `read` with the exact path, an `assumed` becomes
    a question for the author. Each finding comes with a suggested fix.
    The one or two facts a "fine" verdict rests on may be proven by a probe, in a
@@ -151,12 +158,18 @@ your own changes, and re-reviews after fixes.
    A blind pass runs alongside, except on re-review: a fresh sub-agent that sees
    only the diff and its intent tries to break the change. Its findings are
    checked again before they count; the rest go on a Dropped list with the reason.
+   The spec check judges the diff against its ticket in its own section, never
+   ranked against the code findings: `missing`, `partial`, `unasked` or `wrong`,
+   each with the requirement quoted exactly. A vague ticket is a question for you,
+   never a finding against the author.
 4. Checkpoint: severity counts, findings, questions, out-of-scope leads, overlap
-   with other reviewers, blind pass and Dropped list, escapes, lessons to delete,
-   and a recommended verdict.
+   with other reviewers, threads, spec, blind pass and Dropped list, escapes,
+   lessons to delete, and a recommended verdict.
    Then it stops.
 5. Deliver: for someone else's PR, after your yes, a pending review that you
-   submit yourself. A finding another reviewer already raised becomes a reply
+   submit yourself. If the head moved since the review, it stops and reviews the
+   new head first. Every inline anchor goes through `scripts/diff-gate.sh` before
+   the review is created. A finding another reviewer already raised becomes a reply
    on their thread, not a new comment. For your own code, nothing leaves the machine and no code
    is changed; lessons you approved are appended to `~/.claude/bgw/lessons.md`,
    and lessons you approved for deletion are removed.
@@ -376,3 +389,9 @@ repository changes it in Claude Code at once. It copies
 to `~/.claude/bgw-backup-<timestamp>` first.
 
 `CLAUDE.md` is a copy, not a link: edit it in the repository and run the script again.
+
+## Credits
+
+Some ideas are adapted from [mattpocock/skills](https://github.com/mattpocock/skills),
+[cursor/plugins](https://github.com/cursor/plugins) (`pstack`) and a colleague's review
+skills. The text and scripts here are written for this repository.
