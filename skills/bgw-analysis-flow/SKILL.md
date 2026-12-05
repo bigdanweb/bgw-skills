@@ -53,6 +53,12 @@ A lens that does not apply: "n/a" with the reason. Never skip one silently.
 Round 1 covers level 1 (the code touched directly) and level 2 (its direct
 callers, callees, and consumers). Deeper levels wait for later rounds.
 
+Once lens 1 names the files and symbols touched, grep ~/.claude/analyses/<repo>/
+for them, this analysis file excluded. Read the verdict and summary of each match.
+A fact taken from them is `read` until it is re-run on HEAD. No match: write
+"no earlier analyses". Skip this when /bgw-review-flow called this flow, so the
+reviewer forms its findings without earlier analyses.
+
 Before asking me anything, try to answer it yourself: code, history, tests,
 running it. Ask me only what the system cannot tell you: intent, business
 rules, priorities, access.

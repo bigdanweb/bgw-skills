@@ -46,6 +46,8 @@ in rounds and stops after each one.
 - It looks for the repo's verify profile in `~/.claude/bgw/verify/<repo>/` and
   writes its path in the analysis file, or points you to `bgw-verify-setup`. It
   never starts the app itself.
+- It reads earlier analyses of the same repo that touch the same files. Their facts
+  count as `read` until re-run. A review skips this, so it is not anchored.
 - Complete when every claim the decision rests on is `verified` or `told`.
 
 ### bgw-task-flow
