@@ -107,7 +107,8 @@ Update docs the change invalidates.
 
 ## 4. Verify (per step)
 
-Run the test suite.
+Run the test suite: everything except E2E. E2E does not run here; it runs once,
+before the PR, in phase 5.
 Tests the suite does not run (E2E, Postman): grep them for every field and
 response value the change touches.
 A text-only change with no suite: write its checks as a spec for

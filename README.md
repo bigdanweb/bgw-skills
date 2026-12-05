@@ -70,8 +70,8 @@ between every phase and every step.
    most two rounds; the second only if the design changed. Run without stops,
    it applies blockers itself and leaves the rest for the summary.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
-4. Verify, per step: run the suite, review the diff, say what was and was not verified.
-   Points you to `bgw-qa-walk` when the change is user-facing.
+4. Verify, per step: run the suite (never E2E here), review the diff, say what was
+   and was not verified. Points you to `bgw-qa-walk` when the change is user-facing.
 5. Summarise: `## Summary` in the analysis file, and `docs/<task-name>.md` too when
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
