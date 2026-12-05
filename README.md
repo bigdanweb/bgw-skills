@@ -43,6 +43,9 @@ in rounds and stops after each one.
   or an external system needs your yes.
 - Output lives in `~/.claude/analyses/<repo>/<task>.md`, outside every repository.
   `<repo>` is the main checkout's folder name, the same from a worktree.
+- It looks for the repo's verify profile in `~/.claude/bgw/verify/<repo>/` and
+  writes its path in the analysis file, or points you to `bgw-verify-setup`. It
+  never starts the app itself.
 - Complete when every claim the decision rests on is `verified` or `told`.
 
 ### bgw-task-flow

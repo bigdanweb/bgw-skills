@@ -19,6 +19,11 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
 - Create the analysis file: ~/.claude/analyses/<repo>/<task>.md.
   Task name: the ticket key if there is one, else a short kebab-case slug.
   Update it after every round. It is the source of truth, not the chat.
+- Look for the repo's verify profile: ~/.claude/bgw/verify/<repo>/README.md.
+  Found, with Launch, Doctor, Drive, Evidence and Cleanup sections: write its
+  path in the analysis file; the calling flow verifies live with it. Missing, or
+  a section missing: say so at the first checkpoint and point to /bgw-verify-setup.
+  This flow never starts the app.
 - A question that blocks the whole analysis (which of two flows is the real one,
   which environment): ask it immediately, alone. Everything else waits for the checkpoint.
 
