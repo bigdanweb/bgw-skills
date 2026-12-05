@@ -144,6 +144,25 @@ CARDS = [
         "command": "/bgw-qa-walk",
     },
     {
+        "file": "bgw-verify-setup",
+        "kicker": "Claude skill · live verification",
+        "title": ["DRIVE IT.", "CLEAN UP."],
+        "subtitle": "A per-repo profile the flows use to call the app for real.",
+        "rows": [
+            ("Read the repo", "once", "start command · ports · test user", " · read-back"),
+            ("Launch", "your yes", "refuses busy ports", " · records the PID"),
+            ("Doctor · Drive", "per run", "health · auth · one endpoint", " · stored value read back"),
+            ("Cleanup", "always", "process tree, never by name", " · ports free · data as before"),
+            ("Maintain", "later", "clean · changed · blocked", " · regressions reported"),
+        ],
+        "columns": [
+            ("Proven once", ["Run end to end before", "it is called ready."]),
+            ("No secrets", ["Only the names of the", "env vars that hold them."]),
+            ("Local only", ["Never staging or", "production."]),
+        ],
+        "command": "/bgw-verify-setup",
+    },
+    {
         "file": "bgw-explain",
         "kicker": "Claude skill · explanation",
         "title": ["PLAIN WORDS,", "REAL EXAMPLE."],

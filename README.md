@@ -15,6 +15,7 @@ test conventions), those rules win and the skill adds only its process.
 | `bgw-improve-flow` | Something is built and working, and you want a second look at what could be better | `/bgw-improve-flow`, `/bgw-improve-flow <path>` |
 | `bgw-pr-brief` | You want to understand a PR before reading it | `/bgw-pr-brief <PR>` |
 | `bgw-qa-walk` | You want to see a UI change working in the browser | `/bgw-qa-walk` |
+| `bgw-verify-setup` | A repo has no verify profile yet, or you want to check the one it has | `/bgw-verify-setup` |
 | `bgw-explain` | You want something explained fully, in simple Romanian | `/bgw-explain`, `/bgw-explain <term, error, file>` |
 | `bgw-linkedin` | You want a LinkedIn post and its image from a story or rough text | `/bgw-linkedin <story or text>` |
 
@@ -223,6 +224,27 @@ A browser walkthrough of a UI change. It confirms URL, route, tenant, role, flag
 and seed data with you first, then walks the happy path and each edge case. It
 reports a table of path, expected, observed, and pass or fail, with screenshots
 of final states and failures. It never infers a pass from reading code.
+
+### bgw-verify-setup
+
+![bgw-verify-setup](assets/bgw-verify-setup.svg)
+
+Writes the repo's verify profile in `~/.claude/bgw/verify/<repo>/`: how to launch the
+app locally, check it, drive its endpoints, capture evidence, and clean up. The
+other flows find the profile through `bgw-analysis-flow` and use it to call a changed
+endpoint for real.
+
+- It reads the start command, ports, test user and read-back from the repo, and asks
+  you only what the code cannot tell it. It never invents credentials, and writes
+  only the names of the environment variables that hold them.
+- Launch refuses busy ports and records the launcher's PID. Cleanup stops that
+  process tree, never a process by name, then checks the ports are free and the
+  data is as before.
+- Evidence keeps the status, the field checked and the stored value read back,
+  never a whole response body with personal data.
+- A profile is ready only after one run end to end. Run again on an existing
+  profile, it checks every endpoint and ends clean, changed, or blocked; a product
+  regression is reported, never written into the map.
 
 ### bgw-explain
 
