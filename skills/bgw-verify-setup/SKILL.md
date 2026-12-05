@@ -72,8 +72,11 @@ README.md has these sections, each from what phase 1 found, no placeholders:
   PIDs go to `run/`, and Cleanup stops any that outlive the launcher, by PID.
   Containers the run starts are recorded by id and removed by id.
   It lists the uncommitted files on the Launch path, because the run uses them,
-  and keeps the tree id from `bash <this skill's folder>/../../scripts/tree-id.sh`
-  in `run/`, taken before Drive writes any data.
+  and keeps the tree id from
+  `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`
+  in `run/`, taken before Drive writes any data. No id: Doctor fails. Use the
+  folder the "Base directory for this skill" line gives, as written, or else the
+  folder of the SKILL.md you read: bash does not expand `~` inside quotes.
 - **Drive:** real commands from this repo for each mapped endpoint.
 - **Evidence:** the status, the one field checked, the stored value read back,
   `HEAD`, the tree id Doctor kept, and the uncommitted files Doctor listed.

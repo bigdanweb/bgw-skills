@@ -117,11 +117,14 @@ response value the change touches.
 Break each condition the step adds (filter, join key, bound, validation) once:
 - First run the tests that cover it unchanged. Red or not runnable: no mutation
   on them; say so.
-- Take `bash <this skill's folder>/../../scripts/tree-id.sh`. Remove the condition
-  or make it strict, run those tests: one must fail. Revert by hand, never with
-  `git checkout`, and check the tree id is the one taken before. It differs:
-  stop, and show `git status` and the diff.
-- tree-id.sh exits 2 (not a git work tree): no mutation; say so.
+- Take `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`.
+  Use the folder the "Base directory for this skill" line gives, as written, or
+  else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
+  Remove the condition or make it strict, run those tests: one must fail. Revert
+  by hand, never with `git checkout`, and check the tree id is the one taken
+  before. It differs: stop, and show `git status` and the diff.
+- tree-id.sh exits non-zero or prints no id: before the mutation, skip it; after
+  the revert, stop as when the id differs. Say so.
 - No local test fails: write the missing test. Only an E2E or Postman test would
   catch it, and a local test cannot be written: the summary says "covered only by
   <test>, removing the condition untested". Never call it verified.
@@ -136,10 +139,10 @@ read back), Cleanup. A live call is not E2E.
 - No profile, ports busy at Launch, the app does not start, Doctor fails, or
   Cleanup leaves a port busy or data changed: name what failed. The step is
   "not verified live"; the flow goes on.
-A text-only change with no suite: write its checks as a spec for
-`<this skill's folder>/../../scripts/check-text.sh`, save it as
-~/.claude/analyses/<repo>/specs/<task>/step-<n>.spec, and run it. `=1` for the
-new wording, `=0` for the wording it replaces.
+A text-only change with no suite: write its checks as a spec, save it as
+~/.claude/analyses/<repo>/specs/<task>/step-<n>.spec, and run it from the repo with
+`bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/check-text.sh" <spec>`.
+Exit 2 or 127: say so. `=1` for the new wording, `=0` for the wording it replaces.
 Review your own diff for structure, security, scalability, dead code.
 Confirm the step matches what phase 2 said it would do, and that each table row
 the step names behaves as the table says.
@@ -218,8 +221,12 @@ Concise throughout. No detail unless asked.
 Some lesson scripts can only check a PR, so they run now. Take each lesson in
 `~/.claude/bgw/lessons.md` marked `[enforced by <name>.sh]` and tagged `general`
 or with this repo's tag. From the repo, run
-`<this skill's folder>/../../scripts/<name>.sh <PR number>`. Write one line per
-lesson in the analysis file under `## After the PR`, in the 2b form:
+`bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/<name>.sh" <PR number>`.
+Write one line per lesson in the analysis file under `## After the PR`,
+in the 2b form:
 - exit 0: `does not apply - <name>.sh passed`.
 - exit 1: a finding, `B1`, `B2`... Tell me before the PR is called ready.
-- exit 2, or no such script: `not asked - <why>`.
+- exit 2: `not asked - <why>`, and tell me, with the script's output.
+- exit 127: `ls "$(cd -P "<this skill's folder>" && pwd)/../../scripts"`. It lists the
+  folder, without `<name>.sh`: `not asked - no <name>.sh`, and tell me. Otherwise:
+  stop and tell me, with the output.
