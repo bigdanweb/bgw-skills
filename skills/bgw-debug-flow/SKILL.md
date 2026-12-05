@@ -72,6 +72,17 @@ Run the test again: it passes. Run the suite.
 Run the phase 1 loop again, on the same surface: the same command, endpoint, or
 browser path. Quote its output from before the fix and after: it failed, now it
 passes. Inconclusive, or a pass on another surface, is not a pass.
+Break each condition the fix adds (filter, join key, bound, validation) once:
+- First run the tests that cover it unchanged. Red or not runnable: no mutation
+  on them; say so.
+- Take `bash <this skill's folder>/../../scripts/tree-id.sh`. Remove the condition
+  or make it strict, run those tests: one must fail. Revert by hand, never with
+  `git checkout`, and check the tree id is the one taken before. It differs:
+  stop, and show `git status` and the diff.
+- tree-id.sh exits 2 (not a git work tree): no mutation; say so.
+- No local test fails: write the missing test. Only an E2E or Postman test would
+  catch it, and a local test cannot be written: the summary says "covered only by
+  <test>, removing the condition untested". Never call it verified.
 Unrelated failures: report and stop.
 Remove the temporary logging from phase 2.
 End with an explicit line on what you verified and what you could not.
