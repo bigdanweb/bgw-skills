@@ -202,6 +202,16 @@ started with `gh workflow run` is not seen: re-run from the PR's Checks tab inst
 outcome lists the head's checks. Exit 2 when the argument is not a number, `gh` fails, or
 the repository has no names file; the lesson is then not asked there.
 
+[`scripts/review-threads.sh`](scripts/review-threads.sh) `<PR URL | owner/repo#number>` prints
+every review comment on a PR, for review-flow phase 2: each review thread (open or resolved,
+outdated, path and line, permalink) with all its comments, then the review bodies and the
+Conversation tab's comments. Each comment shows its author, `[bot]`, `[mine]` (the `gh` user),
+`[pending]` (a review not yet submitted) and the commit it was written on. It pages through
+everything; a thread with more than 100 comments gets a `WARNING` line. The first line is the
+PR's URL. A bare number is refused, because `gh` would read that number's PR in the current
+folder's repository. Exit 2 when the argument is wrong, `gh` fails, or its output is
+unexpected; 127 when `gh` or `awk` is missing.
+
 ### bgw-improve-flow
 
 ![bgw-improve-flow](assets/bgw-improve-flow.svg)
