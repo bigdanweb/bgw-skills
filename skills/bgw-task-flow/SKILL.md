@@ -116,20 +116,23 @@ Break each condition the step adds (filter, join key, bound, validation) once:
   on them; say so.
 - Take `bash <this skill's folder>/../../scripts/tree-id.sh`. Remove the condition
   or make it strict, run those tests: one must fail. Revert by hand, never with
-  `git checkout`, and check the tree id is the one taken before.
+  `git checkout`, and check the tree id is the one taken before. It differs:
+  stop, and show `git status` and the diff.
+- tree-id.sh exits 2 (not a git work tree): no mutation; say so.
 - No local test fails: write the missing test. Only an E2E or Postman test would
   catch it, and a local test cannot be written: the summary says "covered only by
   <test>, removing the condition untested". Never call it verified.
 A step that changes an endpoint's behaviour is also checked live, locally, through
-the verify profile the analysis file names. Follow its sections in order: Doctor,
-Launch, Drive the changed endpoint, Evidence (the response, and the stored value
+the verify profile the analysis file names. Follow its sections in order: Launch,
+Doctor, Drive the changed endpoint, Evidence (the response, and the stored value
 read back), Cleanup. A live call is not E2E.
-- Launch finds the profile's ports busy: stop there. Never drive an instance you
-  did not start.
+- Never drive an instance you did not start. Launch finds the profile's ports
+  busy: no drive.
 - Cleanup runs even after a failure. It stops only the process tree it started,
   never by name, then checks the ports are free and the data is as before.
-- No profile, Doctor fails, the app does not start, or Cleanup leaves a port busy
-  or data changed: name what failed. The step is "not verified live".
+- No profile, ports busy at Launch, the app does not start, Doctor fails, or
+  Cleanup leaves a port busy or data changed: name what failed. The step is
+  "not verified live"; the flow goes on.
 A text-only change with no suite: write its checks as a spec for
 `<this skill's folder>/../../scripts/check-text.sh` and run it. `=1` for the new
 wording, `=0` for the wording it replaces.
