@@ -120,6 +120,16 @@ Break each condition the step adds (filter, join key, bound, validation) once:
 - No local test fails: write the missing test. Only an E2E or Postman test would
   catch it, and a local test cannot be written: the summary says "covered only by
   <test>, removing the condition untested". Never call it verified.
+A step that changes an endpoint's behaviour is also checked live, locally, through
+the verify profile the analysis file names. Follow its sections in order: Doctor,
+Launch, Drive the changed endpoint, Evidence (the response, and the stored value
+read back), Cleanup. A live call is not E2E.
+- Launch finds the profile's ports busy: stop there. Never drive an instance you
+  did not start.
+- Cleanup runs even after a failure. It stops only the process tree it started,
+  never by name, then checks the ports are free and the data is as before.
+- No profile, Doctor fails, the app does not start, or Cleanup leaves a port busy
+  or data changed: name what failed. The step is "not verified live".
 A text-only change with no suite: write its checks as a spec for
 `<this skill's folder>/../../scripts/check-text.sh` and run it. `=1` for the new
 wording, `=0` for the wording it replaces.

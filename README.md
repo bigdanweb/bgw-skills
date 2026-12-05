@@ -75,6 +75,8 @@ between every phase and every step.
    Each condition the step adds is broken once: removed, its tests run, one must
    fail, then reverted and checked with `scripts/tree-id.sh`. Each result names
    `HEAD` and the tree id it ran on; a result on an older tree id is run again.
+   A step that changes an endpoint is also driven live through the repo's verify
+   profile, then cleaned up; without a working profile it is "not verified live".
 5. Summarise: `## Summary` in the analysis file, and `docs/<task-name>.md` too when
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
