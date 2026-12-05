@@ -14,8 +14,8 @@ Files next to this one:
 - `image.md`: the seven layouts, the four themes and how to build the image.
 
 Canvas (Design artifact): https://claude.ai/artifact/HYktiJudfBwwCRD7JG4Re4
-Notes vault: `C:\Users\dimoi\Desktop\NOTES`
-Post log: `C:\Users\dimoi\Desktop\NOTES\LinkedIn\log.md`
+Notes vault: `~/Desktop/NOTES`
+Post log: `~/Desktop/NOTES/LinkedIn/log.md`
 
 ## 1. Find the idea
 
@@ -57,7 +57,7 @@ them reaches the post or the image:
 - No client, company, colleague or project names, mine included: "a small
   business", "an internal tool", "a side project", "my team".
 - No employer or internal details. The exact banned names (employer, products,
-  domain, stack, tools) are in `C:\Users\dimoi\Desktop\NOTES\LinkedIn\private-terms.md`,
+  domain, stack, tools) are in `~/Desktop/NOTES/LinkedIn/private-terms.md`,
   kept out of this public repo. Read it every run; if it is missing, stop and ask.
 - No URLs, keys, tokens, contract sums, prices from a client deal,
   infrastructure details or exact internal numbers.

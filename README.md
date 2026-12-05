@@ -15,6 +15,7 @@ test conventions), those rules win and the skill adds only its process.
 | `bgw-improve-flow` | Something is built and working, and you want a second look at what could be better | `/bgw-improve-flow`, `/bgw-improve-flow <path>` |
 | `bgw-pr-brief` | You want to understand a PR before reading it | `/bgw-pr-brief <PR>` |
 | `bgw-qa-walk` | You want to see a UI change working in the browser | `/bgw-qa-walk` |
+| `bgw-verify-setup` | A repo has no verify profile yet, or you want to check the one it has | `/bgw-verify-setup` |
 | `bgw-explain` | You want something explained fully, in simple Romanian | `/bgw-explain`, `/bgw-explain <term, error, file>` |
 | `bgw-linkedin` | You want a LinkedIn post and its image from a story or rough text | `/bgw-linkedin <story or text>` |
 
@@ -42,6 +43,12 @@ in rounds and stops after each one.
   and checks against the starting `git status`. Anything on staging, production,
   or an external system needs your yes.
 - Output lives in `~/.claude/analyses/<repo>/<task>.md`, outside every repository.
+  `<repo>` is the main checkout's folder name, the same from a worktree.
+- It looks for the repo's verify profile in `~/.claude/bgw/verify/<repo>/` and
+  writes its path in the analysis file, or points you to `bgw-verify-setup`. It
+  never starts the app itself.
+- It reads earlier analyses of the same repo that touch the same files. Their facts
+  count as `read` until re-run. A review skips this, so it is not anchored.
 - Complete when every claim the decision rests on is `verified` or `told`.
 
 ### bgw-task-flow
@@ -60,15 +67,26 @@ between every phase and every step.
    analysis, the repo's rules, and `~/.claude/bgw/lessons.md`. A `blocker` is a
    contradiction with both sides cited, a probe on the existing system, a silent
    behaviour with no stated reason, a missing dependencies table, or the answer a
-   lesson warns against. At
-   most two rounds; the second only if the design changed. Run without stops,
+   lesson warns against. A lesson enforced by a script is still asked here; its
+   script runs once the PR is open. At most two rounds; the second only if the
+   design changed. Run without stops,
    it applies blockers itself and leaves the rest for the summary.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
-4. Verify, per step: run the suite, review the diff, say what was and was not verified.
-   Points you to `bgw-qa-walk` when the change is user-facing.
-5. Summarise: `## Summary` in the analysis file, and `docs/<task-name>.md` too when
+4. Verify, per step: run the suite (never E2E here), review the diff, say what was
+   and was not verified. Points you to `bgw-qa-walk` when the change is user-facing.
+   Each condition the step adds is broken once: removed, its tests run, one must
+   fail, then reverted and checked with `scripts/tree-id.sh`. Each result names
+   `HEAD` and the tree id it ran on; a result on an older tree id is run again.
+   A step that changes an endpoint is also driven live through the repo's verify
+   profile, then cleaned up; without a working profile it is "not verified live".
+5. Summarise: starts with "Before the PR": E2E once on the final code, logged in
+   the analysis file with `HEAD` and the tree id, and every saved spec run again.
+   A red E2E in the touched area sends the task back to phases 3 and 4. E2E runs
+   again before the PR only if code (not docs) changed since the logged run.
+   Then `## Summary` in the analysis file, and `docs/<task-name>.md` too when
    the repo already has a `docs/` folder. Technical and business sections, one
    Mermaid diagram per section, and adjacent items you noticed but did not fix.
+   Once the PR is open, lesson scripts that check a PR run and log their lesson lines.
 
 ### bgw-debug-flow
 
@@ -78,13 +96,21 @@ Reproduce, hypothesise, prove the cause, fix with a regression test, summarise.
 No fix before the cause is proven.
 
 1. Reproduce: runs `bgw-analysis-flow`, then builds a loop that shows the bug on
-   demand. Stops if it cannot reproduce, instead of guessing.
+   demand. Stops if it cannot reproduce, instead of guessing. For an endpoint bug
+   the loop may drive the app live through the repo's verify profile, then clean up.
 2. Hypothesise: two to four ranked causes, each with a check that rules it out.
    One change at a time.
-3. Prove the cause: you can switch the bug on and off through it.
+3. Prove the cause: you can switch the bug on and off through it. If the state
+   behind the symptom should never exist, the fix goes where that state is made,
+   not in a guard where it surfaced.
 4. Fix, per step: the regression test first and failing for the right reason,
-   then the smallest fix, then the suite. Temporary logging is removed.
-5. Summarise: `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
+   then the smallest fix, then the suite. Temporary logging is removed. The phase 1
+   loop runs again on the same surface and must go from fail to pass. Each
+   condition the fix adds is broken once, as in `bgw-task-flow`. Each result names
+   `HEAD` and the tree id it ran on.
+5. Summarise: starts with "Before the PR", as in `bgw-task-flow`: E2E once on the
+   final code, logged with `HEAD` and the tree id; the suite in phase 4 never runs
+   E2E. Then `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
    the repo already has a `docs/` folder. Symptom, cause, fix, why it was missed,
    and a diagram of the failing path before and after.
 
@@ -101,19 +127,34 @@ your own changes, and re-reviews after fixes.
    branch, `staged`, or `commit`. Code written in the same session is reviewed
    by a fresh sub-agent.
 2. Orient and analyse: `bgw-pr-brief` for someone else's PR, CI status read with
-   `gh pr checks` (red is a blocker), then `bgw-analysis-flow` with the diff as
-   the problem.
+   `gh pr checks` (red is a blocker), other reviewers' comments read as claims
+   to check, then `bgw-analysis-flow` with the diff as the problem.
 3. Findings: eight criteria, with `ponytail:ponytail-review` for complexity. A
    finding counts only if the diff causes it. Evidence bar: a `blocker` needs
    `verified`, a `warning` needs `read` with the exact path, an `assumed` becomes
    a question for the author. Each finding comes with a suggested fix.
+   The one or two facts a "fine" verdict rests on may be proven by a probe, in a
+   temporary worktree at the reviewed head, never in your checkout. Same-repo
+   branches only, never a fork; tests run unchanged first; local or dev only.
+   In the same worktree, each condition the diff adds is broken once; if no test
+   fails, that is a finding. Tests that would break on a pure refactor, or that
+   check a value the tested code computed, are flagged too.
+   A "checked, fine" claim that a verdict rests on needs `read` with file:line
+   for every path it covers. Each lesson in `~/.claude/bgw/lessons.md` is asked
+   against the diff.
    On your own code, a `blocker` or `warning` that neither the plan nor its
    challenge foresaw is an escape, and gets a proposed lesson: the question that
    would have caught it at planning.
-4. Checkpoint: severity counts, findings, questions, out-of-scope leads, escapes,
-   lessons to delete, and a recommended verdict. Then it stops.
+   A blind pass runs alongside, except on re-review: a fresh sub-agent that sees
+   only the diff and its intent tries to break the change. Its findings are
+   checked again before they count; the rest go on a Dropped list with the reason.
+4. Checkpoint: severity counts, findings, questions, out-of-scope leads, overlap
+   with other reviewers, blind pass and Dropped list, escapes, lessons to delete,
+   and a recommended verdict.
+   Then it stops.
 5. Deliver: for someone else's PR, after your yes, a pending review that you
-   submit yourself. For your own code, nothing leaves the machine and no code
+   submit yourself. A finding another reviewer already raised becomes a reply
+   on their thread, not a new comment. For your own code, nothing leaves the machine and no code
    is changed; lessons you approved are appended to `~/.claude/bgw/lessons.md`,
    and lessons you approved for deletion are removed.
 
@@ -122,12 +163,21 @@ committed code, then reviews only the new diff.
 
 `~/.claude/bgw/lessons.md` stays local and is not in this repository. Each line is
 one question, tagged `general` or with the repo's folder name under
-`~/.claude/analyses/`. `bgw-task-flow` reads it in 2b.
+`~/.claude/analyses/`. `bgw-task-flow` reads it in 2b, and `bgw-review-flow` in
+phase 3.
 
-2b writes one line per lesson per challenge round: `- lesson (<source>): ` followed
+2b and review-flow phase 3 write one line per lesson per round: `- lesson (<source>): ` followed
 by a finding id, `does not apply`, or `not asked`. [`scripts/lesson-stats.sh`](scripts/lesson-stats.sh)
 counts those lines; a lesson asked 10 times since its last finding is marked `DELETE?`,
-and `bgw-review-flow` proposes deleting it at the checkpoint.
+and `bgw-review-flow` proposes deleting it at the checkpoint. Only a finding id (B1, W2,
+N3, C4, R5) counts as a hit; any other status, such as `Q1`, counts as asked.
+
+A lesson a script can check is enforced: its line carries `[enforced by <name>.sh]`
+before the source, and `scripts/<name>.sh` in this repository checks it. The script
+runs from the target repository, with the PR number as its argument when there is a
+PR. Exit 0: passed. Exit 1: a finding, its output the evidence. Exit 2: could not run
+(for example, the PR does not exist yet). `bgw-review-flow` runs it in phase 3 and
+proposes new scripts at Deliver; writing one is a separate `bgw-task-flow` task.
 
 ### bgw-improve-flow
 
@@ -144,6 +194,8 @@ A second look at finished work. Review asks "is this change correct?"; improve a
    `web-design-guidelines` when the scope renders UI. Each item is tagged
    `introduced` or `pre-existing`, carries an evidence label, and every cited line
    is re-read before you see it. Code written in the same session gets a fresh sub-agent.
+   The tests lens asks whether a test would break on a pure refactor, or proves
+   nothing because the code under test computes its expected value.
 3. Checkpoint: one table ordered by value for effort, next-step ideas apart,
    rejected items with a reason. Then it stops and you pick.
 4. Briefs: one per picked item, for a session with no context: the starting SHA
@@ -172,6 +224,27 @@ A browser walkthrough of a UI change. It confirms URL, route, tenant, role, flag
 and seed data with you first, then walks the happy path and each edge case. It
 reports a table of path, expected, observed, and pass or fail, with screenshots
 of final states and failures. It never infers a pass from reading code.
+
+### bgw-verify-setup
+
+![bgw-verify-setup](assets/bgw-verify-setup.svg)
+
+Writes the repo's verify profile in `~/.claude/bgw/verify/<repo>/`: how to launch the
+app locally, check it, drive its endpoints, capture evidence, and clean up. The
+other flows find the profile through `bgw-analysis-flow` and use it to call a changed
+endpoint for real.
+
+- It reads the start command, ports, test user and read-back from the repo, and asks
+  you only what the code cannot tell it. It never invents credentials, and writes
+  only the names of the environment variables that hold them.
+- Launch refuses busy ports and records the launcher's PID. Cleanup stops that
+  process tree, never a process by name, then checks the ports are free and the
+  data is as before.
+- Evidence keeps the status, the field checked and the stored value read back,
+  never a whole response body with personal data.
+- A profile is ready only after one run end to end. Run again on an existing
+  profile, it checks every endpoint and ends clean, changed, or blocked; a product
+  regression is reported, never written into the map.
 
 ### bgw-explain
 
@@ -227,6 +300,24 @@ then run `bash scripts/check-text.sh <spec>` from the folder the paths start in.
 
 Use `=1` for the new wording and `=0` for the wording it replaces, so text added next
 to the old text still fails. It prints one PASS or FAIL per line, and exits 1 if any fail.
+`bgw-task-flow` saves each step's spec in `~/.claude/analyses/<repo>/specs/<task>/`
+and runs them all again before the PR.
+
+A spec only proves the words are there. A skill change made because a review missed
+something is also replayed: a fresh sub-agent reviews the missed PR again with the
+changed skill, from a clone that holds only its two SHAs, and must catch the case.
+A second, unrelated PR is replayed as a witness, to show the change adds no false
+findings. Replays write to `~/.claude/bgw/replays/`, so `lesson-stats.sh` ignores
+them. A process rule with no case to replay stays "verified as text only" until
+its first real use.
+
+## Tree id
+
+[`scripts/tree-id.sh`](scripts/tree-id.sh) prints one hash for the working tree as it is
+now: tracked files with their edits, plus new untracked files, without ignored ones.
+The flows use it to check that a temporary change was fully reverted (the hash matches
+the one taken before), and to name the exact code a piece of evidence ran on. It never
+touches the real index or the files. `bash scripts/tree-id.sh [folder]`, exit 2 outside git.
 
 ## Install
 

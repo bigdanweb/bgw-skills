@@ -13,9 +13,17 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
 
 - Restate the problem in one or two plain sentences.
 - Record `git status` as the starting state.
+- `<repo>` is the main checkout's folder name, also from a worktree:
+  `basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`.
+  Outside a git repo, the current folder's name. Every bgw flow uses this name.
 - Create the analysis file: ~/.claude/analyses/<repo>/<task>.md.
   Task name: the ticket key if there is one, else a short kebab-case slug.
   Update it after every round. It is the source of truth, not the chat.
+- Look for the repo's verify profile: ~/.claude/bgw/verify/<repo>/README.md.
+  Found, with Launch, Doctor, Drive, Evidence and Cleanup sections: write its
+  path in the analysis file; the calling flow verifies live with it. Missing, or
+  a section missing: say so at the first checkpoint and point to /bgw-verify-setup.
+  This flow never starts the app.
 - A question that blocks the whole analysis (which of two flows is the real one,
   which environment): ask it immediately, alone. Everything else waits for the checkpoint.
 
@@ -44,6 +52,12 @@ A lens that does not apply: "n/a" with the reason. Never skip one silently.
 
 Round 1 covers level 1 (the code touched directly) and level 2 (its direct
 callers, callees, and consumers). Deeper levels wait for later rounds.
+
+Once lens 1 names the files and symbols touched, grep ~/.claude/analyses/<repo>/
+for them, this analysis file excluded. Read the verdict and summary of each match.
+A fact taken from them is `read` until it is re-run on HEAD. No match: write
+"no earlier analyses". Skip this when /bgw-review-flow called this flow, so the
+reviewer forms its findings without earlier analyses.
 
 Before asking me anything, try to answer it yourself: code, history, tests,
 running it. Ask me only what the system cannot tell you: intent, business

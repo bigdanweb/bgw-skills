@@ -7,7 +7,8 @@ description: Structured code review - orient, analyse what the diff touches, gra
 
 Read around the diff, report only on the diff.
 Runs in phases. Stop and wait for confirmation between every phase.
-Never touches the code under review, and never posts anything without my yes.
+Never changes the code under review: probes run only in a temporary worktree.
+Never posts anything without my yes.
 
 ## Repo rules win
 
@@ -29,13 +30,16 @@ from the default, show both candidates and ask.
 Re-review: an analysis file for this target already exists. Go to "Re-review".
 
 Code written in this session: run phases 2 and 3 in a fresh sub-agent,
-so the author does not grade its own work. Its brief names the task's
-analysis file, or says there is none, for Escapes.
+so the author does not grade its own work. Its brief names this skill's folder,
+for the scripts, and the task's analysis file, or says there is none, for Escapes.
 
 ## 2. Orient and analyse
 
 Someone else's PR: run /bgw-pr-brief first for purpose and reading order.
 Read the CI status, read-only (`gh pr checks`). A red run is a blocker.
+Read what other reviewers already left (`gh api repos/<owner>/<repo>/pulls/<n>/reviews`
+and `.../comments`). Each comment is a claim to check, not a finding to copy.
+Write in the analysis file which ones hold and which do not, with evidence.
 
 Then run /bgw-analysis-flow with the diff as the problem. Its analysis file is
 ~/.claude/analyses/<repo>/<target>.md, target being `pr-<n>` or the branch name.
@@ -50,19 +54,55 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    passes, unchanged lines included: validator, rule, stored row, converter,
    audit, response. Each layer must see the same value. Accepted by one
    layer and dropped or changed by the next is a finding.
+   For each write the diff adds, list every other write in the same operation,
+   unchanged lines included, and the connection and transaction each one uses.
+   Writes meant to commit or roll back together that do not is a finding.
 2. Contracts and types: callers and consumers still hold.
+   When the diff makes a field mandatory or rejects a request it used to accept,
+   find each client that calls it, other repos included, and check that it
+   already sends what is now required. If one does not, state the deploy order.
 3. Security and personal data: input, auth, secrets, what reaches logs.
 4. Errors and edge cases: empty, null, failure, concurrency, retries.
 5. Tests: they exist, and they fail if the logic breaks. Tests that do not
    run locally (E2E, Postman) were grepped for the fields the diff changes.
+   Break each condition the diff adds (filter, join key, bound, validation) once,
+   in the probe worktree below, under its rules. Take
+   `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh" "<path>"`.
+   Use the folder the "Base directory for this skill" line gives, as written, or
+   else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
+   Remove the condition there, run its tests: one must fail. Revert by hand, never
+   with `git checkout`, and check the tree id is the one taken before. It differs:
+   stop, and show `git status` and the diff. tree-id exits non-zero or prints no
+   id: before the removal, skip it; after the revert, stop as when the id differs.
+   Say so. No test fails: a finding, the
+   condition has no test. No worktree: the condition's coverage stays `read`.
+   Picture a second edit: the internals change, the behaviour stays. A test that
+   would fail is tied to the implementation. A test proves nothing when the code
+   under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths or a stated requirement.
 7. Readability: code and docs match the patterns in neighbouring files. Docs
    also match the audience of the file they sit in.
 8. Complexity: run `ponytail:ponytail-review` as a lens.
 9. UI, when the diff touches anything a user sees: check it against
-   `C:\Users\dimoi\Desktop\WORK\app-ui-guidelines.md` and the repo's `DESIGN.md`.
+   `~/Desktop/WORK/app-ui-guidelines.md` and the repo's `DESIGN.md`.
    Cite the rule id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not a finding.
+   Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.
    A broken rule in code the diff did not touch goes under "Out of scope".
+
+Then ask each lesson in ~/.claude/bgw/lessons.md tagged `general` or with this
+repo's tag (its `<repo>` folder under ~/.claude/analyses/) against the diff.
+Write one line per lesson in the analysis file, in the /bgw-task-flow 2b format:
+`- lesson (<source>): <finding id> - <why>`, `does not apply - <why>`, or
+`not asked - <why>`. Missing or empty file: say so in the analysis file.
+A lesson marked `[enforced by <name>.sh]` is run, not asked: from the repo, run
+`bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/<name>.sh"`, with the
+PR number when there is a PR. Its line:
+- exit 0: `does not apply - <name>.sh passed`.
+- exit 1: a finding, with the script's output as its `verified` evidence.
+- exit 2: `not asked - <why>`, and tell me at the checkpoint, with the script's output.
+- exit 127: `ls "$(cd -P "<this skill's folder>" && pwd)/../../scripts"`. It lists the
+  folder, without `<name>.sh`: `not asked - no <name>.sh`, and tell me at the
+  checkpoint. Otherwise: stop and tell me, with the output.
 
 A finding belongs in the review only if the diff causes it, even when it shows
 up in another file. Everything else goes under "Out of scope".
@@ -76,10 +116,43 @@ A finding below its bar drops one severity, or becomes a question.
 When the code fact is `read` or `verified` and only its consequence is
 `assumed`, it stays a finding at the fact's bar. The consequence becomes
 its question. Do not turn the whole finding into a question.
+A "checked, fine" claim that a verdict, a closed question, or a retraction rests
+on needs the `warning` bar: `read` with file:line for each path it covers. A
+claim over several paths (create, update, delete) cites each one. Below that
+bar it stays an open question.
+
+The one or two facts a "fine" verdict rests on may be proven by running them,
+when that is cheap: a test, a small script, a read-only query on local or dev.
+Never on staging or production. A probe that ran is `verified`: name the command
+and what it showed. Not run: the fact stays `read`, and the checkpoint says so.
+- Only in a temporary worktree in the scratchpad, at the reviewed head: fetch
+  the full head SHA, then `git worktree add --detach <path> <head SHA>`. Run `git worktree list` at the
+  start and at the end. Remove only the worktree this review added.
+- Someone else's PR: only from a branch in the same repo. A PR from a fork is
+  untrusted code: no probes.
+- `staged`, or any diff that is not committed: the worktree starts at `HEAD`.
+  Apply the same diff in it (`git diff --cached | git -C <path> apply`) and say
+  so. The apply fails: no probes.
+- First run the tests the probe relies on, unchanged. Red or not runnable (a
+  secret the worktree lacks): no probe on them; say so.
+- The worktree cannot be created: no probes.
 
 Each finding: id (B1, W1, N1 by severity; on re-review, continue the numbering),
 severity, label, file:line, problem, why it matters, suggested fix as code plus
 a short explanation. Write them all to the analysis file.
+
+### Blind pass (not on re-review)
+
+By decision, the main session starts one more fresh sub-agent, alongside phases
+2 and 3. It gets only the diff and the change's intent (PR title and body, or the
+task's goal in a sentence or two): not our analysis, not other reviewers'
+comments. Its brief: "break this change". It returns findings with file:line.
+
+Each of its findings is checked again on the code before it counts: by the review
+sub-agent when the code was written in this session (send it the findings with
+`SendMessage`), otherwise by the main session. Then the evidence bar above
+applies. A finding that holds joins the others, numbered with them. One that does
+not goes on the Dropped list, with the reason.
 
 ### Escapes (my own code only)
 
@@ -105,12 +178,17 @@ In chat, short:
 - Each finding in one line, with its label.
 - Questions for the author, or for me on my own code.
 - Out of scope leads, one line each.
+- Overlap with other reviewers: each finding one of them already raised, with
+  their thread, and each of their claims that did not hold.
+- Blind pass: the findings it added, and the Dropped list with reasons. No
+  result: "Blind pass: no result". On re-review: "Blind pass: n/a on re-review".
 - Escapes, on my own code: each with its proposed lesson and tag, the "seen,
   not applied" items, and any skipped or `## Plan`-only line.
   On re-review: "Escapes: n/a on re-review".
 - Lessons to delete, on my own code, not on re-review: each line that
-  `bash <this skill's folder>/../../scripts/lesson-stats.sh` marks `DELETE?`,
-  with its counts, or "none".
+  `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/lesson-stats.sh"`
+  marks `DELETE?`, with its counts, or "none". It prints no `keep` or `DELETE?`
+  line: say so.
 - Recommended verdict: comment, request changes, or approve.
 
 Then stop. I cut, adjust, or approve findings.
@@ -123,6 +201,8 @@ Someone else's PR, after my yes:
 - Stage a pending review: inline comments on anchorable lines, the rest and the
   summary in the body. Omit the event, so it stays a draft. I submit it.
 - Follow the repo's comment format where it has one.
+- A finding another reviewer already raised is not repeated. Propose a reply on
+  their thread instead, with only what we add.
 
 My own code: nothing leaves the machine. The findings stay in the file and chat.
 No code is changed. I write the fixes, or ask for one explicitly through /bgw-task-flow.
@@ -131,6 +211,12 @@ one line each: `` - `<tag>` - <question> (<repo>, <PR or branch>, <finding id>, 
 The parenthesis is the lesson's source. `<repo>` is the folder name under
 ~/.claude/analyses/. A promoted item keeps its id; one without an id uses its
 kind, for example `out of scope`. Lessons I approved for deletion are removed.
+Before a lesson is appended, ask whether a script could check it: a PR label, a
+file, a command's output. If so, propose the script; writing it is a new
+/bgw-task-flow task in bgw-skills. The lesson carries `[enforced by <name>.sh]`
+before its source only once
+`test -f "$(cd -P "<this skill's folder>" && pwd)/../../scripts/<name>.sh"`
+passes. A marker added to an existing lesson needs my yes.
 Nothing else changes there.
 
 ## Re-review
@@ -138,13 +224,14 @@ Nothing else changes there.
 Start from the existing analysis file.
 For each earlier finding, check the fix in the committed code, not the author's
 claim: `fixed`, `declined-accepted`, `declined-held`, or `still open`, with evidence.
-Then run phases 3 to 5 on the new diff only, without Escapes: what changed since
-the last review.
+Then run phases 3 to 5 on the new diff only, without Escapes and without the
+blind pass: what changed since the last review.
 Recommend approve only when every earlier finding is closed.
 
 ## Never
 
-- Edit, stage, or commit the code under review.
+- Edit, stage, or commit the code under review. Probes change only the
+  temporary worktree.
 - Submit a review, or post anything, without my yes.
 - Write or delete a lesson in ~/.claude/bgw/lessons.md without my yes.
 - Copy tokens, identity numbers, salary, or bank details into comments, chat, or the file.

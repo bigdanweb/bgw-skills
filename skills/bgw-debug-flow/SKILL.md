@@ -7,7 +7,8 @@ description: Structured debugging workflow - reproduce, hypothesise, prove the c
 
 Phases 1 to 3 run once, until the cause is proven.
 Phase 4 loops, once per step from the phase 3 fix plan.
-Phase 5 runs once at the end, over the final diff.
+Phase 5 runs at the end, over the final diff. A red E2E in the touched area
+sends the bug back to phase 4; the summary is still written once.
 Stop and wait for confirmation between every phase and every loop.
 No fix before the cause is proven in phase 3.
 
@@ -19,6 +20,16 @@ Phases 2 and 3 start from the analysis file it wrote.
 Collect the exact symptom: error text, stack, URL or command, environment, time.
 Build a loop that shows the bug on demand: a failing test, a script, a command,
 or a browser path. Make it as small and fast as you can.
+The loop may drive the app live, locally, when the bug is in an endpoint and the
+analysis file names a verify profile. Only for this loop. Follow the profile's
+sections in order: Launch, Doctor, Drive, Evidence (the response, and the stored
+value read back), Cleanup.
+- Never drive an instance you did not start. Launch finds the profile's ports
+  busy: no drive.
+- Cleanup runs before the checkpoint, and after any failure. It stops only the
+  process tree it started, never by name, then checks the ports are free and the
+  data is as before.
+- No profile, or a part fails: name what failed, and build the loop another way.
 Find what differs between where it breaks and where it works:
 environment, versions, data, user, feature flags.
 Cannot reproduce: say so, list what you tried, and stop. Do not guess a fix.
@@ -44,6 +55,9 @@ Output: the ranked list, which checks ran, and what each showed.
 The cause is proven when you can switch the bug on and off through it.
 "This line looks wrong" is not proof.
 Look for the root cause, not only the place where it surfaced.
+Ask whether the state that produced the symptom should ever exist. If not, a guard,
+a retry, a caught error or a clamped value where it surfaced only hides the bug:
+find what produced that state, and fix that.
 
 Output, plain language, no code:
 - Cause: what is actually wrong, and why it produces the symptom.
@@ -55,14 +69,53 @@ Output, plain language, no code:
 
 Write the regression test first. Run it. It must fail, for the reason from phase 3.
 Smallest diff that fixes the cause. Match the patterns already in those files.
-Run the test again: it passes. Run the suite.
+Run the test again: it passes. Run the suite: everything except E2E. E2E does
+not run here; it runs once, before the PR, in phase 5.
+Run the phase 1 loop again, on the same surface: the same command, endpoint, or
+browser path. Quote its output from before the fix and after: it failed, now it
+passes. Inconclusive, or a pass on another surface, is not a pass. A loop that
+is an E2E test runs again in phase 5 instead. A live loop follows the phase 1
+rules, Cleanup included.
+Break each condition the fix adds (filter, join key, bound, validation) once:
+- First run the tests that cover it unchanged. Red or not runnable: no mutation
+  on them; say so.
+- Take `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`.
+  Use the folder the "Base directory for this skill" line gives, as written, or
+  else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
+  Remove the condition or make it strict, run those tests: one must fail. Revert
+  by hand, never with `git checkout`, and check the tree id is the one taken
+  before. It differs: stop, and show `git status` and the diff.
+- tree-id.sh exits non-zero or prints no id: before the mutation, skip it; after
+  the revert, stop as when the id differs. Say so.
+- No local test fails: write the missing test. Only an E2E or Postman test would
+  catch it, and a local test cannot be written: the summary says "covered only by
+  <test>, removing the condition untested". Never call it verified.
 Unrelated failures: report and stop.
 Remove the temporary logging from phase 2.
 End with an explicit line on what you verified and what you could not.
+Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.
+A result whose tree id is not the current one covers older code. Run it again
+before calling the step done.
 
 If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
 ## 5. Summarize (once)
+
+### Before the PR
+
+Runs first, on the final code, before the summary is written.
+- Run E2E once. Log one line in the analysis file under `## E2E log`, never in
+  docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that.
+- Red in an area the fix touched: back to phase 4 with a fix step, then phase 5
+  starts again here. The summary is written once, after a green run.
+- Red only in areas the fix did not touch: report and stop.
+- Cannot run (environment, access): log "E2E not run" and why. The PR is not
+  called ready.
+- Right before the PR is opened, compare the logged tree id with the current one:
+  `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E again
+  and log a new line; the summary stays. Empty: no new run.
+
+### Summary
 
 Write the summary into the analysis file as `## Summary`. If the repo already
 has a docs/ folder, also write it as docs/<bug-name>.md. Aim it at both a
