@@ -240,6 +240,14 @@ then run `bash scripts/check-text.sh <spec>` from the folder the paths start in.
 Use `=1` for the new wording and `=0` for the wording it replaces, so text added next
 to the old text still fails. It prints one PASS or FAIL per line, and exits 1 if any fail.
 
+## Tree id
+
+[`scripts/tree-id.sh`](scripts/tree-id.sh) prints one hash for the working tree as it is
+now: tracked files with their edits, plus new untracked files, without ignored ones.
+The flows use it to check that a temporary change was fully reverted (the hash matches
+the one taken before), and to name the exact code a piece of evidence ran on. It never
+touches the real index or the files. `bash scripts/tree-id.sh [folder]`, exit 2 outside git.
+
 ## Install
 
 ```powershell
