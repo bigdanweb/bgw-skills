@@ -235,9 +235,10 @@ in the 2b form:
 A run is pending when it exits 1, every check it flags is `MISSING` or not finished
 (`QUEUED`, `IN_PROGRESS`, `PENDING`, `WAITING`, `REQUESTED`, `EXPECTED`), and one of
 them is not finished or the head has no checks yet. Any other exit 1 is a finding.
-Pending: write `not asked - checks not finished on the head; run again from <the main
-checkout>: <the command>`, tell me, with the output, and end with "not ready: <lesson>
-pending". Called ready means the message that says the task is done or the PR can be
-merged; none is sent while a line is pending. When I say CI has finished, run it again
-from that folder; its line replaces the pending one. A head with no checks then is a
-finding.
+The first run, right after the PR opens, is pending whenever every check it flags is
+`MISSING` or not finished. Pending: write `not asked - checks not finished on the head;
+run again from <the main checkout>: <the command>`, tell me, with the output, and end
+with "not ready: <lesson> pending". Called ready means the message that says the task
+is done or the PR can be merged; none is sent while a line is pending. When I say CI
+has finished, run it again from that folder; its line replaces the pending one. A head
+with no checks then is a finding.
