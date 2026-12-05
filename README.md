@@ -187,6 +187,18 @@ the count and every label. Exit 2 when the argument is not a number or `gh` fail
 then names the folder and `GH_REPO`. `gh` picks the repository from the current folder's
 git remote, or from `GH_REPO` when set.
 
+[`scripts/pr-checks-on-head.sh`](scripts/pr-checks-on-head.sh) `<PR number>` checks the
+lesson on CI after a base merge: the named checks ran on the PR's head commit and passed,
+not only on the commit before. Name them per repository in `~/.claude/bgw/checks/<repo>`,
+one per line, for example `build` and `e2e`. Use the `name` field of
+`gh pr checks <n> --json name`; the terminal table adds the workflow and event.
+`gh pr checks` keeps the newest run of each check. A named check must be on the head with
+state `SUCCESS`; any other check passes as `SUCCESS`, `SKIPPED` or `NEUTRAL`, and a check
+still running is a finding. A run started with `gh workflow run` is not seen: re-run from
+the PR's Checks tab instead. Every outcome lists the head's checks. Exit 2 when the
+argument is not a number, `gh` fails, or the repository has no names file; the lesson is
+then not asked there.
+
 ### bgw-improve-flow
 
 ![bgw-improve-flow](assets/bgw-improve-flow.svg)
