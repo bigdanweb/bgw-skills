@@ -7,7 +7,8 @@ description: Structured workflow for a non-trivial task - research, plan, challe
 
 Phases 1, 2 and 2b run once for the whole task.
 Phases 3 and 4 loop, once per sub-step from the phase 2 plan.
-Phase 5 runs once at the end, over the final diff.
+Phase 5 runs at the end, over the final diff. A red E2E in the touched area
+sends the task back to phases 3 and 4; the summary is still written once.
 Stop and wait for confirmation between every phase and every loop.
 
 ## 1. Research
