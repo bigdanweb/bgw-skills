@@ -54,6 +54,9 @@ Output: the ranked list, which checks ran, and what each showed.
 The cause is proven when you can switch the bug on and off through it.
 "This line looks wrong" is not proof.
 Look for the root cause, not only the place where it surfaced.
+Ask whether the state that produced the symptom should ever exist. If not, a guard,
+a retry, a caught error or a clamped value where it surfaced only hides the bug:
+find what produced that state, and fix that.
 
 Output, plain language, no code:
 - Cause: what is actually wrong, and why it produces the symptom.

@@ -98,7 +98,9 @@ No fix before the cause is proven.
    the loop may drive the app live through the repo's verify profile, then clean up.
 2. Hypothesise: two to four ranked causes, each with a check that rules it out.
    One change at a time.
-3. Prove the cause: you can switch the bug on and off through it.
+3. Prove the cause: you can switch the bug on and off through it. If the state
+   behind the symptom should never exist, the fix goes where that state is made,
+   not in a guard where it surfaced.
 4. Fix, per step: the regression test first and failing for the right reason,
    then the smallest fix, then the suite. Temporary logging is removed.
 5. Summarise: `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
