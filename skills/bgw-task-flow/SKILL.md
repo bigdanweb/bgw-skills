@@ -111,6 +111,15 @@ Run the test suite: everything except E2E. E2E does not run here; it runs once,
 before the PR, in phase 5.
 Tests the suite does not run (E2E, Postman): grep them for every field and
 response value the change touches.
+Break each condition the step adds (filter, join key, bound, validation) once:
+- First run the tests that cover it unchanged. Red or not runnable: no mutation
+  on them; say so.
+- Take `bash <this skill's folder>/../../scripts/tree-id.sh`. Remove the condition
+  or make it strict, run those tests: one must fail. Revert by hand, never with
+  `git checkout`, and check the tree id is the one taken before.
+- No local test fails: write the missing test. Only an E2E or Postman test would
+  catch it, and a local test cannot be written: the summary says "covered only by
+  <test>, removing the condition untested". Never call it verified.
 A text-only change with no suite: write its checks as a spec for
 `<this skill's folder>/../../scripts/check-text.sh` and run it. `=1` for the new
 wording, `=0` for the wording it replaces.
