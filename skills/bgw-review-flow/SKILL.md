@@ -65,6 +65,13 @@ Review the diff against these criteria, plus any area skills or plans the repo h
 4. Errors and edge cases: empty, null, failure, concurrency, retries.
 5. Tests: they exist, and they fail if the logic breaks. Tests that do not
    run locally (E2E, Postman) were grepped for the fields the diff changes.
+   Break each condition the diff adds (filter, join key, bound, validation) once,
+   in the probe worktree below, under its rules. Take
+   `bash <this skill's folder>/../../scripts/tree-id.sh <path>`, remove the
+   condition there, run its tests: one must fail. Revert by hand, never with
+   `git checkout`, and check the tree id is the one taken before. It differs:
+   stop, and show `git status` and the diff. No test fails: a finding, the
+   condition has no test. No worktree: the condition's coverage stays `read`.
 6. Performance: only on hot paths or a stated requirement.
 7. Readability: code and docs match the patterns in neighbouring files. Docs
    also match the audience of the file they sit in.

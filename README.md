@@ -134,6 +134,8 @@ your own changes, and re-reviews after fixes.
    The one or two facts a "fine" verdict rests on may be proven by a probe, in a
    temporary worktree at the reviewed head, never in your checkout. Same-repo
    branches only, never a fork; tests run unchanged first; local or dev only.
+   In the same worktree, each condition the diff adds is broken once; if no test
+   fails, that is a finding.
    A "checked, fine" claim that a verdict rests on needs `read` with file:line
    for every path it covers. Each lesson in `~/.claude/bgw/lessons.md` is asked
    against the diff.
