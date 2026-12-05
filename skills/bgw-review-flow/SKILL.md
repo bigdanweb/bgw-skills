@@ -128,6 +128,19 @@ Each finding: id (B1, W1, N1 by severity; on re-review, continue the numbering),
 severity, label, file:line, problem, why it matters, suggested fix as code plus
 a short explanation. Write them all to the analysis file.
 
+### Blind pass (not on re-review)
+
+By decision, the main session starts one more fresh sub-agent, alongside phases
+2 and 3. It gets only the diff and the change's intent (PR title and body, or the
+task's goal in a sentence or two): not our analysis, not other reviewers'
+comments. Its brief: "break this change". It returns findings with file:line.
+
+Each of its findings is checked again on the code before it counts: by the review
+sub-agent when the code was written in this session (send it the findings with
+`SendMessage`), otherwise by the main session. Then the evidence bar above
+applies. A finding that holds joins the others, numbered with them. One that does
+not goes on the Dropped list, with the reason.
+
 ### Escapes (my own code only)
 
 Find the task's analysis file in ~/.claude/analyses/<repo>/: the one with
@@ -154,6 +167,8 @@ In chat, short:
 - Out of scope leads, one line each.
 - Overlap with other reviewers: each finding one of them already raised, with
   their thread, and each of their claims that did not hold.
+- Blind pass: the findings it added, and the Dropped list with reasons. No
+  result: "Blind pass: no result". On re-review: "Blind pass: n/a on re-review".
 - Escapes, on my own code: each with its proposed lesson and tag, the "seen,
   not applied" items, and any skipped or `## Plan`-only line.
   On re-review: "Escapes: n/a on re-review".
@@ -189,8 +204,8 @@ Nothing else changes there.
 Start from the existing analysis file.
 For each earlier finding, check the fix in the committed code, not the author's
 claim: `fixed`, `declined-accepted`, `declined-held`, or `still open`, with evidence.
-Then run phases 3 to 5 on the new diff only, without Escapes: what changed since
-the last review.
+Then run phases 3 to 5 on the new diff only, without Escapes and without the
+blind pass: what changed since the last review.
 Recommend approve only when every earlier finding is closed.
 
 ## Never

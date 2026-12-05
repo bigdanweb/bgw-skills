@@ -143,8 +143,12 @@ your own changes, and re-reviews after fixes.
    On your own code, a `blocker` or `warning` that neither the plan nor its
    challenge foresaw is an escape, and gets a proposed lesson: the question that
    would have caught it at planning.
+   A blind pass runs alongside, except on re-review: a fresh sub-agent that sees
+   only the diff and its intent tries to break the change. Its findings are
+   checked again before they count; the rest go on a Dropped list with the reason.
 4. Checkpoint: severity counts, findings, questions, out-of-scope leads, overlap
-   with other reviewers, escapes, lessons to delete, and a recommended verdict.
+   with other reviewers, blind pass and Dropped list, escapes, lessons to delete,
+   and a recommended verdict.
    Then it stops.
 5. Deliver: for someone else's PR, after your yes, a pending review that you
    submit yourself. A finding another reviewer already raised becomes a reply
