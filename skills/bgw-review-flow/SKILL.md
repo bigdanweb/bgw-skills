@@ -51,7 +51,11 @@ In a replay (/bgw-task-flow): `Threads: n/a in a replay`.
 Each comment by another reviewer, in a thread, a review body or the Conversation tab,
 is a claim to check, not a finding to copy. Judge it on the commit it was written on
 (its `@<sha>`), at the `warning` bar: `read` with file:line for each path it covers.
-Write in the analysis file which ones hold and which do not, with evidence.
+A reply's `@<sha>` is the commit its thread was opened on; the reply may describe a later one.
+A part only the ticket, the data or another repository can settle is `not checked`, with
+why; it never counts as not holding.
+Write in the analysis file which ones hold and which do not, with evidence. A claim in a
+review body or the Conversation tab gets that verdict only, no label.
 Bots get the same bar. A bot claim that does not hold goes only on the checkpoint's
 `Threads:` line, with its reason and file:line.
 Then label each thread at the PR's head:
@@ -153,7 +157,7 @@ approve. A re-review runs it again; with no new commits, only that script runs.
 
 A finding belongs in the review only if the diff causes it, even when it shows
 up in another file. Everything else goes under "Out of scope".
-Save the target's diff to a file once: someone else's PR, `gh pr diff <n>` at the
+Save the target's diff to a file once: someone else's PR, `gh pr diff <PR URL>` at the
 reviewed head (note its `headRefOid`); my branch, `git diff <base>...HEAD`; `staged`,
 `git diff --cached`; `commit`, `git diff HEAD~1 HEAD`; a replay, `git diff <base>...<head>`.
 On re-review, phase 3 uses the new diff, `git diff <reviewed head>...<new head>`.
