@@ -170,6 +170,13 @@ counts those lines; a lesson asked 10 times since its last finding is marked `DE
 and `bgw-review-flow` proposes deleting it at the checkpoint. Only a finding id (B1, W2,
 N3, C4, R5) counts as a hit; any other status, such as `Q1`, counts as asked.
 
+A lesson a script can check is enforced: its line carries `[enforced by <name>.sh]`
+before the source, and `scripts/<name>.sh` in this repository checks it. The script
+runs from the target repository, with the PR number as its argument when there is a
+PR. Exit 0: passed. Exit 1: a finding, its output the evidence. Exit 2: could not run
+(for example, the PR does not exist yet). `bgw-review-flow` runs it in phase 3 and
+proposes new scripts at Deliver; writing one is a separate `bgw-task-flow` task.
+
 ### bgw-improve-flow
 
 ![bgw-improve-flow](assets/bgw-improve-flow.svg)

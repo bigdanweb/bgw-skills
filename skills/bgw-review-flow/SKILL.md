@@ -90,6 +90,12 @@ repo's tag (its `<repo>` folder under ~/.claude/analyses/) against the diff.
 Write one line per lesson in the analysis file, in the /bgw-task-flow 2b format:
 `- lesson (<source>): <finding id> - <why>`, `does not apply - <why>`, or
 `not asked - <why>`. Missing or empty file: say so in the analysis file.
+A lesson marked `[enforced by <name>.sh]` is run, not asked: from the repo, run
+`<this skill's folder>/../../scripts/<name>.sh`, with the PR number when there
+is a PR. Its line:
+- exit 0: `does not apply - <name>.sh passed`.
+- exit 1: a finding, with the script's output as its `verified` evidence.
+- exit 2, or no such script: `not asked - <why>`.
 
 A finding belongs in the review only if the diff causes it, even when it shows
 up in another file. Everything else goes under "Out of scope".
@@ -197,6 +203,11 @@ one line each: `` - `<tag>` - <question> (<repo>, <PR or branch>, <finding id>, 
 The parenthesis is the lesson's source. `<repo>` is the folder name under
 ~/.claude/analyses/. A promoted item keeps its id; one without an id uses its
 kind, for example `out of scope`. Lessons I approved for deletion are removed.
+Before a lesson is appended, ask whether a script could check it: a PR label, a
+file, a command's output. If so, propose the script; writing it is a new
+/bgw-task-flow task in bgw-skills. The lesson carries `[enforced by <name>.sh]`
+before its source only once `<this skill's folder>/../../scripts/<name>.sh`
+exists. A marker added to an existing lesson needs my yes.
 Nothing else changes there.
 
 ## Re-review
