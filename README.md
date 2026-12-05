@@ -135,7 +135,8 @@ your own changes, and re-reviews after fixes.
    temporary worktree at the reviewed head, never in your checkout. Same-repo
    branches only, never a fork; tests run unchanged first; local or dev only.
    In the same worktree, each condition the diff adds is broken once; if no test
-   fails, that is a finding.
+   fails, that is a finding. Tests that would break on a pure refactor, or that
+   check a value the tested code computed, are flagged too.
    A "checked, fine" claim that a verdict rests on needs `read` with file:line
    for every path it covers. Each lesson in `~/.claude/bgw/lessons.md` is asked
    against the diff.
@@ -179,6 +180,8 @@ A second look at finished work. Review asks "is this change correct?"; improve a
    `web-design-guidelines` when the scope renders UI. Each item is tagged
    `introduced` or `pre-existing`, carries an evidence label, and every cited line
    is re-read before you see it. Code written in the same session gets a fresh sub-agent.
+   The tests lens asks whether a test would break on a pure refactor, or proves
+   nothing because the code under test computes its expected value.
 3. Checkpoint: one table ordered by value for effort, next-step ideas apart,
    rejected items with a reason. Then it stops and you pick.
 4. Briefs: one per picked item, for a session with no context: the starting SHA

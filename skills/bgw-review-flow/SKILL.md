@@ -72,6 +72,9 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    `git checkout`, and check the tree id is the one taken before. It differs:
    stop, and show `git status` and the diff. No test fails: a finding, the
    condition has no test. No worktree: the condition's coverage stays `read`.
+   Picture a second edit: the internals change, the behaviour stays. A test that
+   would fail is tied to the implementation. A test proves nothing when the code
+   under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths or a stated requirement.
 7. Readability: code and docs match the patterns in neighbouring files. Docs
    also match the audience of the file they sit in.

@@ -42,6 +42,9 @@ Lenses, each answered or marked "n/a" with the reason:
 3. Consistency: patterns that differ from neighbouring files. Name the exemplar file.
 4. Sturdiness: error paths, empty and null cases, retries left thin.
 5. Tests: do they fail if the logic breaks? Gaps on the paths that matter.
+   Picture a second edit: the internals change, the behaviour stays. A test that
+   would fail is tied to the implementation. A test proves nothing when the code
+   under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths, with evidence.
 7. UI, when the scope renders something: run `web-design-guidelines` as a lens.
 8. Next step: what the code itself points at - TODO clusters, half-built pieces,
