@@ -212,6 +212,16 @@ PR's URL. A bare number is refused, because `gh` would read that number's PR in 
 folder's repository. Exit 2 when the argument is wrong, `gh` fails, or its output is
 unexpected; 127 when `gh` or `awk` is missing.
 
+[`scripts/diff-gate.sh`](scripts/diff-gate.sh) `<diff-file> <anchor>...` says, for each anchor
+(`path:line`, `path:start-end`, either with `:LEFT` for a deleted line), whether the diff changed
+that line and whether GitHub can anchor an inline comment there: `changed`, `context` (inside a
+hunk, unchanged), `outside` (with the nearest hunk), or `no-file` (a renamed file names its new
+path). Each anchor that can be anchored also prints a `payload` line with `path`, `line`, `side`,
+and `start_line` and `start_side` for a range, to build the review's `comments[]` from.
+Review-flow uses it to place findings in phase 3 and to check every inline comment before the
+pending review in phase 5. Exit 1 when an anchor cannot be anchored; 2 when it could not run
+(no anchors, unreadable or empty diff, malformed anchor); 127 when `awk` is missing.
+
 ### bgw-improve-flow
 
 ![bgw-improve-flow](assets/bgw-improve-flow.svg)
