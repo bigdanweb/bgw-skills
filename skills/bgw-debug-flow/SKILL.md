@@ -79,11 +79,14 @@ rules, Cleanup included.
 Break each condition the fix adds (filter, join key, bound, validation) once:
 - First run the tests that cover it unchanged. Red or not runnable: no mutation
   on them; say so.
-- Take `bash <this skill's folder>/../../scripts/tree-id.sh`. Remove the condition
-  or make it strict, run those tests: one must fail. Revert by hand, never with
-  `git checkout`, and check the tree id is the one taken before. It differs:
-  stop, and show `git status` and the diff.
-- tree-id.sh exits 2 (not a git work tree): no mutation; say so.
+- Take `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`.
+  Use the folder the "Base directory for this skill" line gives, as written, or
+  else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
+  Remove the condition or make it strict, run those tests: one must fail. Revert
+  by hand, never with `git checkout`, and check the tree id is the one taken
+  before. It differs: stop, and show `git status` and the diff.
+- tree-id.sh exits non-zero or prints no id: before the mutation, skip it; after
+  the revert, stop as when the id differs. Say so.
 - No local test fails: write the missing test. Only an E2E or Postman test would
   catch it, and a local test cannot be written: the summary says "covered only by
   <test>, removing the condition untested". Never call it verified.
