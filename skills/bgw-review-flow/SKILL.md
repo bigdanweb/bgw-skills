@@ -30,8 +30,8 @@ from the default, show both candidates and ask.
 Re-review: an analysis file for this target already exists. Go to "Re-review".
 
 Code written in this session: run phases 2 and 3 in a fresh sub-agent,
-so the author does not grade its own work. Its brief names the task's
-analysis file, or says there is none, for Escapes.
+so the author does not grade its own work. Its brief names this skill's folder,
+for the scripts, and the task's analysis file, or says there is none, for Escapes.
 
 ## 2. Orient and analyse
 
@@ -67,10 +67,14 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    run locally (E2E, Postman) were grepped for the fields the diff changes.
    Break each condition the diff adds (filter, join key, bound, validation) once,
    in the probe worktree below, under its rules. Take
-   `bash <this skill's folder>/../../scripts/tree-id.sh <path>`, remove the
-   condition there, run its tests: one must fail. Revert by hand, never with
-   `git checkout`, and check the tree id is the one taken before. It differs:
-   stop, and show `git status` and the diff. No test fails: a finding, the
+   `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh" "<path>"`.
+   Use the folder the "Base directory for this skill" line gives, as written, or
+   else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
+   Remove the condition there, run its tests: one must fail. Revert by hand, never
+   with `git checkout`, and check the tree id is the one taken before. It differs:
+   stop, and show `git status` and the diff. tree-id exits non-zero or prints no
+   id: before the removal, skip it; after the revert, stop as when the id differs.
+   Say so. No test fails: a finding, the
    condition has no test. No worktree: the condition's coverage stays `read`.
    Picture a second edit: the internals change, the behaviour stays. A test that
    would fail is tied to the implementation. A test proves nothing when the code
@@ -91,11 +95,14 @@ Write one line per lesson in the analysis file, in the /bgw-task-flow 2b format:
 `- lesson (<source>): <finding id> - <why>`, `does not apply - <why>`, or
 `not asked - <why>`. Missing or empty file: say so in the analysis file.
 A lesson marked `[enforced by <name>.sh]` is run, not asked: from the repo, run
-`<this skill's folder>/../../scripts/<name>.sh`, with the PR number when there
-is a PR. Its line:
+`bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/<name>.sh"`, with the
+PR number when there is a PR. Its line:
 - exit 0: `does not apply - <name>.sh passed`.
 - exit 1: a finding, with the script's output as its `verified` evidence.
-- exit 2, or no such script: `not asked - <why>`.
+- exit 2: `not asked - <why>`, and tell me at the checkpoint, with the script's output.
+- exit 127: `ls "$(cd -P "<this skill's folder>" && pwd)/../../scripts"`. It lists the
+  folder, without `<name>.sh`: `not asked - no <name>.sh`, and tell me at the
+  checkpoint. Otherwise: stop and tell me, with the output.
 
 A finding belongs in the review only if the diff causes it, even when it shows
 up in another file. Everything else goes under "Out of scope".
@@ -179,8 +186,9 @@ In chat, short:
   not applied" items, and any skipped or `## Plan`-only line.
   On re-review: "Escapes: n/a on re-review".
 - Lessons to delete, on my own code, not on re-review: each line that
-  `bash <this skill's folder>/../../scripts/lesson-stats.sh` marks `DELETE?`,
-  with its counts, or "none".
+  `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/lesson-stats.sh"`
+  marks `DELETE?`, with its counts, or "none". It prints no `keep` or `DELETE?`
+  line: say so.
 - Recommended verdict: comment, request changes, or approve.
 
 Then stop. I cut, adjust, or approve findings.
@@ -206,8 +214,9 @@ kind, for example `out of scope`. Lessons I approved for deletion are removed.
 Before a lesson is appended, ask whether a script could check it: a PR label, a
 file, a command's output. If so, propose the script; writing it is a new
 /bgw-task-flow task in bgw-skills. The lesson carries `[enforced by <name>.sh]`
-before its source only once `<this skill's folder>/../../scripts/<name>.sh`
-exists. A marker added to an existing lesson needs my yes.
+before its source only once
+`test -f "$(cd -P "<this skill's folder>" && pwd)/../../scripts/<name>.sh"`
+passes. A marker added to an existing lesson needs my yes.
 Nothing else changes there.
 
 ## Re-review
