@@ -13,6 +13,9 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
 
 - Restate the problem in one or two plain sentences.
 - Record `git status` as the starting state.
+- `<repo>` is the main checkout's folder name, also from a worktree:
+  `basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`.
+  Outside a git repo, the current folder's name. Every bgw flow uses this name.
 - Create the analysis file: ~/.claude/analyses/<repo>/<task>.md.
   Task name: the ticket key if there is one, else a short kebab-case slug.
   Update it after every round. It is the source of truth, not the chat.

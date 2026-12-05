@@ -42,6 +42,7 @@ in rounds and stops after each one.
   and checks against the starting `git status`. Anything on staging, production,
   or an external system needs your yes.
 - Output lives in `~/.claude/analyses/<repo>/<task>.md`, outside every repository.
+  `<repo>` is the main checkout's folder name, the same from a worktree.
 - Complete when every claim the decision rests on is `verified` or `told`.
 
 ### bgw-task-flow
