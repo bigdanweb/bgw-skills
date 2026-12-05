@@ -104,7 +104,8 @@ No fix before the cause is proven.
 4. Fix, per step: the regression test first and failing for the right reason,
    then the smallest fix, then the suite. Temporary logging is removed. The phase 1
    loop runs again on the same surface and must go from fail to pass. Each
-   condition the fix adds is broken once, as in `bgw-task-flow`.
+   condition the fix adds is broken once, as in `bgw-task-flow`. Each result names
+   `HEAD` and the tree id it ran on.
 5. Summarise: `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
    the repo already has a `docs/` folder. Symptom, cause, fix, why it was missed,
    and a diagram of the failing path before and after.

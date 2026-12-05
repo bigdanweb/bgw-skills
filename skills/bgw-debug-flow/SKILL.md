@@ -86,6 +86,9 @@ Break each condition the fix adds (filter, join key, bound, validation) once:
 Unrelated failures: report and stop.
 Remove the temporary logging from phase 2.
 End with an explicit line on what you verified and what you could not.
+Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.
+A result whose tree id is not the current one covers older code. Run it again
+before calling the step done.
 
 If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
