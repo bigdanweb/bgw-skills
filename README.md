@@ -249,6 +249,16 @@ then run `bash scripts/check-text.sh <spec>` from the folder the paths start in.
 
 Use `=1` for the new wording and `=0` for the wording it replaces, so text added next
 to the old text still fails. It prints one PASS or FAIL per line, and exits 1 if any fail.
+`bgw-task-flow` saves each step's spec in `~/.claude/analyses/<repo>/specs/<task>/`
+and runs them all again before the PR.
+
+A spec only proves the words are there. A skill change made because a review missed
+something is also replayed: a fresh sub-agent reviews the missed PR again with the
+changed skill, from a clone that holds only its two SHAs, and must catch the case.
+A second, unrelated PR is replayed as a witness, to show the change adds no false
+findings. Replays write to `~/.claude/bgw/replays/`, so `lesson-stats.sh` ignores
+them. A process rule with no case to replay stays "verified as text only" until
+its first real use.
 
 ## Tree id
 
