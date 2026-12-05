@@ -27,8 +27,11 @@
 
 ## Tests
 - Run the suite before saying you're done. Here "suite" means everything except E2E.
-- E2E runs once, at the end, right before opening a PR. Not after each step or commit.
+- E2E runs once, on the final code, right before opening a PR. Not after each step
+  or commit. Again only if code changes after that run; a docs-only change does not count.
   This overrides any skill or flow that asks for E2E earlier: defer it to that point.
+- A live call through a repo's verify profile is not E2E. The bgw flows may make one
+  per step that changes an endpoint, and in a debug repro loop.
 - Tests failing in areas I didn't touch: report them and stop. Don't fix.
 
 ## Honesty
