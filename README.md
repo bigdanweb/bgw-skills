@@ -32,11 +32,20 @@ looks for what could be better and writes briefs for the next `bgw-task-flow`.
 Understands a problem completely before anything is planned or changed. It works
 in rounds and stops after each one.
 
-- Round 1 covers seven lenses: code, data and contracts, business logic, processes,
-  history, tests, failure modes. A lens that does not apply is marked "n/a" with a
-  reason. Later rounds go one level deeper, only on the branches you pick.
+- It picks a size first: `small` (one area, no schema, contract or process change)
+  or `full`. Round 1 covers seven lenses: code, data and contracts, business logic,
+  processes, history, tests, failure modes. `full` works every lens; `small` works
+  code, business logic and tests, and gives the others one line each. A lens that
+  does not apply is marked "n/a" with a reason. Later rounds go one level deeper,
+  only on the branches you pick.
+- Round 1 runs the behaviour the problem is about once, where that needs no app
+  start, so the main claim is `verified`. It also asks whether the state or code
+  should exist at all.
 - Every claim carries an evidence label: `verified` (ran something), `read` (read
-  code or a sub-agent summary), `told` (from you or the ticket), `assumed` (a guess).
+  code at file:line, or docs; a sub-agent summary is `read (sub-agent)`), `told`
+  (from you or the ticket), `assumed` (a guess).
+- Each checkpoint lists the claims the decision rests on that are not yet
+  `verified` or `told`, with what would settle each one.
 - It answers what it can by itself and asks you only about intent, business rules,
   priorities, and access, in one batch per round.
 - It may run read-only commands and make temporary repo changes, which it removes
@@ -45,8 +54,9 @@ in rounds and stops after each one.
 - Output lives in `~/.claude/analyses/<repo>/<task>.md`, outside every repository.
   `<repo>` is the main checkout's folder name, the same from a worktree.
 - It looks for the repo's verify profile in `~/.claude/bgw/verify/<repo>/` and
-  writes its path in the analysis file, or points you to `bgw-verify-setup`. It
-  never starts the app itself.
+  writes its path in the analysis file, or points you to `bgw-verify-setup`. A
+  `NONE` file there, holding the reason, marks a repo with no app to run and stops
+  the reminder. It never starts the app itself.
 - It reads earlier analyses of the same repo that touch the same files. Their facts
   count as `read` until re-run. A review skips this, so it is not anchored.
 - Complete when every claim the decision rests on is `verified` or `told`.

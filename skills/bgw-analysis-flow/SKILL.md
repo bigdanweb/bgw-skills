@@ -12,6 +12,9 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
 ## Setup
 
 - Restate the problem in one or two plain sentences.
+- Pick the size and say why in one line. `small`: one area, no change to a
+  schema, contract, or process. `full`: anything else. I may change it at the
+  first checkpoint.
 - Record `git status` as the starting state.
 - `<repo>` is the main checkout's folder name, also from a worktree:
   `basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"`.
@@ -21,8 +24,11 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
   Update it after every round. It is the source of truth, not the chat.
 - Look for the repo's verify profile: ~/.claude/bgw/verify/<repo>/README.md.
   Found, with Launch, Doctor, Drive, Evidence and Cleanup sections: write its
-  path in the analysis file; the calling flow verifies live with it. Missing, or
-  a section missing: say so at the first checkpoint and point to /bgw-verify-setup.
+  path in the analysis file; the calling flow verifies live with it. No README.md
+  but a NONE file there: write "no verify profile: <the reason in NONE>" and say
+  nothing more. Neither, or a section missing: say so at the first checkpoint and
+  point to /bgw-verify-setup. A repo with no app to run gets a NONE file holding
+  the reason instead, written on my yes.
   This flow never starts the app.
 - A question that blocks the whole analysis (which of two flows is the real one,
   which environment): ask it immediately, alone. Everything else waits for the checkpoint.
@@ -31,20 +37,23 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
 
 Every claim carries exactly one:
 - `verified`: ran something and saw the result. Name what was run.
-- `read`: read code, docs, or a sub-agent's summary. Not executed.
+- `read`: read code or docs. Not executed. Code is cited as file:line.
+  A sub-agent's summary is `read (sub-agent)`.
 - `told`: from me, or written in the ticket.
 - `assumed`: a guess. Say why it seems likely.
 
-Reading code is not verification. Sub-agent findings are always `read`.
+Reading code is not verification. Sub-agent findings are always `read (sub-agent)`.
 
-## Round 1: every lens
+## Round 1: the lenses
 
 For each lens, write the questions it raises, then answer them or mark them open.
-A lens that does not apply: "n/a" with the reason. Never skip one silently.
+`full`: every lens in full. `small`: lenses 1, 3 and 6 in full; every other lens
+gets one line, what it would check or "n/a" with the reason. Never skip one silently.
 
 1. Code: callers, callees, data flow, state, caching.
 2. Data and contracts: types, schemas, APIs, database, what goes in and out.
 3. Business logic: rules, edge cases, who is affected and what they see.
+   Should this state or code exist at all?
 4. Processes: CI, deploy, feature flags, translations, approvals, other teams.
 5. History: git log and blame, earlier PRs and tickets. Why is it like this?
 6. Tests: what the current tests cover, and what they miss.
@@ -53,8 +62,13 @@ A lens that does not apply: "n/a" with the reason. Never skip one silently.
 Round 1 covers level 1 (the code touched directly) and level 2 (its direct
 callers, callees, and consumers). Deeper levels wait for later rounds.
 
+Observe the behaviour the problem is about once, where it runs without starting
+the app: a test, a script, a read-only query on dev, a page already running.
+Write what ran and what it showed, as `verified`. It cannot run: say why.
+
 Once lens 1 names the files and symbols touched, grep ~/.claude/analyses/<repo>/
-for them, this analysis file excluded. Read the verdict and summary of each match.
+for them, this analysis file excluded. Read the verdict and summary of the five
+newest matches, and give the count of the rest.
 A fact taken from them is `read` until it is re-run on HEAD. No match: write
 "no earlier analyses". Skip this when /bgw-review-flow called this flow, so the
 reviewer forms its findings without earlier analyses.
@@ -92,7 +106,7 @@ It returns conclusions, not file contents.
 
 In chat, short:
 - What this round found, with labels.
-- Label count: n verified / n read / n told / n assumed.
+- Decision claims not yet `verified` or `told`, each with what would settle it.
 - Questions for me, in one batch, each with your recommended answer.
 - Open branches: the level each needs and what it would settle. Recommend which to take.
 - Temporary changes: all removed, `git status` matches the start.
@@ -101,13 +115,14 @@ Then stop.
 
 ## Done
 
-Complete when every claim the decision rests on is `verified` or `told`, and every
+Complete when every decision claim is `verified` or `told`, and every
 open question is answered or written down with the reason it cannot be.
 If it is not complete, say so plainly and name what is missing.
 
 The analysis part of the file has this shape:
 - Problem: in plain words.
 - What we know: every claim, labelled.
+- Decision claims: the claims the decision rests on, each with its label.
 - Adjacent impact: what else is touched, and how.
 - Open questions: for me, and for yourself.
 - Risks.
