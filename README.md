@@ -66,7 +66,9 @@ in rounds and stops after each one.
 ![bgw-task-flow](assets/bgw-task-flow.svg)
 
 Research, plan, challenge, implement, verify, summarise. Stops for confirmation
-between every phase and every step.
+after research, at the challenge checkpoint, and before the PR. The steps in between
+run on, unless a check stays red, a step cannot be verified, or the plan turns out
+wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
 
 1. Research: runs `bgw-analysis-flow`.
 2. Plan: written into the analysis file as `## Plan`. Technical and business view,
@@ -79,7 +81,9 @@ between every phase and every step.
    behaviour with no stated reason, a missing dependencies table, or the answer a
    lesson warns against. A lesson enforced by a script is still asked here; its
    script runs once the PR is open. At most two rounds; the second only if the
-   design changed. Run without stops,
+   design changed, and for a `small` task only if a blocker changed it. A plan
+   found wrong during implementation is revised and, if its design changed,
+   challenged again on what changed. Run without stops,
    it applies blockers itself and leaves the rest for the summary.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
 4. Verify, per step: run the suite (never E2E here), review the diff, say what was
@@ -89,14 +93,18 @@ between every phase and every step.
    `HEAD` and the tree id it ran on; a result on an older tree id is run again.
    A step that changes an endpoint is also driven live through the repo's verify
    profile, then cleaned up; without a working profile it is "not verified live".
+   It commits each verified step, with the step's title, and never pushes.
 5. Summarise: starts with "Before the PR": E2E once on the final code, logged in
    the analysis file with `HEAD` and the tree id, and every saved spec run again.
    A red E2E in the touched area sends the task back to phases 3 and 4. E2E runs
    again before the PR only if code (not docs) changed since the logged run.
-   Then `## Summary` in the analysis file, and `docs/<task-name>.md` too when
-   the repo already has a `docs/` folder. Technical and business sections, one
-   Mermaid diagram per section, and adjacent items you noticed but did not fix.
-   Once the PR is open, lesson scripts that check a PR run and log their lesson lines.
+   Then `## Summary` in the analysis file only, not in the repo's `docs/`.
+   Technical and business sections, a Mermaid diagram only when the flow branches
+   or has more than one actor (never for `small`), and adjacent items you noticed
+   but did not fix.
+   Once the PR is open, lesson scripts that check a PR run and log their lesson lines
+   (rules in `skills/bgw-task-flow/after-the-pr.md`; a replay of a review miss is in
+   `replay-a-miss.md` next to it).
    A script that exits 1 only because checks on the head have not finished is held
    as pending: the PR is not called ready until it runs again, after you say CI has
    finished.

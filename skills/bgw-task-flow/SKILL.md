@@ -9,7 +9,11 @@ Phases 1, 2 and 2b run once for the whole task.
 Phases 3 and 4 loop, once per sub-step from the phase 2 plan.
 Phase 5 runs at the end, over the final diff. A red E2E in the touched area
 sends the task back to phases 3 and 4; the summary is still written once.
-Stop and wait for confirmation between every phase and every loop.
+The size is the one /bgw-analysis-flow picked: `small` or `full`.
+
+Wait for my confirmation after phase 1, at the 2b checkpoint, and before the PR is opened.
+The steps of the 3-4 loop run on without a stop, unless a check stays red, a step
+cannot be verified, or a step shows the plan is wrong (phase 3).
 
 ## 1. Research
 
@@ -94,8 +98,9 @@ Checkpoint: I cut, adjust, or accept. The main session then revises `## Plan`
 and notes, per change, the id of the finding that caused it.
 
 Round 2 only if the revision changed the design: a new decision, not wording
-or docs. A new fresh sub-agent gets the same brief and attacks only what
-changed in the plan. No round 3.
+or docs. For a `small` task, only if that change came from a `blocker`.
+A new fresh sub-agent gets the same brief and attacks only what
+changed in the plan. No round 3, except for a plan change found in phase 3.
 
 When I said to run phases without stopping: apply every `blocker` to the plan,
 citing its id. A silent-behaviour blocker is applied by making the path loud,
@@ -107,6 +112,10 @@ go into the final summary. Do not wait.
 Smallest diff that does the job. Match the patterns already in those files.
 Write tests alongside the change, not after.
 Update docs the change invalidates.
+
+A step shows the plan is wrong (a fact it rests on does not hold, or the step
+cannot be done as written): stop. Revise `## Plan` and say what changed and why.
+A design change gets a fresh 2b round on what changed before the next step.
 
 ## 4. Verify (per step)
 
@@ -151,6 +160,8 @@ End with an explicit line on what you verified and what you could not.
 Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.
 A result whose tree id is not the current one covers older code. Run it again
 before calling the step done.
+When the step is verified, commit it: the step's files only, the step's title as
+the message. Never push here.
 
 If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
@@ -158,26 +169,7 @@ If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silentl
 
 A skill change made because a review missed something, where the missed case is a
 reviewed PR with its base and head SHAs recorded: a spec is not enough, replay it.
-A fresh sub-agent runs /bgw-review-flow, with the changed skill, on that case:
-- Clone into the scratchpad with only the two SHAs, in full (`git fetch` refuses
-  short ones): `git init`, then `git fetch <url> <base> <head>`. No branch is
-  fetched, so later commits stay out. The diff is `git diff <base>...<head>`. Its
-  brief names `<repo>`, since the clone's folder name differs.
-- Review it as someone else's PR, from the local diff only: no /bgw-pr-brief, no
-  `gh` call, no other reviewers' comments, no earlier analyses, no re-review, no
-  blind pass. Its lessons.md leaves out the lessons written from that miss.
-  Threads and the spec check are then n/a, so a miss in either cannot be replayed.
-- It writes to ~/.claude/bgw/replays/, never ~/.claude/analyses/, so lesson-stats
-  does not count it. It stops at the checkpoint and posts nothing.
-- Caught: the missed case is at the checkpoint as a finding or a question, with
-  the criterion that found it.
-- A witness: someone else's PR, unrelated to the miss, with its reviewed SHA in
-  its analysis file and no lessons written from it. Replay it the same way. Each
-  finding its earlier review did not have is checked; a wrong one is a false
-  finding. No SHA in its file: pick another witness.
-- The repo cannot be reached: "not replayed"; the change is verified as text only.
-- A missed case or a false finding: stop and report. The fix is a new task, with
-  its own plan and 2b.
+Read `<this skill's folder>/replay-a-miss.md` and follow it.
 
 A process rule has no reviewed case to replay. Its proof is its first real use,
 noted in the summary. Not used before the PR: the summary and the PR body say
@@ -204,13 +196,14 @@ Runs first, on the final code, before the summary is written.
 
 ### Summary
 
-Write the summary into the analysis file as `## Summary`. If the repo already
-has a docs/ folder, also write it as docs/<task-name>.md. Aim it at both a
-future developer and a future Claude session with no context:
+Write the summary into the analysis file as `## Summary`. No docs/<task-name>.md.
+Docs in the repo change only where phase 3 updated a doc the change invalidates.
+Aim it at both a future developer and a future Claude session with no context:
 
 - Technical: what changed, why, and the impact.
 - Business: what behaviour changed for the user or consumer.
-- One Mermaid diagram per section. Same story as the prose, for visual reading.
+- A Mermaid diagram only when the flow branches or has more than one actor, and
+  never for a `small` task.
 - Adjacent items, one line each, grouped: good-to-know / should-change /
   must-change. Things you noticed but correctly did not fix.
 - Open challenge items: warnings and questions from `## Challenge` still open.
@@ -219,27 +212,6 @@ Concise throughout. No detail unless asked.
 
 ### After the PR is opened
 
-Some lesson scripts can only check a PR, so they run now. Take each lesson in
-`~/.claude/bgw/lessons.md` marked `[enforced by <name>.sh]` and tagged `general`
-or with this repo's tag. From the repo, run
-`bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/<name>.sh" <PR number>`.
-Write one line per lesson in the analysis file under `## After the PR`,
-in the 2b form:
-- exit 0: `does not apply - <name>.sh passed`.
-- exit 1: a finding, `B1`, `B2`..., unless the run is pending (below). Tell me
-  before the PR is called ready.
-- exit 2: `not asked - <why>`, and tell me, with the script's output.
-- exit 127: `ls "$(cd -P "<this skill's folder>" && pwd)/../../scripts"`. It lists the
-  folder, without `<name>.sh`: `not asked - no <name>.sh`, and tell me. Otherwise:
-  stop and tell me, with the output.
-
-A run is pending when it exits 1, every check it flags is `MISSING` or not finished
-(`QUEUED`, `IN_PROGRESS`, `PENDING`, `WAITING`, `REQUESTED`, `EXPECTED`), and one of
-them is not finished or the head has no checks yet. Any other exit 1 is a finding.
-The first run, right after the PR opens, is pending whenever every check it flags is
-`MISSING` or not finished. Pending: write `not asked - checks not finished on the head;
-run again from <the main checkout>: <the command>`, tell me, with the output, and end
-with "not ready: <lesson> pending". Called ready means the message that says the task
-is done or the PR can be merged; none is sent while a line is pending. When I say CI
-has finished, run it again from that folder; its line replaces the pending one. A head
-with no checks then is a finding.
+Some lesson scripts can only check a PR. When `~/.claude/bgw/lessons.md` has a
+lesson marked `[enforced by <name>.sh]` and tagged `general` or with this repo's
+tag, read `<this skill's folder>/after-the-pr.md` and follow it. None: skip this.
