@@ -77,7 +77,7 @@ CARDS = [
             ("1 · Target", "from the argument", "PR · branch · staged · commit", " · re-review if a file exists"),
             ("2 · Orient", "once", "/bgw-pr-brief · gh pr checks", " · /bgw-analysis-flow"),
             ("3 · Findings", "evidence bar", "blocker=verified  warning=read", "  assumed→question"),
-            ("4 · Checkpoint", "stop", "counts · findings · questions", " · escapes · verdict"),
+            ("4 · Checkpoint", "the only stop", "counts · findings · questions", " · escapes · verdict"),
             ("5 · Deliver", "after your yes", "pending review on GitHub", " · own code stays local"),
         ],
         "columns": [
