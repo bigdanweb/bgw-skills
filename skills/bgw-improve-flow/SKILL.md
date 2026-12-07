@@ -6,7 +6,8 @@ description: Second look at finished work to find what could be better - simpler
 # Improve flow
 
 Review asks "is this change correct?". Improve asks "what would make it better?".
-Runs in phases. Stop and wait for confirmation between every phase.
+Runs phases 1 and 2 without a stop, then stops at the checkpoint (phase 3).
+A base that cannot be told (phase 1) is asked at once, alone.
 Never touches the code. The only writes are the improve file and scratchpad scripts.
 
 ## 1. Target and baseline
@@ -46,7 +47,10 @@ Lenses, each answered or marked "n/a" with the reason:
    would fail is tied to the implementation. A test proves nothing when the code
    under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths, with evidence.
-7. UI, when the scope renders something: run `web-design-guidelines` as a lens.
+7. UI, when the scope renders something: check it against
+   `~/Desktop/WORK/app-ui-guidelines.md` and the repo's `DESIGN.md`. Cite the rule
+   id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not an item.
+   Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.
 8. Next step: what the code itself points at - TODO clusters, half-built pieces,
    one-way pairs (export without import). Never generic ideas.
 
@@ -69,7 +73,7 @@ In chat, short:
 - Baseline: what was red before we started.
 - Recommend which items to brief. "Not worth doing" is a valid verdict.
 
-Then stop. I pick the items.
+Then stop. This is the only stop. I pick the items.
 
 ## 4. Briefs
 

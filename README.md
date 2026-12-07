@@ -70,7 +70,8 @@ after research, at the challenge checkpoint, and before the PR. The steps in bet
 run on, unless a check stays red, a step cannot be verified, or the plan turns out
 wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
 
-1. Research: runs `bgw-analysis-flow`.
+1. Research: runs `bgw-analysis-flow`. Started from an improve brief, it runs the
+   brief's drift check and re-analyses only what moved, as a `small` task by default.
 2. Plan: written into the analysis file as `## Plan`. Technical and business view,
    a dependencies-and-failure table (one row per external input and case, each
    marked loud or silent), then small steps that can each be verified.
@@ -241,17 +242,18 @@ A second look at finished work. Review asks "is this change correct?"; improve a
    direct callers. It records `HEAD`, the repo's commands, and one test run. Tests
    that were already red are the baseline: never a finding, never required to pass.
 2. Look: eight lenses, with `ponytail:ponytail-review` for simpler code and
-   `web-design-guidelines` when the scope renders UI. Each item is tagged
+   `app-ui-guidelines.md` plus the repo's `DESIGN.md` when the scope renders UI. Each item is tagged
    `introduced` or `pre-existing`, carries an evidence label, and every cited line
    is re-read before you see it. Code written in the same session gets a fresh sub-agent.
    The tests lens asks whether a test would break on a pure refactor, or proves
    nothing because the code under test computes its expected value.
 3. Checkpoint: one table ordered by value for effort, next-step ideas apart,
-   rejected items with a reason. Then it stops and you pick.
+   rejected items with a reason. It is the only stop: phases 1 and 2 run on. You pick.
 4. Briefs: one per picked item, for a session with no context: the starting SHA
    and a drift check, code excerpts, a file to copy the pattern from, scope, steps
    with commands and expected results, and STOP conditions. Hand a brief to
-   `bgw-task-flow` to build it.
+   `bgw-task-flow` to build it: it runs the drift check, keeps the brief as
+   `## Brief`, and re-analyses only the files that moved.
 
 A second run checks each brief against `HEAD` (`done`, `stale`, `open`), then looks
 only at what changed since.

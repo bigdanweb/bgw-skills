@@ -11,6 +11,7 @@ When /bgw-review-flow calls it, it uses the review's size, and round 1 ends
 without a stop: the review's checkpoint carries it.
 When /bgw-debug-flow calls it, round 1 ends without a stop, and its one
 observation is the first run of the repro loop: phase 1's checkpoint carries it.
+When /bgw-task-flow starts from an improve brief, it uses the size task-flow gives.
 No plan, no fix, no implementation here. Those belong to the flow that called this.
 
 ## Setup

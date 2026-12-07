@@ -96,7 +96,7 @@ CARDS = [
             ("1 · Baseline", "once", "HEAD sha · commands · one test run", " · red stays red"),
             ("2 · Look", "8 lenses", "simpler · duplication · consistency", " · sturdy · tests · next"),
             ("Tags", "on every item", "introduced  pre-existing", "  + evidence label"),
-            ("3 · Checkpoint", "stop", "table by value · next steps apart", " · rejected"),
+            ("3 · Checkpoint", "the only stop", "table by value · next steps apart", " · rejected"),
             ("4 · Briefs", "you pick", "sha · excerpts · steps · STOP", " → /bgw-task-flow"),
         ],
         "columns": [

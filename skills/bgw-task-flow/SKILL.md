@@ -20,6 +20,12 @@ cannot be verified, or a step shows the plan is wrong (phase 3).
 Run /bgw-analysis-flow. Its rounds and checkpoints are this phase.
 The phase ends when its verdict is complete, or I accept what is missing.
 
+Started from a /bgw-improve-flow brief: run its drift check first, and copy the
+brief into the analysis file as `## Brief`. Its facts on files the drift check
+shows unchanged are `read` from the brief; the analysis covers only the files
+that moved and what the brief leaves open. The size is `small` unless the brief
+says otherwise. Its STOP conditions hold through every phase.
+
 ## 2. Plan
 
 Start from the analysis file that phase 1 wrote.
