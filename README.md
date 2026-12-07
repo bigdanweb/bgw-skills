@@ -302,6 +302,8 @@ endpoint for real.
 - A profile is ready only after one run end to end. Run again on an existing
   profile, it checks every endpoint and ends clean, changed, or blocked; a product
   regression is reported, never written into the map.
+- A repo with no app to run gets a `NONE` file with the reason instead, on your
+  yes; an existing `NONE` is shown and replaced only if you say so.
 
 ### bgw-explain
 

@@ -19,6 +19,8 @@ Local or dev only. Never staging or production.
   - Missing: set it up, phases 1 to 3.
   - README.md with Ports, Launch, Doctor, Drive, Evidence and Cleanup: go to
     "Maintain".
+  - A NONE file and no README.md: show the reason in it, and ask whether to
+    replace it with a profile.
   - Anything else (a section missing, a run that stopped half-way): show what is
     there, and ask before overwriting it.
 
@@ -36,6 +38,8 @@ Answer from the code. Ask me only what it cannot tell you.
 - Whether a second instance can run beside mine. If not, the profile says so.
 
 The repo does not build or start as it is: show the command and the error, and stop.
+The repo has no app to run (a library, a docs or skills repo): on my yes, write a
+NONE file in the profile folder holding the reason, and stop.
 
 ## 2. Write the profile
 
