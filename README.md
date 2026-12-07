@@ -114,26 +114,32 @@ wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
 ![bgw-debug-flow](assets/bgw-debug-flow.svg)
 
 Reproduce, hypothesise, prove the cause, fix with a regression test, summarise.
-No fix before the cause is proven.
+No fix before the cause is proven. Stops for confirmation after the repro, after the
+cause is proven, and before the PR; the fix steps run on, as in `bgw-task-flow`.
 
 1. Reproduce: runs `bgw-analysis-flow`, then builds a loop that shows the bug on
-   demand. Stops if it cannot reproduce, instead of guessing. For an endpoint bug
+   demand; the analysis's one observation is the loop's first run. Stops if it cannot reproduce, instead of guessing. For an endpoint bug
    the loop may drive the app live through the repo's verify profile, then clean up.
 2. Hypothesise: two to four ranked causes, each with a check that rules it out.
    One change at a time.
 3. Prove the cause: you can switch the bug on and off through it. If the state
    behind the symptom should never exist, the fix goes where that state is made,
-   not in a guard where it surfaced.
+   not in a guard where it surfaced. The fix plan goes into the analysis file as
+   `## Plan`. A `full` bug, or a plan with more than one step, is challenged as in
+   `bgw-task-flow` 2b.
 4. Fix, per step: the regression test first and failing for the right reason,
    then the smallest fix, then the suite. Temporary logging is removed. The phase 1
    loop runs again on the same surface and must go from fail to pass. Each
    condition the fix adds is broken once, as in `bgw-task-flow`. Each result names
-   `HEAD` and the tree id it ran on.
+   `HEAD` and the tree id it ran on. Each verified step is committed, never pushed.
 5. Summarise: starts with "Before the PR", as in `bgw-task-flow`: E2E once on the
    final code, logged with `HEAD` and the tree id; the suite in phase 4 never runs
-   E2E. Then `## Summary` in the analysis file, and `docs/<bug-name>.md` too when
-   the repo already has a `docs/` folder. Symptom, cause, fix, why it was missed,
-   and a diagram of the failing path before and after.
+   E2E. Then `## Summary` in the analysis file only. Symptom, cause, fix, why it was
+   missed, and a diagram of the failing path only when it branches or has more than
+   one actor (never for `small`).
+
+The steps for breaking a condition and for "Before the PR" are shared with
+`bgw-task-flow`, in `skills/bgw-task-flow/break-a-condition.md` and `before-the-pr.md`.
 
 Extra checklists for UI and browser bugs, server and API bugs, and CI and tooling bugs.
 

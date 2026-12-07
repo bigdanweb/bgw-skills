@@ -9,6 +9,8 @@ Understand the problem completely before anything is planned or changed.
 Runs in rounds. Stop and wait for confirmation after every round.
 When /bgw-review-flow calls it, it uses the review's size, and round 1 ends
 without a stop: the review's checkpoint carries it.
+When /bgw-debug-flow calls it, round 1 ends without a stop, and its one
+observation is the first run of the repro loop: phase 1's checkpoint carries it.
 No plan, no fix, no implementation here. Those belong to the flow that called this.
 
 ## Setup

@@ -80,17 +80,9 @@ Review the diff against these criteria, plus any area skills or plans the repo h
 4. Errors and edge cases: empty, null, failure, concurrency, retries.
 5. Tests: they exist, and they fail if the logic breaks. Tests that do not
    run locally (E2E, Postman) were grepped for the fields the diff changes.
-   Break each condition the diff adds (filter, join key, bound, validation) once,
-   in the probe worktree below, under its rules. Take
-   `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh" "<path>"`.
-   Use the folder the "Base directory for this skill" line gives, as written, or
-   else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
-   Remove the condition there, run its tests: one must fail. Revert by hand, never
-   with `git checkout`, and check the tree id is the one taken before. It differs:
-   stop, and show `git status` and the diff. tree-id exits non-zero or prints no
-   id: before the removal, skip it; after the revert, stop as when the id differs.
-   Say so. No test fails: a finding, the
-   condition has no test. No worktree: the condition's coverage stays `read`.
+   Break each condition the diff adds once, in the probe worktree below, under its
+   rules: read `<this skill's folder>/../bgw-task-flow/break-a-condition.md` and
+   follow it.
    Picture a second edit: the internals change, the behaviour stays. A test that
    would fail is tied to the implementation. A test proves nothing when the code
    under test computes its expected value, or it asserts on data it built itself.

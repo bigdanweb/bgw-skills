@@ -9,7 +9,7 @@
 <text x="48" y="346.25" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="400" fill="#9b9b9b" text-anchor="start" letter-spacing="0">No fix before the cause switches the bug on and off.</text>
 <rect x="48" y="434.25" width="704" height="355" rx="14" fill="#0d0d0d"/>
 <text x="68" y="460.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="start" letter-spacing="0">1 · Reproduce</text>
-<text x="732" y="460.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="end" letter-spacing="0">once</text>
+<text x="732" y="460.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="end" letter-spacing="0">stop</text>
 <text x="68" y="486.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15"><tspan fill="#ededed">/bgw-analysis-flow</tspan><tspan fill="#6f6f6f"> → a loop that fails on demand</tspan></text>
 <line x1="48" x2="752" y1="505.25" y2="505.25" stroke="#262626"/>
 <text x="68" y="531.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="start" letter-spacing="0">2 · Hypothesise</text>
@@ -17,8 +17,8 @@
 <text x="68" y="557.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15"><tspan fill="#ededed">2–4 ranked causes</tspan><tspan fill="#6f6f6f"> · one check that rules each out</tspan></text>
 <line x1="48" x2="752" y1="576.25" y2="576.25" stroke="#262626"/>
 <text x="68" y="602.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="start" letter-spacing="0">3 · Prove</text>
-<text x="732" y="602.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="end" letter-spacing="0">once</text>
-<text x="68" y="628.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15"><tspan fill="#ededed">bug on ↔ bug off</tspan><tspan fill="#6f6f6f"> · root cause, not the call site</tspan></text>
+<text x="732" y="602.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="end" letter-spacing="0">stop</text>
+<text x="68" y="628.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15"><tspan fill="#ededed">bug on ↔ bug off</tspan><tspan fill="#6f6f6f"> · fix plan into ## Plan</tspan></text>
 <line x1="48" x2="752" y1="647.25" y2="647.25" stroke="#262626"/>
 <text x="68" y="673.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="start" letter-spacing="0">4 · Fix</text>
 <text x="732" y="673.25" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9a9a9a" text-anchor="end" letter-spacing="0">per step ↻</text>
