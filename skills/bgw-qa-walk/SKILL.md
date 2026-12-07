@@ -17,8 +17,13 @@ Screenshot the final state of each path, and every failure. Not every click.
 Check console and network once per path.
 
 Then walk the checks of `~/Desktop/WORK/app-ui-guidelines.md` that
-apply to the change, at 375, 1024, 1440 and 1920px, light and dark.
-Each check's "Verificare" line says what to measure. Respect the repo `DESIGN.md` Exceptions.
+apply to the change. Each check's "Verificare" line says what to measure.
+Respect the repo `DESIGN.md` Exceptions.
+- A check whose result can change with the width: at 375 and 1440px. Also at
+  1024 and 1920px when the change touches layout or breakpoints.
+- Any other check: once, at 1440px.
+- Dark as well as light only when the app has a dark theme.
+Name what was skipped and why in one line of the report.
 File missing: say so in the report, and walk the repo `DESIGN.md` only.
 
 ## Reporting
@@ -28,3 +33,15 @@ A table: path | expected | observed | pass/fail.
 
 Any state you could not reach: name it and say why.
 Never infer a pass from code you read.
+
+Write the report into the task's analysis file, the one in ~/.claude/analyses/<repo>/
+with `## Plan` for this work, as `## QA (<HEAD>)`. None: into
+~/.claude/analyses/<repo>/qa-<branch>.md, `/` in the branch name turned into `-`.
+`<repo>` is the name /bgw-analysis-flow uses. A new walk adds a new section.
+
+The report names the code it ran on: `git rev-parse --short HEAD` and the tree id
+from `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`.
+Use the folder the "Base directory for this skill" line gives, as written, or
+else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
+A walk whose tree id is not the current one covers older code: walk it again
+before calling the change checked.

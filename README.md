@@ -274,6 +274,10 @@ A browser walkthrough of a UI change. It confirms URL, route, tenant, role, flag
 and seed data with you first, then walks the happy path and each edge case. It
 reports a table of path, expected, observed, and pass or fail, with screenshots
 of final states and failures. It never infers a pass from reading code.
+UI guideline checks run only where they can differ: width-dependent ones at 375
+and 1440px (1024 and 1920px too for layout changes), the rest once, dark only when
+the app has a dark theme. The report goes into the task's analysis file as
+`## QA (<HEAD>)`, with `HEAD` and the tree id it ran on.
 
 ### bgw-verify-setup
 
