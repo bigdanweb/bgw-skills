@@ -266,7 +266,8 @@ A read-only briefing that makes a large PR reviewable. No findings, no verdict,
 nothing written to GitHub. Five sections, grounded in the diff rather than the PR
 description: purpose, plain-language summary, how to review it (files split by
 kind with line counts, then a reading order), how to test it, and questions for
-the author.
+the author. When `bgw-review-flow` calls it, only the first three: the review
+writes its own test plan and questions.
 
 ### bgw-qa-walk
 

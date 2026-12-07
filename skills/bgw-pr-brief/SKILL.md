@@ -42,6 +42,9 @@ All five sections in one response. No stopping between them - this is one
 document, not a sequence of work. Plain language throughout. Concise: no
 detail the reviewer did not ask for.
 
+When /bgw-review-flow calls it, only sections 1 to 3. The review writes its own
+test plan and its own questions for the author.
+
 ### 1. Purpose
 
 Why this PR exists. What it fixes or adds, and what goes wrong without it.
