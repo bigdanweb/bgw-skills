@@ -30,7 +30,7 @@ looks for what could be better and writes briefs for the next `bgw-task-flow`.
 ![bgw-analysis-flow](assets/bgw-analysis-flow.svg)
 
 Understands a problem completely before anything is planned or changed. It works
-in rounds and stops after each one.
+in rounds and stops after each one, except round 1 when `bgw-review-flow` calls it.
 
 - It picks a size first: `small` (one area, no schema, contract or process change)
   or `full`. Round 1 covers seven lenses: code, data and contracts, business logic,
@@ -143,7 +143,8 @@ Extra checklists for UI and browser bugs, server and API bugs, and CI and toolin
 
 Reads around the diff, reports only on the diff. Works on someone else's PR or on
 your own changes, and re-reviews after fixes. Phases 1 to 3 run without a stop; the
-checkpoint is the only stop. The size, `small` or `full`, comes from `bgw-analysis-flow`.
+checkpoint is the only stop. Phase 1 picks the size, `small` or `full`, with
+`bgw-analysis-flow`'s rule.
 
 1. Target: a PR link or number, the current branch against its nearest parent
    branch, `staged`, or `commit`. Code written in the same session is reviewed
@@ -157,7 +158,7 @@ checkpoint is the only stop. The size, `small` or `full`, comes from `bgw-analys
    temporary worktree, never in your checkout. A nit is one line. On your own code,
    an escape gets a proposed lesson. A `full` review adds a blind pass.
 4. Checkpoint: only the lines with something to report, plus one line naming what
-   was skipped and why. Then it stops.
+   was left out and why. Then it stops.
 5. Deliver: for someone else's PR, after your yes, a pending review that you submit
    (`deliver.md`). For your own code, nothing leaves the machine.
 

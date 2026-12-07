@@ -30,8 +30,11 @@ from the default, show both candidates and ask.
 
 Re-review: an analysis file for this target already exists. Go to "Re-review".
 
+Pick the size with /bgw-analysis-flow's rule and say why in one line. `small`: one
+area, no change to a schema, contract, or process. `full`: anything else.
+
 Code written in this session: run phases 2 and 3 in a fresh sub-agent,
-so the author does not grade its own work. Its brief names this skill's folder,
+so the author does not grade its own work. Its brief names the size; this skill's folder,
 for the scripts and the files it reads; the task's analysis file, or says there is
 none, for Escapes; the PR, or "no PR"; and the ticket text the main session read or
 I pasted, for the spec check.
@@ -53,7 +56,7 @@ read `<this skill's folder>/spec-check.md` and follow its phase 2 part.
 
 Then run /bgw-analysis-flow with the diff as the problem. Its analysis file is
 ~/.claude/analyses/<repo>/<target>.md, target being `pr-<n>` or the branch name.
-Its size, `small` or `full`, is the review's size. Its round 1 ends without a stop:
+It uses the review's size instead of picking one. Its round 1 ends without a stop:
 what its checkpoint would say goes into phase 4.
 Focus its lenses on what the diff touches: who calls the changed code, which
 contracts and data it changes, which business rules, processes and tests depend on it.
@@ -200,7 +203,8 @@ same way.
 ## 4. Checkpoint
 
 In chat, short. A line with nothing to report is left out. The last line names
-each one left out and why, for example `Skipped: threads (no PR), blind pass (small)`.
+each one left out and why, for example
+`Left out: threads (no PR), blind pass (small), escapes (none found)`.
 - Size: `small` or `full`, and why in a few words.
 - Severity counts: n blockers, n warnings, n nits.
 - Each finding in one line, with its label.
@@ -223,6 +227,8 @@ each one left out and why, for example `Skipped: threads (no PR), blind pass (sm
 - Recommended verdict: comment, request changes, or approve.
 
 Then stop. This is the review's only stop. I cut, adjust, or approve findings.
+I change `small` to `full`: run the blind pass and criteria 6, 7 and 8, then
+checkpoint again.
 
 ## 5. Deliver
 
