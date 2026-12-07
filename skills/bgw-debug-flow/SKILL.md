@@ -9,12 +9,18 @@ Phases 1 to 3 run once, until the cause is proven.
 Phase 4 loops, once per step from the phase 3 fix plan.
 Phase 5 runs at the end, over the final diff. A red E2E in the touched area
 sends the bug back to phase 4; the summary is still written once.
-Stop and wait for confirmation between every phase and every loop.
+The size is the one /bgw-analysis-flow picked: `small` or `full`.
+
+Wait for my confirmation after phase 1, after phase 3, and before the PR is opened.
+The steps of phase 4 run on without a stop, unless a check stays red, a step
+cannot be verified, or a step shows the plan is wrong.
 No fix before the cause is proven in phase 3.
 
 ## 1. Reproduce
 
-Run /bgw-analysis-flow first. Its rounds and checkpoints come before the loop below.
+Run /bgw-analysis-flow first. Its round 1 ends without a stop, and its one
+observation of the behaviour is the first run of the loop below. Its checkpoint
+joins phase 1's.
 Phases 2 and 3 start from the analysis file it wrote.
 
 Collect the exact symptom: error text, stack, URL or command, environment, time.
@@ -65,6 +71,12 @@ Output, plain language, no code:
 - Blast radius: what else shares the cause.
 - Fix plan: numbered steps, each with its regression test and doc impact.
 
+Write the fix plan into the analysis file as `## Plan`. The chat is not the plan.
+A `full` bug, or a plan with more than one step: before the stop, a fresh sub-agent
+challenges it. Read section 2b of `<this skill's folder>/../bgw-task-flow/SKILL.md`
+and follow it, with this plan. A plan without the dependencies table is not a
+finding here.
+
 ## 4. Fix (per step)
 
 Write the regression test first. Run it. It must fail, for the reason from phase 3.
@@ -76,26 +88,20 @@ browser path. Quote its output from before the fix and after: it failed, now it
 passes. Inconclusive, or a pass on another surface, is not a pass. A loop that
 is an E2E test runs again in phase 5 instead. A live loop follows the phase 1
 rules, Cleanup included.
-Break each condition the fix adds (filter, join key, bound, validation) once:
-- First run the tests that cover it unchanged. Red or not runnable: no mutation
-  on them; say so.
-- Take `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`.
-  Use the folder the "Base directory for this skill" line gives, as written, or
-  else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
-  Remove the condition or make it strict, run those tests: one must fail. Revert
-  by hand, never with `git checkout`, and check the tree id is the one taken
-  before. It differs: stop, and show `git status` and the diff.
-- tree-id.sh exits non-zero or prints no id: before the mutation, skip it; after
-  the revert, stop as when the id differs. Say so.
-- No local test fails: write the missing test. Only an E2E or Postman test would
-  catch it, and a local test cannot be written: the summary says "covered only by
-  <test>, removing the condition untested". Never call it verified.
+Break each condition the fix adds once: read
+`<this skill's folder>/../bgw-task-flow/break-a-condition.md` and follow it.
 Unrelated failures: report and stop.
 Remove the temporary logging from phase 2.
 End with an explicit line on what you verified and what you could not.
 Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.
 A result whose tree id is not the current one covers older code. Run it again
 before calling the step done.
+When the step is verified, commit it: the step's files only, the step's title as
+the message. Never push here.
+
+A step shows the plan is wrong (a fact it rests on does not hold, or the step
+cannot be done as written): stop. Revise `## Plan` and say what changed and why.
+A plan that was challenged gets a fresh 2b round on what changed before the next step.
 
 If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
@@ -103,29 +109,19 @@ If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
 ### Before the PR
 
-Runs first, on the final code, before the summary is written.
-- Run E2E once. Log one line in the analysis file under `## E2E log`, never in
-  docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that.
-- Red in an area the fix touched: back to phase 4 with a fix step, then phase 5
-  starts again here. The summary is written once, after a green run.
-- Red only in areas the fix did not touch: report and stop.
-- Cannot run (environment, access): log "E2E not run" and why. The PR is not
-  called ready.
-- Right before the PR is opened, compare the logged tree id with the current one:
-  `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E again
-  and log a new line; the summary stays. Empty: no new run.
+Read `<this skill's folder>/../bgw-task-flow/before-the-pr.md` and follow it.
 
 ### Summary
 
-Write the summary into the analysis file as `## Summary`. If the repo already
-has a docs/ folder, also write it as docs/<bug-name>.md. Aim it at both a
-future developer and a future Claude session with no context:
+Write the summary into the analysis file as `## Summary`. No docs/<bug-name>.md.
+Aim it at both a future developer and a future Claude session with no context:
 
 - Symptom: what users or callers saw.
 - Cause: what was wrong, and how it was found.
 - Fix: what changed, and the test that now guards it.
 - Why it was not caught earlier, and what would catch it next time.
-- One Mermaid diagram of the failing path, before and after the fix.
+- A Mermaid diagram of the failing path, before and after the fix, only when the
+  path branches or has more than one actor, and never for a `small` bug.
 - Adjacent items, one line each, grouped: good-to-know / should-change /
   must-change. Things you noticed but correctly did not fix.
 

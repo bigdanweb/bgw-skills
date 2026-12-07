@@ -57,7 +57,7 @@ CARDS = [
         "rows": [
             ("1 · Reproduce", "once", "/bgw-analysis-flow", " → a loop that fails on demand"),
             ("2 · Hypothesise", "once", "2–4 ranked causes", " · one check that rules each out"),
-            ("3 · Prove", "once", "bug on ↔ bug off", " · root cause, not the call site"),
+            ("3 · Prove", "stop", "bug on ↔ bug off", " · fix plan into ## Plan"),
             ("4 · Fix", "per step ↻", "red test → smallest fix → suite", " · logging removed"),
             ("5 · Summarise", "once", "## Summary in analysis file", " · why it was missed"),
         ],

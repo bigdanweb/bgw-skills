@@ -123,20 +123,8 @@ Run the test suite: everything except E2E. E2E does not run here; it runs once,
 before the PR, in phase 5.
 Tests the suite does not run (E2E, Postman): grep them for every field and
 response value the change touches.
-Break each condition the step adds (filter, join key, bound, validation) once:
-- First run the tests that cover it unchanged. Red or not runnable: no mutation
-  on them; say so.
-- Take `bash "$(cd -P "<this skill's folder>" && pwd)/../../scripts/tree-id.sh"`.
-  Use the folder the "Base directory for this skill" line gives, as written, or
-  else the folder of the SKILL.md you read: bash does not expand `~` inside quotes.
-  Remove the condition or make it strict, run those tests: one must fail. Revert
-  by hand, never with `git checkout`, and check the tree id is the one taken
-  before. It differs: stop, and show `git status` and the diff.
-- tree-id.sh exits non-zero or prints no id: before the mutation, skip it; after
-  the revert, stop as when the id differs. Say so.
-- No local test fails: write the missing test. Only an E2E or Postman test would
-  catch it, and a local test cannot be written: the summary says "covered only by
-  <test>, removing the condition untested". Never call it verified.
+Break each condition the step adds once: read
+`<this skill's folder>/break-a-condition.md` and follow it.
 A step that changes an endpoint's behaviour is also checked live, locally, through
 the verify profile the analysis file names. Follow its sections in order: Launch,
 Doctor, Drive the changed endpoint, Evidence (the response, and the stored value
@@ -179,20 +167,7 @@ noted in the summary. Not used before the PR: the summary and the PR body say
 
 ### Before the PR
 
-Runs first, on the final code, before the summary is written.
-- Run E2E once. Log one line in the analysis file under `## E2E log`, never in
-  docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that.
-- Red in an area the task touched: back to phases 3 and 4 with a fix step, then
-  phase 5 starts again here. The summary is written once, after a green run.
-- Red only in areas the task did not touch: report and stop.
-- Cannot run (environment, access): log "E2E not run" and why. The PR is not
-  called ready.
-- Run every spec in ~/.claude/analyses/<repo>/specs/<task>/ again. One fails:
-  name the step whose text broke it. Fix the text, or, if that step meant the
-  change, update the spec and say so.
-- Right before the PR is opened, compare the logged tree id with the current one:
-  `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E and the
-  specs again, and log a new line; the summary stays. Empty: no new run.
+Read `<this skill's folder>/before-the-pr.md` and follow it.
 
 ### Summary
 
