@@ -43,7 +43,7 @@ CARDS = [
             ("5 · Summarise", "once", "## Summary in analysis file", " · Mermaid only for branching flows"),
         ],
         "columns": [
-            ("Stops often", ["Waits for your yes", "between every phase", "and every step."]),
+            ("Three stops", ["After research, at", "the challenge, and", "before the PR."]),
             ("Small steps", ["Each step names its", "tests and its doc", "impact up front."]),
             ("Hands off to QA", ["User-facing change?", "It tells you to run", "/bgw-qa-walk."]),
         ],
