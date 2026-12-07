@@ -55,7 +55,7 @@ CARDS = [
         "title": ["PROVE IT,", "THEN FIX IT."],
         "subtitle": "No fix before the cause switches the bug on and off.",
         "rows": [
-            ("1 · Reproduce", "once", "/bgw-analysis-flow", " → a loop that fails on demand"),
+            ("1 · Reproduce", "stop", "/bgw-analysis-flow", " → a loop that fails on demand"),
             ("2 · Hypothesise", "once", "2–4 ranked causes", " · one check that rules each out"),
             ("3 · Prove", "stop", "bug on ↔ bug off", " · fix plan into ## Plan"),
             ("4 · Fix", "per step ↻", "red test → smallest fix → suite", " · logging removed"),

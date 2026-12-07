@@ -74,8 +74,10 @@ Output, plain language, no code:
 Write the fix plan into the analysis file as `## Plan`. The chat is not the plan.
 A `full` bug, or a plan with more than one step: before the stop, a fresh sub-agent
 challenges it. Read section 2b of `<this skill's folder>/../bgw-task-flow/SKILL.md`
-and follow it, with this plan. A plan without the dependencies table is not a
-finding here.
+and follow it, with this plan. Its brief gives this skill's text, not task-flow's:
+task-flow's phase 2 plan shape does not apply. A plan without the dependencies
+table is not a finding here; a failure path the plan misses is still a `warning`,
+with its source. 2b's "phase 3" is phase 4 here.
 
 ## 4. Fix (per step)
 
