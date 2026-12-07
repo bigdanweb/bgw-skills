@@ -16,9 +16,9 @@ CARDS = [
         "subtitle": "Seven lenses, in rounds. Every claim carries its evidence.",
         "rows": [
             ("Setup", "once", "git status", " · ~/.claude/analyses/<repo>/<task>.md"),
-            ("Round 1 · every lens", "levels 1–2", "code · data · business · process", " · history · tests · failure"),
+            ("Round 1 · lenses by size", "levels 1–2", "code · data · business · process", " · history · tests · failure"),
             ("Labels", "on every claim", "verified  read  told  assumed", ""),
-            ("Checkpoint", "stop", "findings · label count · questions", " · open branches"),
+            ("Checkpoint", "stop", "findings · decision claims · questions", " · open branches"),
             ("Later rounds", "you pick", "one level deeper", " · only the branches you chose"),
             ("Done", "verdict", "decision rests on verified or told", ""),
         ],
