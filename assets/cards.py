@@ -134,7 +134,7 @@ CARDS = [
             ("Before", "you confirm", "URL · route · tenant · role", " · flags · seed data"),
             ("Walk", "per path", "happy path first", " · then each edge case"),
             ("Capture", "per path", "final state + every failure", " · console · network"),
-            ("Report", "table", "path | expected | observed | pass/fail", ""),
+            ("Report", "## QA", "path | expected | observed | pass/fail", " · HEAD + tree id"),
         ],
         "columns": [
             ("Observed means seen", ["An empty 'observed' cell", "means nobody looked."]),
