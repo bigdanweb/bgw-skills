@@ -168,11 +168,11 @@ CARDS = [
         "title": ["PLAIN WORDS,", "REAL EXAMPLE."],
         "subtitle": "Stops the work and explains, in simple Romanian.",
         "rows": [
-            ("Input", "optional", "/bgw-explain", " · /bgw-explain junction · eroarea de mai sus"),
+            ("Input", "optional", "none = recap", " · /bgw-explain junction · eroarea de mai sus"),
             ("1 · Pe scurt", "one sentence", "ce e, pe scurt", ""),
             ("2 · Cum funcționează", "steps", "mecanismul, pas cu pas", " · exemplu din sesiune"),
             ("3 · De ce contează aici", "consequence", "ce se strică · cine observă", ""),
-            ("4 · De reținut", "1–2 lines", "ce iei cu tine", " · + Mermaid when it's a flow"),
+            ("4 · De reținut", "1–2 lines", "ce iei cu tine", " · ~250 words, max 5 steps"),
         ],
         "columns": [
             ("Romanian", ["The simplest words that", "are still correct."]),

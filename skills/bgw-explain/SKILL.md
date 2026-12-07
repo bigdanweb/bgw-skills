@@ -1,6 +1,6 @@
 ---
 name: bgw-explain
-description: Explain, in simple Romanian, what is happening right now in the session, or a specific thing - a term, an error, a file, a command, a decision. Use when invoked as /bgw-explain, or when I say I don't understand something.
+description: Explain, in simple Romanian, what is happening right now in the session, or a specific thing - a term, an error, a file, a command, a decision. Use when invoked as /bgw-explain.
 ---
 
 # Explain
@@ -9,7 +9,7 @@ Stop the work and explain. Resume only when I say so.
 
 ## Input
 
-- No argument: explain where we are now - what we are doing, why, and how it works.
+- No argument: a recap of where we are now.
 - An argument: explain that thing, in the context of this session. A term
   (`junction`), an error (`eroarea de mai sus`), a file, a command, a decision.
 
@@ -25,7 +25,16 @@ Where a plain Romanian word means the same, use it: "fișier", not "file".
 
 ## Shape
 
-Always these four parts, in this order:
+A recap (no argument, or an argument that asks what was done in the session),
+these four parts, in this order:
+
+1. **Ce am făcut**: the steps so far, one line each.
+2. **Unde suntem**: the current state, and what is not done or not verified.
+3. **Ce urmează**: the next step, and who takes it.
+4. **De reținut**: one or two lines.
+
+Anything else (a term, an error, a file, a command, a decision), these four parts,
+in this order:
 
 1. **Pe scurt**: one sentence.
 2. **Cum funcționează**: the mechanism as numbered steps. Use a real example
@@ -33,8 +42,9 @@ Always these four parts, in this order:
 3. **De ce contează aici**: what breaks without it, who notices, what it costs.
 4. **De reținut**: one or two lines.
 
-Add a small Mermaid diagram only when the explanation is a flow or an order of
-steps between systems.
+About 250 words and at most 5 steps, unless I ask for more.
+Add a small Mermaid diagram only when the explanation is an order of steps between
+at least two systems. Never for a recap or a term.
 
 ## Rules
 

@@ -304,11 +304,13 @@ endpoint for real.
 
 ![bgw-explain](assets/bgw-explain.svg)
 
-Stops the work and explains, in simple Romanian. With no argument it explains where
-the session is now; with one it explains that thing in the session's context. Always
-four parts: in short, how it works (as steps, with a real example from the session),
-why it matters here, and what to remember. A small Mermaid diagram when the
-explanation is a flow. Technical terms stay in English with a Romanian gloss.
+Stops the work and explains, in simple Romanian. With no argument it recaps the
+session: what was done, where it stands, what comes next, what to remember. With
+one it explains that thing in the session's context: in short, how it works (as
+steps, with a real example from the session), why it matters here, and what to
+remember. About 250 words and at most 5 steps unless you ask for more; a small
+Mermaid diagram only for an order of steps between two or more systems. Technical
+terms stay in English with a Romanian gloss.
 
 ### bgw-linkedin
 
