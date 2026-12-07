@@ -30,7 +30,7 @@ looks for what could be better and writes briefs for the next `bgw-task-flow`.
 ![bgw-analysis-flow](assets/bgw-analysis-flow.svg)
 
 Understands a problem completely before anything is planned or changed. It works
-in rounds and stops after each one.
+in rounds and stops after each one, except round 1 when `bgw-review-flow` calls it.
 
 - It picks a size first: `small` (one area, no schema, contract or process change)
   or `full`. Round 1 covers seven lenses: code, data and contracts, business logic,
@@ -142,58 +142,28 @@ Extra checklists for UI and browser bugs, server and API bugs, and CI and toolin
 ![bgw-review-flow](assets/bgw-review-flow.svg)
 
 Reads around the diff, reports only on the diff. Works on someone else's PR or on
-your own changes, and re-reviews after fixes.
+your own changes, and re-reviews after fixes. Phases 1 to 3 run without a stop; the
+checkpoint is the only stop. Phase 1 picks the size, `small` or `full`, with
+`bgw-analysis-flow`'s rule.
 
 1. Target: a PR link or number, the current branch against its nearest parent
    branch, `staged`, or `commit`. Code written in the same session is reviewed
    by a fresh sub-agent.
-2. Orient and analyse: `bgw-pr-brief` for someone else's PR, CI status read with
-   `gh pr checks` (red is a blocker), then `bgw-analysis-flow` with the diff as the problem.
-   When the target has a PR, `scripts/review-threads.sh` reads every review comment.
-   Each one from another reviewer is a claim, checked on the commit it was written on;
-   each thread is then labelled at the PR's head (`fixed`, `declined-accepted`,
-   `declined-held`, `still open`, `no claim`). "Resolved" is a click, not evidence.
-   The PR's ticket is read for the spec check: its description, every comment, and the
-   parent when the ticket is thin. Without Jira access it is skipped, and says so.
-3. Findings: eight criteria, with `ponytail:ponytail-review` for complexity. A
-   finding counts only if the diff causes it; `scripts/diff-gate.sh` says whether
-   its line is one the diff changed, and anything else is checked again, never
-   dropped by the script. Evidence bar: a `blocker` needs
-   `verified`, a `warning` needs `read` with the exact path, an `assumed` becomes
-   a question for the author. Each finding comes with a suggested fix.
-   The one or two facts a "fine" verdict rests on may be proven by a probe, in a
-   temporary worktree at the reviewed head, never in your checkout. Same-repo
-   branches only, never a fork; tests run unchanged first; local or dev only.
-   In the same worktree, each condition the diff adds is broken once; if no test
-   fails, that is a finding. Tests that would break on a pure refactor, or that
-   check a value the tested code computed, are flagged too.
-   A "checked, fine" claim that a verdict rests on needs `read` with file:line
-   for every path it covers. Each lesson in `~/.claude/bgw/lessons.md` is asked
-   against the diff.
-   On your own code, a `blocker` or `warning` that neither the plan nor its
-   challenge foresaw is an escape, and gets a proposed lesson: the question that
-   would have caught it at planning.
-   A blind pass runs alongside, except on re-review: a fresh sub-agent that sees
-   only the diff and its intent tries to break the change. Its findings are
-   checked again before they count; the rest go on a Dropped list with the reason.
-   The spec check judges the diff against its ticket in its own section, never
-   ranked against the code findings: `missing`, `partial`, `unasked` or `wrong`,
-   each with the requirement quoted exactly. A vague ticket is a question for you,
-   never a finding against the author.
-4. Checkpoint: severity counts, findings, questions, out-of-scope leads, overlap
-   with other reviewers, threads, spec, blind pass and Dropped list, escapes,
-   lessons to delete, and a recommended verdict.
-   Then it stops.
-5. Deliver: for someone else's PR, after your yes, a pending review that you
-   submit yourself. If the head moved since the review, it stops and reviews the
-   new head first. Every inline anchor goes through `scripts/diff-gate.sh` before
-   the review is created. A finding another reviewer already raised becomes a reply
-   on their thread, not a new comment. For your own code, nothing leaves the machine and no code
-   is changed; lessons you approved are appended to `~/.claude/bgw/lessons.md`,
-   and lessons you approved for deletion are removed.
+2. Orient and analyse: `bgw-pr-brief` for someone else's PR, CI status, then
+   `bgw-analysis-flow` with the diff as the problem. Other reviewers' comments
+   (`threads.md`) and the ticket (`spec-check.md`) are read only when the PR has them.
+3. Findings: nine criteria, the lessons, and an evidence bar (`blocker` needs
+   `verified`, `warning` needs `read` with the path, `assumed` becomes a question).
+   `scripts/diff-gate.sh` places each finding. Probes and broken conditions run in a
+   temporary worktree, never in your checkout. A nit is one line. On your own code,
+   an escape gets a proposed lesson. A `full` review adds a blind pass.
+4. Checkpoint: only the lines with something to report, plus one line naming what
+   was left out and why. Then it stops.
+5. Deliver: for someone else's PR, after your yes, a pending review that you submit
+   (`deliver.md`). For your own code, nothing leaves the machine.
 
-Re-review starts from the earlier analysis file, checks each fix against the
-committed code, then reviews only the new diff.
+The rules are in [`skills/bgw-review-flow/SKILL.md`](skills/bgw-review-flow/SKILL.md)
+and the files next to it.
 
 `~/.claude/bgw/lessons.md` stays local and is not in this repository. Each line is
 one question, tagged `general` or with the repo's folder name under

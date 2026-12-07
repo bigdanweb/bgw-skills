@@ -7,6 +7,8 @@ description: Deep analysis of a problem before implementing or debugging - code,
 
 Understand the problem completely before anything is planned or changed.
 Runs in rounds. Stop and wait for confirmation after every round.
+When /bgw-review-flow calls it, it uses the review's size, and round 1 ends
+without a stop: the review's checkpoint carries it.
 No plan, no fix, no implementation here. Those belong to the flow that called this.
 
 ## Setup
