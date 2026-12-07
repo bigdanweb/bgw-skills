@@ -41,7 +41,8 @@ I pasted, for the spec check.
 
 ## 2. Orient and analyse
 
-Someone else's PR: run /bgw-pr-brief first for purpose and reading order.
+Someone else's PR: run /bgw-pr-brief first for purpose and reading order, its
+sections 1 to 3 only.
 Read the CI status, read-only (`gh pr checks`). A red run is a blocker.
 
 Other reviewers' comments: in a replay (/bgw-task-flow), `Threads: n/a in a replay`.
