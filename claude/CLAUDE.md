@@ -22,6 +22,8 @@
 - Comments explain why, not what. Max 20 words.
 - Check the installed version's docs before using a library API.
   Get the version from package.json or the .csproj, not from memory.
+- UI work: read `~/Desktop/WORK/app-ui-guidelines.md`, then the repo's `DESIGN.md` if it exists.
+  Repo `DESIGN.md` wins over the guidelines. Deviations go in its Exceptions, with reason and date.
 - No `ponytail:` marker comments. Comments follow the repo's own rules.
 - Tests follow the repo's own conventions, not ponytail's assert/test_*.py style.
 
