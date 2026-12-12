@@ -48,7 +48,8 @@ Lenses, each answered or marked "n/a" with the reason:
    under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths, with evidence.
 7. UI, when the scope renders something: check it against
-   `~/Claude Code/bigdanweb/ghiduri/aplicatii.md` and the repo's `DESIGN.md`. Cite the rule
+   `~/Claude Code/bigdanweb/ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md`
+   (public pages), the design-system `DESIGN.md`, `VOCE.md` for text, and the repo's `DESIGN.md`. Cite the rule
    id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not an item.
    Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.
 8. Next step: what the code itself points at - TODO clusters, half-built pieces,
