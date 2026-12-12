@@ -22,7 +22,9 @@
 - Comments explain why, not what. Max 20 words.
 - Check the installed version's docs before using a library API.
   Get the version from package.json or the .csproj, not from memory.
-- UI work: read `~/Claude Code/bigdanweb/ghiduri/aplicatii.md`, then the repo's `DESIGN.md` if it exists.
+- UI work: the design system is in `~/Claude Code/bigdanweb/`. Read its `DESIGN.md`, then `ghiduri/aplicatii.md`
+  (work screens) or `ghiduri/marketing.md` (public pages), then the repo's `DESIGN.md` if it exists.
+  User-facing text: also `VOCE.md`. Client repos: their `DESIGN.md` decides; accessibility always applies.
   Repo `DESIGN.md` wins over the guidelines. Deviations go in its Exceptions, with reason and date.
 - No `ponytail:` marker comments. Comments follow the repo's own rules.
 - Tests follow the repo's own conventions, not ponytail's assert/test_*.py style.
