@@ -88,8 +88,12 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    would fail is tied to the implementation. A test proves nothing when the code
    under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths or a stated requirement.
-7. Readability: code and docs match the patterns in neighbouring files. Docs
-   also match the audience of the file they sit in.
+7. Readability and fit: code and docs match the patterns in neighbouring files.
+   Docs also match the audience of the file they sit in.
+   Grep for an existing helper before accepting a new one. One that already does
+   the job is a finding: name it with file:line.
+   Feature-specific logic sits in the layer that owns the concept, not as a
+   special case added to a shared flow.
 8. Complexity: run `ponytail:ponytail-review` as a lens.
 9. UI, when the diff touches anything a user sees: check it against
    `~/Claude Code/bigdanweb/ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md`
