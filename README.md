@@ -19,11 +19,36 @@ test conventions), those rules win and the skill adds only its process.
 | `bgw-explain` | You want something explained fully, in simple Romanian | `/bgw-explain`, `/bgw-explain <term, error, file>` |
 | `bgw-linkedin` | You want a LinkedIn post and its image from a story or rough text | `/bgw-linkedin <story or text>` |
 
-A typical ticket: `bgw-task-flow` (it runs `bgw-analysis-flow` as phase 1), then
-`bgw-qa-walk` if the change is user-facing, then `bgw-review-flow` on the branch
-before opening the PR, and `bgw-review-flow` again after fixes. A bug starts with
-`bgw-debug-flow` instead. Once the work is done and working, `bgw-improve-flow`
-looks for what could be better and writes briefs for the next `bgw-task-flow`.
+### Which flow, in which order
+
+**Your own ticket (feature or fix):**
+
+```
+0. /bgw-verify-setup              once per repo
+1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → E2E
+   or /bgw-debug-flow <symptom>   a bug whose cause is unknown
+2. /bgw-qa-walk                   only if the change is user-facing
+3. /bgw-review-flow               on the branch, before opening the PR
+4. open the PR
+5. /bgw-review-flow               again, after the fixes (re-review)
+```
+
+- Start a ticket with `bgw-task-flow`, not with `bgw-analysis-flow`. Task-flow runs
+  analysis-flow as its phase 1. Analysis-flow never plans or implements, and it does
+  not start task-flow. Running it first means the analysis is done twice.
+- Without a verify profile, every step that changes an endpoint ends "not verified
+  live". Step 0 fixes that once.
+- Step 3 runs in a fresh sub-agent, so the author does not grade its own work. On
+  your own code it also finds escapes and proposes lessons for `lessons.md`.
+
+**Someone else's PR:** `/bgw-review-flow <PR>`. It runs `bgw-pr-brief` (sections 1
+to 3) itself, so do not run the brief first. Use `/bgw-pr-brief <PR>` alone when you
+only want to understand the PR, without reviewing it.
+
+**Only understand something** (a ticket, a flow, a process): `/bgw-analysis-flow`.
+
+**Done and working, now improve it:** `/bgw-improve-flow` writes briefs, and each
+brief starts its own `/bgw-task-flow`.
 
 ### bgw-analysis-flow
 
