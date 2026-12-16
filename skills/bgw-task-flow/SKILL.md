@@ -33,6 +33,9 @@ Write the plan into that same file as `## Plan`. The chat is not the plan.
 
 Identify happy paths, edge cases, and adjacent areas that will be affected.
 Break the work into small steps that can each be verified on their own.
+A step that changes how something looks: the plan shows its options (a sketch, or a
+screenshot of a page already running, with the change marked) and its done check: what
+must look how, at which width. I pick at the 2b checkpoint.
 Each step names its tests, its doc impact, and the table rows it implements.
 Every table row is named by at least one step, and gets a test or a check.
 
@@ -100,8 +103,10 @@ forms, `<source>` being the lesson's parenthesis:
     - lesson (<source>): not asked - <why>
 
 /bgw-review-flow counts these lines to find lessons that stopped catching anything.
-Checkpoint: I cut, adjust, or accept. The main session then revises `## Plan`
-and notes, per change, the id of the finding that caused it.
+Checkpoint: I cut, adjust, or accept. List each `blocker` on its own line with your
+recommendation. A one-word answer ("all", "da, toate") covers warnings only: for
+blockers, ask once more with the list, then take the answer. The main session then
+revises `## Plan` and notes, per change, the id of the finding that caused it.
 
 Round 2 only if the revision changed the design: a new decision, not wording
 or docs. For a `small` task, only if that change came from a `blocker`.
@@ -190,6 +195,11 @@ Aim it at both a future developer and a future Claude session with no context:
 - Open challenge items: warnings and questions from `## Challenge` still open.
 
 Concise throughout. No detail unless asked.
+
+### Opening the PR
+
+On my yes at the PR stop: push the branch and open the PR in one go. No separate asks for
+push and PR.
 
 ### After the PR is opened
 

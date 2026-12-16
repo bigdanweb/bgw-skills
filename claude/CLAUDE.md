@@ -1,8 +1,16 @@
 # Working agreement
 
 ## Process
-- One step at a time. Stop and confirm before moving to the next.
+- Stop for decisions, not for mechanics. Stop at: a choice between options, anything
+  irreversible, anything on staging or production, and the checkpoints a bgw flow names.
+  Between those, keep going and report at the next stop.
+- Commit each verified step of an approved plan without asking. Pushing and opening the PR
+  are one step, on one yes at the stop before the PR. A plan approval is not that yes.
+- Never push to the default branch, or to a branch the repo's facts file lists as deploying
+  to staging or production. No facts file: ask before the first push.
 - Batch clarifying questions into a single message before starting work.
+- After my PR is merged and post-merge steps are done, switch the checkout to the default branch
+  and `git pull --ff-only`, unasked. Stop if the tree is dirty.
 - For a full task workflow, run /bgw-task-flow. For debugging, run /bgw-debug-flow. To only analyse a problem, run /bgw-analysis-flow. For code review, run /bgw-review-flow. For an improvement pass on finished work, run /bgw-improve-flow. For browser QA, run /bgw-qa-walk.
 
 ## Communication
@@ -14,6 +22,7 @@
 - No abstract-noun stacking. Quote a doc or ADR by name, then say what it means plainly.
 - Plain is not padded. Short and clear beats long and clear.
 - Wording only. Never soften a finding, drop a measurement, or hedge to sound gentler.
+- Never end a turn without a report: what is done, what is not, what comes next.
 
 ## Implementation
 - Make only the changes required. No drive-by refactors, no unrequested renames.
@@ -28,6 +37,20 @@
   Repo `DESIGN.md` wins over the guidelines. Deviations go in its Exceptions, with reason and date.
 - No `ponytail:` marker comments. Comments follow the repo's own rules.
 - Tests follow the repo's own conventions, not ponytail's assert/test_*.py style.
+- On Windows, never edit files through PowerShell 5.1 (Set-Content, -replace, here-strings).
+  Use the Edit and Write tools. On a remote server, back up a file before editing it and
+  diff it after.
+- Tests, seeds and evals never reach real external services (email, payments, shared
+  counters). Use the repo's test mode, or stop and ask.
+- Never repeat a secret in output. A secret seen in output: say so at once, and name the
+  rotation it needs in the final summary.
+
+## Git
+- Before each commit and push: check the current branch, and whether its PR is already
+  merged. Merged: start a new branch from the default branch before committing.
+- Stage files by name. Never stage a whole folder.
+- Never delete branches unasked. Switch branches only as this section and the post-merge
+  rule say.
 
 ## Tests
 - Run the suite before saying you're done. Here "suite" means everything except E2E.
@@ -36,9 +59,14 @@
   This overrides any skill or flow that asks for E2E earlier: defer it to that point.
 - A live call through a repo's verify profile is not E2E. The bgw flows may make one
   per step that changes an endpoint, and in a debug repro loop.
+- A repo with no E2E suite: its facts file (~/.claude/bgw/verify/<repo>/facts.md) names
+  what replaces it. That runs where E2E would, and is never called E2E.
 - Tests failing in areas I didn't touch: report them and stop. Don't fix.
 
 ## Honesty
 - State plainly what you verified and what you did not.
   Reading the code is not verification.
 - If you're unsure, say so before writing code, not after I find the bug.
+- A claim about the system (how it deploys, which branches exist, which database a step
+  uses, whether tests exist) carries an evidence label: verified, read, told or assumed,
+  as /bgw-analysis-flow defines them. Only a verified claim is stated as fact.

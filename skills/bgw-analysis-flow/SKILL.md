@@ -35,8 +35,14 @@ No plan, no fix, no implementation here. Those belong to the flow that called th
   the first checkpoint and point to /bgw-verify-setup. A repo with no app to run gets a NONE file holding
   the reason instead, written on my yes.
   This flow never starts the app.
+- Read the facts file: ~/.claude/bgw/verify/<repo>/facts.md. Missing or a line missing:
+  draft the missing lines from what you can verify, label each one, and show the draft at
+  the first checkpoint. It is written on my yes. Its lines: Deploy, Branches, Databases
+  (one per environment), E2E (suite and command, or what replaces it), Monitoring.
 - A question that blocks the whole analysis (which of two flows is the real one,
   which environment): ask it immediately, alone. Everything else waits for the checkpoint.
+- A bug reported without its error text, which you cannot read yourself (logs, console,
+  CI): ask for it the same way, before the first observation.
 
 ## Evidence labels
 
@@ -80,7 +86,10 @@ reviewer forms its findings without earlier analyses.
 
 Before asking me anything, try to answer it yourself: code, history, tests,
 running it. Ask me only what the system cannot tell you: intent, business
-rules, priorities, access.
+rules, priorities, access. For a new feature, the first checkpoint's batch starts
+with its constraints, unless already told: where it runs, which external services
+are allowed, money (who pays, what it costs), legal or privacy limits, what must
+not change.
 
 ## Later rounds
 
