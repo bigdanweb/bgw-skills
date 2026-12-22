@@ -16,9 +16,11 @@ Walk the happy path first, then each edge case named in the plan.
 Screenshot the final state of each path, and every failure. Not every click.
 Check console and network once per path.
 
-Then walk the checks of `~/Desktop/WORK/-- TOOLS --/design-system/ghiduri/aplicatii.md` (work screens) or
-`ghiduri/marketing.md` (public pages) that apply to the change, with the
-design-system `DESIGN.md` for tokens. Each check's "Verificare" line says what to measure.
+Then walk the fixed rules in `~/Desktop/WORK/-- TOOLS --/design-system/REGULI-FIXE.md` that apply to the change.
+The ids in brackets point to `ghiduri/` and `VOCE.md`, where a "Verificare" line says what to measure.
+Only when the repo's `DESIGN.md` says `Stil: casa` or has no `Stil:` line, and the repo is not a client's:
+also the other checks of `ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md` (public pages),
+with the design-system `DESIGN.md` for tokens. With `Stil: propriu`, the repo's `DESIGN.md` takes their place.
 Respect the repo `DESIGN.md` Exceptions.
 - A check whose result can change with the width: at 375 and 1440px. Also at
   1024 and 1920px when the change touches layout or breakpoints.

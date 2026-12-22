@@ -31,10 +31,19 @@
 - Comments explain why, not what. Max 20 words.
 - Check the installed version's docs before using a library API.
   Get the version from package.json or the .csproj, not from memory.
-- UI work: the design system is in `~/Desktop/WORK/-- TOOLS --/design-system/`. Read its `DESIGN.md`, then `ghiduri/aplicatii.md`
-  (work screens) or `ghiduri/marketing.md` (public pages), then the repo's `DESIGN.md` if it exists.
-  User-facing text: also `VOCE.md`. Client repos: their `DESIGN.md` decides; accessibility always applies.
-  Repo `DESIGN.md` wins over the guidelines. Deviations go in its Exceptions, with reason and date.
+- UI work: the design system is in `~/Desktop/WORK/-- TOOLS --/design-system/`. Read its `REGULI-FIXE.md`
+  first: those rules hold in every repo. Then read the `Stil:` line at the top of the repo's `DESIGN.md`.
+  - `Stil: casa`, or no line: the house style applies. Read the design system's `DESIGN.md`, then
+    `ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md` (public pages), `VOCE.md` for
+    user-facing text, then the repo's `DESIGN.md`. Repo `DESIGN.md` wins over the house style.
+  - `Stil: propriu`: only the fixed rules and the repo's `DESIGN.md` apply. Don't start from `referinte/`
+    or the house greys. No direction written there yet: propose 2-3 that differ in idea, not just in
+    colour, as `REGULI-FIXE.md` says, and wait for my pick.
+  - A client repo (under `-- CLIENTS --`, or I say so) is always `propriu`. Line missing there: say so and add it.
+  - Never switch a repo from `casa` to `propriu` unasked. Bring your own ideas in both: in the house style, one
+    variant of an important new screen may break a style rule, if you say which one and what it gains.
+- UI work, before the code: deviations from a fixed rule or from the house style go in the repo's Exceptions,
+  with reason and date.
   Before UI code for a new app screen, a new section, or a change to the main action or to what is
   seen first: fill in the brief from `ghiduri/aplicatii.md` chapter 0, show it, and wait for my yes.
   Not for copy, a bug fix, a moved button, or a restyle that keeps the hierarchy.

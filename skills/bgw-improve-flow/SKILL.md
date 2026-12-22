@@ -48,9 +48,10 @@ Lenses, each answered or marked "n/a" with the reason:
    under test computes its expected value, or it asserts on data it built itself.
 6. Performance: only on hot paths, with evidence.
 7. UI, when the scope renders something: check it against
-   `~/Desktop/WORK/-- TOOLS --/design-system/ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md`
-   (public pages), the design-system `DESIGN.md`, `VOCE.md` for text, and the repo's `DESIGN.md`. Cite the rule
-   id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not an item.
+   `~/Desktop/WORK/-- TOOLS --/design-system/REGULI-FIXE.md` and the repo's `DESIGN.md`. Only when that file
+   says `Stil: casa` or has no `Stil:` line, and the repo is not a client's: also `ghiduri/aplicatii.md`
+   (work screens) or `ghiduri/marketing.md` (public pages), the design-system `DESIGN.md`, and `VOCE.md`
+   for text. Cite the rule (fix 13, R1, G4...). A deviation listed in DESIGN.md Exceptions is not an item.
    Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.
 8. Next step: what the code itself points at - TODO clusters, half-built pieces,
    one-way pairs (export without import). Never generic ideas.
