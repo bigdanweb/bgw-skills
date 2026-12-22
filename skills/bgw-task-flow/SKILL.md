@@ -38,7 +38,8 @@ screenshot of a page already running, with the change marked) and its done check
 must look how, at which width. I pick at the 2b checkpoint.
 A step that adds an app screen or section, or changes its main action or what is seen first:
 the plan also holds the brief from the design system's `ghiduri/aplicatii.md`, chapter 0,
-above the visual options. I approve both at the 2b checkpoint.
+above the visual options. I approve both at the 2b checkpoint. The repo's `Stil:` line (`REGULI-FIXE.md` in the
+design system) decides where the options start: the house style, or directions of the app's own.
 Each step names its tests, its doc impact, and the table rows it implements.
 Every table row is named by at least one step, and gets a test or a check.
 
