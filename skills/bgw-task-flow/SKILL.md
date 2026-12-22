@@ -165,6 +165,9 @@ before calling the step done.
 When the step is verified, commit it: the step's files only, the step's title as
 the message. Never push here.
 
+A step that needed a UX brief: run the screenshot loop from the design system's
+`ghiduri/aplicatii.md`, V3 and V4, against the brief and the option I picked. Put the final
+screenshots in the report. It does not replace /bgw-qa-walk.
 If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
 ### Replay a miss (skill changes only)

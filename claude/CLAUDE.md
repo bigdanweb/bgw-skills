@@ -39,6 +39,9 @@
   seen first: fill in the brief from `ghiduri/aplicatii.md` chapter 0, show it, and wait for my yes.
   Not for copy, a bug fix, a moved button, or a restyle that keeps the hierarchy.
   In a bgw flow the brief goes in the plan and waits at that checkpoint.
+  After that code: run the screenshot loop from `ghiduri/aplicatii.md` chapter 11 (V3, V4), then show
+  me the final screenshots. Any other visible change: one screenshot, looked at before you call it done.
+  Cannot run the app: say "not looked at".
 - No `ponytail:` marker comments. Comments follow the repo's own rules.
 - Tests follow the repo's own conventions, not ponytail's assert/test_*.py style.
 - On Windows, never edit files through PowerShell 5.1 (Set-Content, -replace, here-strings).
