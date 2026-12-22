@@ -36,6 +36,9 @@ Break the work into small steps that can each be verified on their own.
 A step that changes how something looks: the plan shows its options (a sketch, or a
 screenshot of a page already running, with the change marked) and its done check: what
 must look how, at which width. I pick at the 2b checkpoint.
+How many options, how they must differ and how I compare them: the design system's
+`ghiduri/aplicatii.md`, chapter 0, "Alegi din variante". A pattern the app already has gets none.
+The pick, and why the others fell, goes in the repo's `DESIGN.md`.
 A step that adds an app screen or section, or changes its main action or what is seen first:
 the plan also holds the brief from the design system's `ghiduri/aplicatii.md`, chapter 0,
 above the visual options. I approve both at the 2b checkpoint. The repo's `Stil:` line (`REGULI-FIXE.md` in the
