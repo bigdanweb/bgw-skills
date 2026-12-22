@@ -31,10 +31,14 @@
 - Comments explain why, not what. Max 20 words.
 - Check the installed version's docs before using a library API.
   Get the version from package.json or the .csproj, not from memory.
-- UI work: the design system is in `~/Claude Code/bigdanweb/`. Read its `DESIGN.md`, then `ghiduri/aplicatii.md`
+- UI work: the design system is in `~/Desktop/WORK/-- TOOLS --/design-system/`. Read its `DESIGN.md`, then `ghiduri/aplicatii.md`
   (work screens) or `ghiduri/marketing.md` (public pages), then the repo's `DESIGN.md` if it exists.
   User-facing text: also `VOCE.md`. Client repos: their `DESIGN.md` decides; accessibility always applies.
   Repo `DESIGN.md` wins over the guidelines. Deviations go in its Exceptions, with reason and date.
+  Before UI code for a new app screen, a new section, or a change to the main action or to what is
+  seen first: fill in the brief from `ghiduri/aplicatii.md` chapter 0, show it, and wait for my yes.
+  Not for copy, a bug fix, a moved button, or a restyle that keeps the hierarchy.
+  In a bgw flow the brief goes in the plan and waits at that checkpoint.
 - No `ponytail:` marker comments. Comments follow the repo's own rules.
 - Tests follow the repo's own conventions, not ponytail's assert/test_*.py style.
 - On Windows, never edit files through PowerShell 5.1 (Set-Content, -replace, here-strings).
