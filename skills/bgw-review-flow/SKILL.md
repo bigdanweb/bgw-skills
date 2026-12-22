@@ -96,7 +96,7 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    special case added to a shared flow.
 8. Complexity: run `ponytail:ponytail-review` as a lens.
 9. UI, when the diff touches anything a user sees: check it against
-   `~/Claude Code/bigdanweb/ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md`
+   `~/Desktop/WORK/-- TOOLS --/design-system/ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md`
    (public pages), the design-system `DESIGN.md`, `VOCE.md` for text, and the repo's `DESIGN.md`.
    Cite the rule id (R1, G4...). A deviation listed in DESIGN.md Exceptions is not a finding.
    Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.

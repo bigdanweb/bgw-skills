@@ -16,7 +16,7 @@ Walk the happy path first, then each edge case named in the plan.
 Screenshot the final state of each path, and every failure. Not every click.
 Check console and network once per path.
 
-Then walk the checks of `~/Claude Code/bigdanweb/ghiduri/aplicatii.md` (work screens) or
+Then walk the checks of `~/Desktop/WORK/-- TOOLS --/design-system/ghiduri/aplicatii.md` (work screens) or
 `ghiduri/marketing.md` (public pages) that apply to the change, with the
 design-system `DESIGN.md` for tokens. Each check's "Verificare" line says what to measure.
 Respect the repo `DESIGN.md` Exceptions.
