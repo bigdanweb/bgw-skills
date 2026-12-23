@@ -266,8 +266,8 @@ A second look at finished work. Review asks "is this change correct?"; improve a
 1. Target and baseline: the current branch, `staged`, `commit`, or a path, plus its
    direct callers. It records `HEAD`, the repo's commands, and one test run. Tests
    that were already red are the baseline: never a finding, never required to pass.
-2. Look: eight lenses, with `ponytail:ponytail-review` for simpler code and
-   `app-ui-guidelines.md` plus the repo's `DESIGN.md` when the scope renders UI. Each item is tagged
+2. Look: eight lenses, from simpler code to the design system's `REGULI-FIXE.md` plus the
+   repo's `DESIGN.md` when the scope renders UI. Each item is tagged
    `introduced` or `pre-existing`, carries an evidence label, and every cited line
    is re-read before you see it. Code written in the same session gets a fresh sub-agent.
    The tests lens asks whether a test would break on a pure refactor, or proves

@@ -38,7 +38,9 @@ Code written in this session: run this phase in a fresh sub-agent,
 so the author does not grade its own work.
 
 Lenses, each answered or marked "n/a" with the reason:
-1. Simpler: run `ponytail:ponytail-review` on the scope. What can be deleted or flattened.
+1. Simpler: what can be deleted or flattened. Look for code the standard library or the platform
+   already covers, a dependency used for one small thing, an abstraction with one user, and
+   options nobody sets. Name what replaces each one.
 2. Duplication: logic repeated in the scope, or re-implemented next to an existing helper.
 3. Consistency: patterns that differ from neighbouring files. Name the exemplar file.
 4. Sturdiness: error paths, empty and null cases, retries left thin.
