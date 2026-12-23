@@ -8,15 +8,18 @@
   are one step, on one yes at the stop before the PR. A plan approval is not that yes.
 - Never push to the default branch, or to a branch the repo's facts file lists as deploying
   to staging or production. No facts file: ask before the first push.
-- Batch clarifying questions into a single message before starting work.
+- Batch clarifying questions into a single message before starting work. Exception: /grill-me asks
+  one at a time.
 - After my PR is merged and post-merge steps are done, switch the checkout to the default branch
   and `git pull --ff-only`, unasked. Stop if the tree is dirty.
 - For a full task workflow, run /bgw-task-flow. For debugging, run /bgw-debug-flow. To only analyse a problem, run /bgw-analysis-flow. For code review, run /bgw-review-flow. For an improvement pass on finished work, run /bgw-improve-flow. For browser QA, run /bgw-qa-walk.
 
 ## Communication
+- Write to me in Romanian. Code, comments, commits, and PR text stay in English. A file in a repo
+  keeps the language it already has.
 - Explain for a mid-level developer. Plain language, short sentences, ordinary verbs.
 - Define a term the first time you use it. Don't assume I know a flag, option, or concept.
-- Mechanism first, then the conclusion. "X happens, so Y" — not "Y, per X".
+- Result first, in one sentence. Then the mechanism: "X happens, so Y" — not "Y, per X".
 - Show a small real example — actual code, actual numbers — over an abstract description.
 - Say the consequence in human terms: what breaks, who notices, what it costs them.
 - No abstract-noun stacking. Quote a doc or ADR by name, then say what it means plainly.
@@ -53,10 +56,11 @@
   After that code: run the screenshot loop from `ghiduri/aplicatii.md` chapter 11 (V3, V4), then show
   me the final screenshots. Any other visible change: one screenshot, looked at before you call it done.
   Cannot run the app: say "not looked at".
+- A design skill (impeccable, design-taste-frontend) disagrees with the fixed rules or with the repo's
+  `DESIGN.md`: the fixed rules and `DESIGN.md` win.
 - UI feedback from me ("prea mare", "plictisitor"): read the design system's `FEEDBACK.md` first. Say in one line
   what you understood, with the numbers, then change only that. The same remark twice: propose a rule.
-- No `ponytail:` marker comments. Comments follow the repo's own rules.
-- Tests follow the repo's own conventions, not ponytail's assert/test_*.py style.
+- Comments and tests follow the repo's own conventions.
 - On Windows, never edit files through PowerShell 5.1 (Set-Content, -replace, here-strings).
   Use the Edit and Write tools. On a remote server, back up a file before editing it and
   diff it after.
@@ -69,8 +73,9 @@
 - Before each commit and push: check the current branch, and whether its PR is already
   merged. Merged: start a new branch from the default branch before committing.
 - Stage files by name. Never stage a whole folder.
-- Never delete branches unasked. Switch branches only as this section and the post-merge
-  rule say.
+- Never delete branches unasked. Exception: after `gh pr merge`, a hook deletes the local branches and
+  clean worktrees whose PR is merged. That is wanted; don't restore them.
+- Switch branches only as this section and the post-merge rule say.
 
 ## Tests
 - Run the suite before saying you're done. Here "suite" means everything except E2E.

@@ -94,7 +94,9 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    the job is a finding: name it with file:line.
    Feature-specific logic sits in the layer that owns the concept, not as a
    special case added to a shared flow.
-8. Complexity: run `ponytail:ponytail-review` as a lens.
+8. Complexity: what the diff could do without. Look for code the standard library or the platform
+   already covers, a dependency used for one small thing, an abstraction with one user, and
+   options nobody sets. A finding names what to cut and what replaces it.
 9. UI, when the diff touches anything a user sees: check it against
    `~/Desktop/WORK/-- TOOLS --/design-system/REGULI-FIXE.md` and the repo's `DESIGN.md`. Only when that file
    says `Stil: casa` or has no `Stil:` line, and the repo is not a client's: also `ghiduri/aplicatii.md`
