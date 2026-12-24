@@ -3,8 +3,9 @@
 ## Process
 - Stop for decisions, not for mechanics. Stop at: a choice between options, anything
   irreversible, anything on staging or production, and the checkpoints a bgw flow names.
+  Inside a bgw flow, its own list of stops decides which choices are mine; take the rest yourself.
   Between those, keep going and report at the next stop.
-- Commit each verified step of an approved plan without asking. Pushing and opening the PR
+- Commit each verified step of an approved plan, or of a bgw flow, without asking. Pushing and opening the PR
   are one step, on one yes at the stop before the PR. A plan approval is not that yes.
 - Never push to the default branch, or to a branch the repo's facts file lists as deploying
   to staging or production. No facts file: ask before the first push.

@@ -11,16 +11,20 @@ Phase 5 runs at the end, over the final diff. A red E2E in the touched area
 sends the bug back to phase 4; the summary is still written once.
 The size is the one /bgw-analysis-flow picked: `small` or `full`.
 
-Wait for my confirmation after phase 1, after phase 3, and before the PR is opened.
-The steps of phase 4 run on without a stop, unless a check stays red, a step
-cannot be verified, or a step shows the plan is wrong.
+Always stop before the PR is opened. Before that, stop only for a decision that is
+mine, as "When to stop" in `<this skill's folder>/../bgw-task-flow/SKILL.md` defines it,
+and when the bug cannot be reproduced or its cause cannot be proven. The rest goes on,
+with a short progress message after phases 1 and 3.
+The steps of phase 4 also stop when a check stays red, a step cannot be verified, or a
+step shows the plan is wrong.
+I ask for step by step: stop after phase 1 and after phase 3 as well.
 No fix before the cause is proven in phase 3.
 
 ## 1. Reproduce
 
 Run /bgw-analysis-flow first. Its round 1 ends without a stop, and its one
-observation of the behaviour is the first run of the loop below. Its checkpoint
-joins phase 1's.
+observation of the behaviour is the first run of the loop below. What its checkpoint
+would say joins phase 1's output.
 Phases 2 and 3 start from the analysis file it wrote.
 
 Collect the exact symptom: error text, stack, URL or command, environment, time.
@@ -32,7 +36,7 @@ sections in order: Launch, Doctor, Drive, Evidence (the response, and the stored
 value read back), Cleanup.
 - Never drive an instance you did not start. Launch finds the profile's ports
   busy: no drive.
-- Cleanup runs before the checkpoint, and after any failure. It stops only the
+- Cleanup runs before phase 1 ends, and after any failure. It stops only the
   process tree it started, never by name, then checks the ports are free and the
   data is as before.
 - No profile, or a part fails: name what failed, and build the loop another way.
@@ -72,7 +76,7 @@ Output, plain language, no code:
 - Fix plan: numbered steps, each with its regression test and doc impact.
 
 Write the fix plan into the analysis file as `## Plan`. The chat is not the plan.
-A `full` bug, or a plan with more than one step: before the stop, a fresh sub-agent
+A `full` bug, or a plan with more than one step: before phase 4, a fresh sub-agent
 challenges it. Read section 2b of `<this skill's folder>/../bgw-task-flow/SKILL.md`
 and follow it, with this plan. Its brief gives this skill's text, not task-flow's:
 task-flow's phase 2 plan shape does not apply. A plan without the dependencies
@@ -111,7 +115,8 @@ If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
 
 ### Before the PR
 
-Read `<this skill's folder>/../bgw-task-flow/before-the-pr.md` and follow it.
+Read `<this skill's folder>/../bgw-task-flow/before-the-pr.md` and follow it, then the
+summary below. The PR stop says what /bgw-task-flow's "Opening the PR" lists.
 
 ### Summary
 
