@@ -131,7 +131,7 @@ CARDS = [
         "title": ["SEE IT.", "DON'T INFER IT."],
         "subtitle": "A browser walkthrough of a UI change.",
         "rows": [
-            ("Before", "you confirm", "URL · route · tenant · role", " · flags · seed data"),
+            ("Before", "asks if not local", "URL · route · tenant · role", " · flags · seed data"),
             ("Walk", "per path", "happy path first", " · then each edge case"),
             ("Capture", "per path", "final state + every failure", " · console · network"),
             ("Report", "## QA", "path | expected | observed | pass/fail", " · HEAD + tree id"),

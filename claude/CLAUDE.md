@@ -32,35 +32,22 @@
 - Make only the changes required. No drive-by refactors, no unrequested renames.
 - Read neighbouring files first. Match their patterns over your defaults.
 - Prefer the obvious solution over the clever one. I read this again in 6 months.
-- Comments explain why, not what. Max 20 words.
+- Comments explain why, not what. Keep them short.
 - Check the installed version's docs before using a library API.
   Get the version from package.json or the .csproj, not from memory.
-- UI work: the design system is in `~/Desktop/WORK/-- TOOLS --/design-system/`. Read its `REGULI-FIXE.md`
-  first: those rules hold in every repo. Then read the `Stil:` line at the top of the repo's `DESIGN.md`.
-  - `Stil: casa`, or no line: the house style applies. Read the design system's `DESIGN.md`, then
-    `ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md` (public pages), `VOCE.md` for
-    user-facing text, then the repo's `DESIGN.md`. Repo `DESIGN.md` wins over the house style.
-  - `Stil: propriu`: only the fixed rules and the repo's `DESIGN.md` apply. Don't start from `referinte/`
-    or the house greys. No direction written there yet: propose 2-3 that differ in idea, not just in
-    colour, as `REGULI-FIXE.md` says, and wait for my pick.
-  - A client repo (under `-- CLIENTS --`, or I say so) is always `propriu`. Line missing there: say so and add it.
-  - Never switch a repo from `casa` to `propriu` unasked. Bring your own ideas in both: in the house style, one
-    variant of an important new screen may break a style rule, if you say which one and what it gains.
-- UI work, before the code: deviations from a fixed rule or from the house style go in the repo's Exceptions,
-  with reason and date.
-  Before UI code for a new app screen, a new section, or a change to the main action or to what is
-  seen first: fill in the brief from `ghiduri/aplicatii.md` chapter 0, show it, and wait for my yes.
-  Not for copy, a bug fix, a moved button, or a restyle that keeps the hierarchy.
-  In a bgw flow the brief goes in the plan and waits at that checkpoint.
-  The same chapter ("Alegi din variante") says when I also get 2-3 variants: clickable mockups on one page,
-  before app code. Wait for my pick, then write it and why the others fell in the repo's `DESIGN.md`.
-  After that code: run the screenshot loop from `ghiduri/aplicatii.md` chapter 11 (V3, V4), then show
-  me the final screenshots. Any other visible change: one screenshot, looked at before you call it done.
-  Cannot run the app: say "not looked at".
-- A design skill (impeccable, design-taste-frontend) disagrees with the fixed rules or with the repo's
-  `DESIGN.md`: the fixed rules and `DESIGN.md` win.
-- UI feedback from me ("prea mare", "plictisitor"): read the design system's `FEEDBACK.md` first. Say in one line
-  what you understood, with the numbers, then change only that. The same remark twice: propose a rule.
+- UI work: first read `REGULI-FIXE.md` in `~/Desktop/WORK/-- TOOLS --/design-system/`. Its 31 rules hold in
+  every repo. Its chapter "Cum lucrează Claude la interfață" says what to read next, and when a brief,
+  variants and screenshots are due.
+  - The `Stil:` line in the repo's `DESIGN.md` picks the house style (`casa`, or no line) or the app's own
+    (`propriu`). A client repo (under `-- CLIENTS --`, or I say so) is always `propriu`: add the line if it is
+    missing, and say so. Never switch a repo from `casa` to `propriu` unasked.
+  - House-style rules are recommendations. Bring your own ideas, and say in one line what you left out and
+    what the screen gains. A fixed rule bends only with a written exception and my yes.
+  - Stop for me when there are variants to pick, not for the brief.
+  - Look at every visible change in a screenshot before you call it done. Cannot run the app: say "not looked at".
+  - A design skill (impeccable, design-taste-frontend) disagrees with the fixed rules or the repo's `DESIGN.md`:
+    those win.
+  - UI feedback from me ("prea mare", "plictisitor"): follow the design system's `FEEDBACK.md`. Change only that.
 - Comments and tests follow the repo's own conventions.
 - On Windows, never edit files through PowerShell 5.1 (Set-Content, -replace, here-strings).
   Use the Edit and Write tools. On a remote server, back up a file before editing it and

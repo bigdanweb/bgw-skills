@@ -7,8 +7,12 @@ description: Browser walkthrough of a UI change. Use when a change affects rende
 
 ## Before starting
 
-State and get confirmation on: URL, route, tenant, user role, and any feature
-flag or seed data the paths depend on. Do not start until I confirm.
+State the URL, route, tenant, user role, and any feature flag or seed data the paths
+depend on. On a local app with a local or test database, start right away.
+Ask first, and wait, when:
+- one of them is missing and neither the plan nor the repo gives it;
+- the app is not local, or its database is not a local or test one;
+- a path would reach a real external service: an email, a payment, a paid API.
 
 ## Walking
 
@@ -21,7 +25,8 @@ The ids in brackets point to `ghiduri/` and `VOCE.md`, where a "Verificare" line
 Only when the repo's `DESIGN.md` says `Stil: casa` or has no `Stil:` line, and the repo is not a client's:
 also the other checks of `ghiduri/aplicatii.md` (work screens) or `ghiduri/marketing.md` (public pages),
 with the design-system `DESIGN.md` for tokens. With `Stil: propriu`, the repo's `DESIGN.md` takes their place.
-Respect the repo `DESIGN.md` Exceptions.
+Respect the repo `DESIGN.md` Exceptions. A house-style rule that is not also fixed is a recommendation:
+a departure from it is a note, not a fail.
 - A check whose result can change with the width: at 375 and 1440px. Also at
   1024 and 1920px when the change touches layout or breakpoints.
 - Any other check: once, at 1440px.

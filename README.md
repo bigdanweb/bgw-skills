@@ -303,8 +303,10 @@ writes its own test plan and questions.
 
 ![bgw-qa-walk](assets/bgw-qa-walk.svg)
 
-A browser walkthrough of a UI change. It confirms URL, route, tenant, role, flags,
-and seed data with you first, then walks the happy path and each edge case. It
+A browser walkthrough of a UI change. It states the URL, route, tenant, role, flags,
+and seed data, and starts right away on a local app with a local or test database. It
+asks first when something is missing, the target is not local, or a path would reach a
+real external service. Then it walks the happy path and each edge case. It
 reports a table of path, expected, observed, and pass or fail, with screenshots
 of final states and failures. It never infers a pass from reading code.
 UI guideline checks run only where they can differ: width-dependent ones at 375
