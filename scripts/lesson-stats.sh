@@ -15,37 +15,42 @@
 
 lessons=${1:-$HOME/.claude/bgw/lessons.md}
 dir=${2:-$HOME/.claude/analyses}
-limit=10
+limit=30
 
 [ -f "$lessons" ] || { echo "No lessons file: $lessons"; exit 0; }
 [ -d "$dir" ] || { echo "No analyses folder: $dir" >&2; exit 2; }
 
-mapfile -t files < <(find "$dir" -name '*.md' -type f -printf '%T@ %p\n' | sort -n | cut -d' ' -f2-)
-
-while IFS= read -r raw || [ -n "$raw" ]; do
-  line=${raw%$'\r'}
-  case $line in '- '*) ;; *) continue ;; esac
-
-  if ! [[ $line =~ \(([^()]*)\)[[:space:]]*$ ]]; then
-    echo "NO SOURCE  $line"; continue
-  fi
-  source=${BASH_REMATCH[1]}
-  key="- lesson ($source): "
-
-  asked=0 hits=0 since=0
-  for f in "${files[@]}"; do
-    while IFS= read -r hit; do
-      [[ $hit == "$key"* ]] || continue
-      status=${hit#"$key"}
-      case $status in
-        'not asked'*) ;;
-        [BWNCR][0-9]*) asked=$((asked + 1)); hits=$((hits + 1)); since=0 ;;
-        *) asked=$((asked + 1)); since=$((since + 1)) ;;
-      esac
-    done < <(tr -d '\r' < "$f" | grep -F -- "$key")
-  done
-
-  mark="keep"
-  [ "$since" -ge "$limit" ] && mark="DELETE?"
-  printf '%-7s asked %d, hits %d, since last hit %d  (%s)\n' "$mark" "$asked" "$hits" "$since" "$source"
-done < "$lessons"
+# One grep over all files, one awk over its output: a process per file and lesson took
+# minutes on Windows.
+find "$dir" -name '*.md' -type f -printf '%T@ %p\n' | sort -n | cut -d' ' -f2- |
+  tr '\n' '\0' | xargs -0 -r grep -hF -- '- lesson (' |
+  awk -v limit="$limit" -v lessons="$lessons" '
+    BEGIN {
+      while ((getline line < lessons) > 0) {
+        sub(/\r$/, "", line)
+        if (substr(line, 1, 2) != "- ") continue
+        n++
+        if (match(line, /\([^()]*\)[ \t]*$/)) {
+          src[n] = substr(line, RSTART + 1)
+          sub(/\)[ \t]*$/, "", src[n])
+        } else bad[n] = line
+      }
+    }
+    {
+      sub(/\r$/, "")
+      for (i = 1; i <= n; i++) {
+        if (i in bad) continue
+        key = "- lesson (" src[i] "): "
+        if (index($0, key) != 1) continue
+        status = substr($0, length(key) + 1)
+        if (index(status, "not asked") == 1) continue
+        asked[i]++
+        if (status ~ /^[BWNCR][0-9]/) { hits[i]++; since[i] = 0 } else since[i]++
+      }
+    }
+    END {
+      for (i = 1; i <= n; i++) {
+        if (i in bad) { print "NO SOURCE  " bad[i]; continue }
+        printf "%-7s asked %d, hits %d, since last hit %d  (%s)\n", (since[i] >= limit ? "DELETE?" : "keep"), asked[i], hits[i], since[i], src[i]
+      }
+    }'
