@@ -74,6 +74,18 @@
 - Tests failing in areas the change didn't touch: check they failed before it too, and don't fix them.
   Finish the work and report them before the PR.
 
+## Waiting
+- A command that may take over a minute (tests, build, E2E): start it with `run_in_background` and do other
+  work. Claude Code wakes you when it ends, so never read its output in a loop to see if it is done.
+  Nothing else to do: say what is running and end the turn. A sub-agent runs it in the foreground instead,
+  with a `timeout` long enough (10 minutes at most): ending its turn hands back an unfinished result.
+- Never `sleep` for a guessed time. Wait for the thing itself, with a time limit, so a crash ends the wait too:
+  `timeout 120 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done'`.
+  Exit 124 means it never came up: read the log, don't wait again.
+- CI on a PR: the app's PR monitoring where there is one, else `gh pr checks <n> --watch` in the background.
+- Stop every server and browser you started as soon as you are done with it, and before you end the turn,
+  unless I, or a command still running, need it. By PID, only your own: other sessions run theirs on the same machine.
+
 ## Honesty
 - State plainly what you verified and what you did not. Reading the code is not verification.
   Unsure: say so before writing code, not after I find the bug.
