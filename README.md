@@ -411,6 +411,42 @@ The flows use it to check that a temporary change was fully reverted (the hash m
 the one taken before), and to name the exact code a piece of evidence ran on. It never
 touches the real index or the files. `bash scripts/tree-id.sh [folder]`, exit 2 outside git.
 
+## Heavy command queue
+
+[`hooks/heavy-queue/`](hooks/heavy-queue/) lets at most three heavy commands run at once on
+this machine, from all sessions and sub-agents together. Heavy means a test suite, a linter,
+a type check, a build or an install. When too many ran together, the memory filled up and
+all of them slowed down.
+
+`heavy-queue.js` is a `PreToolUse` hook, a script Claude Code runs before each Bash command.
+It puts `heavy-queue.sh` in front of a heavy command, and that waits for a free place:
+
+```
+pnpm test   ->   HEAVY_WAIT=240 . ".../heavy-queue.sh"; pnpm test
+```
+
+- The same tests run as before. The wait shows as `[heavy-queue] waited 52s`.
+- After 4 minutes the command runs anyway, or after 20 when it runs in the background.
+- A place is free again when the command's shell ends, also when it was killed.
+- Not queued: PowerShell commands, custom scripts (`node walk.cjs`), watch modes, and a build
+  followed by a server in the foreground. A command sent to the background with `&` gives its
+  place back when the shell ends, not when the command does.
+- Permission rules see the changed command. A session that asks before commands may ask about
+  the added part, even when `pnpm test` is allowed.
+
+`install.ps1` links the folder. Turn it on in `~/.claude/settings.json`, under `hooks`:
+
+```json
+"PreToolUse": [
+  { "matcher": "Bash", "hooks": [
+    { "type": "command", "command": "node \"$HOME/.claude/hooks/heavy-queue/heavy-queue.js\"", "timeout": 10 }
+  ] }
+]
+```
+
+`HEAVY_SLOTS` in the settings' `env` changes the three. Remove the entry to turn it off.
+Tests, from Git Bash: `node --test hooks/heavy-queue/heavy-queue.test.js`.
+
 ## Install
 
 ```powershell
@@ -418,8 +454,8 @@ git clone https://github.com/bigdanweb/bgw-skills.git $HOME\Desktop\WORK\bgw-ski
 & $HOME\Desktop\WORK\bgw-skills\install.ps1
 ```
 
-The script links each skill folder into `~/.claude/skills`, and the `output-styles`
-folder to `~/.claude/output-styles`, with Windows junctions, so editing a skill in the
+The script links each skill folder into `~/.claude/skills`, the `output-styles` folder
+to `~/.claude/output-styles`, and the heavy command queue into `~/.claude/hooks`, with Windows junctions, so editing a skill in the
 repository changes it in Claude Code at once. It copies
 `claude/CLAUDE.md` to `~/.claude/CLAUDE.md`. Anything it would replace is moved
 to `~/.claude/bgw-backup-<timestamp>` first.

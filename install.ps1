@@ -1,4 +1,4 @@
-# Links every skill and the output styles into ~/.claude, and copies the global CLAUDE.md.
+# Links every skill, the output styles and the heavy command queue into ~/.claude, and copies the global CLAUDE.md.
 $ErrorActionPreference = "Stop"
 $repo = $PSScriptRoot
 $claude = Join-Path $HOME ".claude"
@@ -22,6 +22,9 @@ foreach ($skill in Get-ChildItem (Join-Path $repo "skills") -Directory) {
     Set-Junction (Join-Path $skills $skill.Name) $skill.FullName
 }
 Set-Junction (Join-Path $claude "output-styles") (Join-Path $repo "output-styles")
+$hooks = Join-Path $claude "hooks"
+New-Item -ItemType Directory -Force $hooks | Out-Null
+Set-Junction (Join-Path $hooks "heavy-queue") (Join-Path $repo "hooks\heavy-queue")
 
 $target = Join-Path $claude "CLAUDE.md"
 if (Test-Path $target) {

@@ -1,0 +1,2 @@
+# A shell script that is sourced breaks on Windows line endings.
+hooks/heavy-queue/*.sh text eol=lf
