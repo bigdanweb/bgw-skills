@@ -34,6 +34,17 @@ A `blocker` or `warning` that holds, and that neither the plan nor `## Challenge
 is an escape (no `## Challenge`: skip this). Propose one lesson for it at the PR stop, two
 at most, in the format from /bgw-review-flow phase 5. It is written to ~/.claude/bgw/lessons.md only on my yes.
 
+## Full gate (`small` task in /bgw-task-flow only)
+
+Its steps ran only the type check and the unit tests. Once the review's fixes are in, run
+everything else before E2E: the repo's gate (`pnpm check`, or format, lint, types and unit)
+and the integration tests. Log one line under `## E2E log`:
+`Gate: <result> on <HEAD> <tree id>`.
+- Red because of the change: back to the fix loop, then the gate runs again.
+- Red only in areas the change did not touch: as for E2E below.
+- Code changes after the gate, for example a fix for a red E2E: run it again before the PR.
+- Cannot run: log "Gate not run" and why. The PR is not called ready.
+
 ## E2E and specs
 
 - Run E2E once. Log one line in the analysis file under `## E2E log`, never in
