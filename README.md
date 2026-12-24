@@ -25,7 +25,7 @@ test conventions), those rules win and the skill adds only its process.
 
 ```
 0. /bgw-verify-setup              once per repo
-1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → E2E → QA walk
+1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → full gate (`small`) → E2E → QA walk
    or /bgw-debug-flow <symptom>   a bug whose cause is unknown
 2. open the PR
 3. /bgw-review-flow               optional, for a large or risky change
@@ -101,7 +101,7 @@ for step by step to get a stop after research and after the challenge. It takes 
 2. Plan: written into the analysis file as `## Plan`. Technical and business view,
    a dependencies-and-failure table (one row per external input and case, each
    marked loud or silent), then small steps that can each be verified, at most three
-   for a `small` task.
+   for a `small` task unless the plan gives a reason.
 
    **2b. Challenge:** a fresh sub-agent, without the chat, attacks the plan using the
    analysis, the repo's rules, and `~/.claude/bgw/lessons.md`. A `blocker` is a

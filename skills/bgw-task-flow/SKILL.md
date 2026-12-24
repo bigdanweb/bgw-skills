@@ -163,8 +163,8 @@ A design change gets a fresh 2b round on what changed before the next step.
 Run the test suite: everything except E2E. E2E does not run here; it runs once,
 before the PR, in phase 5.
 A `small` task runs less per step: the type check and the whole unit suite, plus the
-integration tests when the step changes a query. The full gate runs once, before the PR
-(phase 5).
+integration tests when the step changes a query or one of those tests. The full gate
+runs once, before the PR (phase 5). A repo without a unit suite: run the suite it has.
 Tests the suite does not run (E2E, Postman): grep them for every field and
 response value the change touches.
 Break each condition the step adds once: read

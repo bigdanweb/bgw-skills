@@ -34,16 +34,19 @@ A `blocker` or `warning` that holds, and that neither the plan nor `## Challenge
 is an escape (no `## Challenge`: skip this). Propose one lesson for it at the PR stop, two
 at most, in the format from /bgw-review-flow phase 5. It is written to ~/.claude/bgw/lessons.md only on my yes.
 
-## Full gate (`small` task in /bgw-task-flow only)
+## Full gate (/bgw-task-flow only, when a step was verified as `small`)
 
-Its steps ran only the type check and the unit tests. Once the review's fixes are in, run
-everything else before E2E: the repo's gate (`pnpm check`, or format, lint, types and unit)
-and the integration tests. Log one line under `## E2E log`:
-`Gate: <result> on <HEAD> <tree id>`.
-- Red because of the change: back to the fix loop, then the gate runs again.
+Those steps ran only the type check and the unit tests. Once the review's fixes are in, run
+the whole gate before E2E: the repo's own (`pnpm check`, or format, lint, types and unit)
+and every other test except E2E, integration included. Log one line under `## E2E log`:
+`Gate: <result> on <HEAD> <tree id>`. A part the repo does not have: log it as `none` and
+run the rest.
+- Red because of the change: back to the fix loop. The review sub-agent checks that fix
+  only, then the gate runs again.
 - Red only in areas the change did not touch: as for E2E below.
-- Code changes after the gate, for example a fix for a red E2E: run it again before the PR.
-- Cannot run: log "Gate not run" and why. The PR is not called ready.
+- Code changes after the gate, for example a fix for a red E2E: run it again, before E2E
+  runs again.
+- Cannot run (environment, access): log "Gate not run" and why. The PR is not called ready.
 
 ## E2E and specs
 
@@ -64,6 +67,7 @@ and the integration tests. Log one line under `## E2E log`:
 - Run every spec in ~/.claude/analyses/<repo>/specs/<task>/ again. One fails:
   name the step whose text broke it. Fix the text, or, if that step meant the
   change, update the spec and say so. No specs: skip this.
-- Right before the PR is opened, compare the logged tree id with the current one:
-  `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E and the
-  specs again, and log a new line; the summary stays. Empty: no new run.
+- Right before the PR is opened, compare the tree id of the last E2E line with the current
+  one: `git diff --stat <logged> <current> -- . ':!docs'`. Not empty: run E2E and the
+  specs again, and log a new line; the summary stays. Empty: no new run. A `Gate:` line
+  is compared the same way, and a stale gate runs before E2E.
