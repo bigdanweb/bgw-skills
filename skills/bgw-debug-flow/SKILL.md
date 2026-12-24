@@ -109,7 +109,7 @@ A step shows the plan is wrong (a fact it rests on does not hold, or the step
 cannot be done as written): stop. Revise `## Plan` and say what changed and why.
 A plan that was challenged gets a fresh 2b round on what changed before the next step.
 
-If the bug is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
+If the bug is user-facing, /bgw-qa-walk runs once, before the PR (phase 5).
 
 ## 5. Summarize (once)
 

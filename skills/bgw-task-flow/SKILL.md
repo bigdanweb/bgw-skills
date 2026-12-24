@@ -193,7 +193,7 @@ the message. Never push here.
 A step that needed a UX brief: run the screenshot loop from the design system's
 `ghiduri/aplicatii.md`, V3 and V4, against the brief and the option I picked. Put the final
 screenshots in the report. It does not replace /bgw-qa-walk.
-If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
+If the change is user-facing, /bgw-qa-walk runs once, before the PR (phase 5).
 
 ### Replay a miss (skill changes only)
 

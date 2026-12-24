@@ -45,7 +45,7 @@ CARDS = [
         "columns": [
             ("Few stops", ["Always before the PR.", "Earlier only for a", "decision of yours."]),
             ("Small steps", ["Each step names its", "tests and its doc", "impact up front."]),
-            ("Hands off to QA", ["User-facing change?", "It tells you to run", "/bgw-qa-walk."]),
+            ("Ends with QA", ["User-facing change?", "/bgw-qa-walk runs", "once, before the PR."]),
         ],
         "command": "/bgw-task-flow <ticket> <what to build>",
     },

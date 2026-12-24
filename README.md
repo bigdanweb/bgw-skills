@@ -25,11 +25,10 @@ test conventions), those rules win and the skill adds only its process.
 
 ```
 0. /bgw-verify-setup              once per repo
-1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → E2E
+1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → E2E → QA walk
    or /bgw-debug-flow <symptom>   a bug whose cause is unknown
-2. /bgw-qa-walk                   only if the change is user-facing
-3. open the PR
-4. /bgw-review-flow               optional, for a large or risky change
+2. open the PR
+3. /bgw-review-flow               optional, for a large or risky change
 ```
 
 - Start a ticket with `bgw-task-flow`, not with `bgw-analysis-flow`. Task-flow runs
@@ -38,7 +37,7 @@ test conventions), those rules win and the skill adds only its process.
 - Without a verify profile, every step that changes an endpoint ends "not verified
   live". Step 0 fixes that once.
 - Step 1 ends with a code review by a fresh sub-agent, so the author does not grade its
-  own work. Step 4 adds the ticket check, other reviewers' comments and a blind pass.
+  own work. Step 3 adds the ticket check, other reviewers' comments and a blind pass.
 
 **Someone else's PR:** `/bgw-review-flow <PR>`. It runs `bgw-pr-brief` (sections 1
 to 3) itself, so do not run the brief first. Use `/bgw-pr-brief <PR>` alone when you
@@ -115,7 +114,7 @@ for step by step to get a stop after research and after the challenge. It takes 
    applies the findings itself and asks only about the ones that are your decision.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
 4. Verify, per step: run the suite (never E2E here), review the diff, say what was
-   and was not verified. Points you to `bgw-qa-walk` when the change is user-facing.
+   and was not verified. A user-facing change gets one `bgw-qa-walk` before the PR.
    Each condition the step adds is broken once: removed, its tests run, one must
    fail, then reverted and checked with `scripts/tree-id.sh`. Each result names
    `HEAD` and the tree id it ran on; a result on an older tree id is run again.

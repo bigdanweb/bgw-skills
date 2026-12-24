@@ -42,7 +42,8 @@
     (`propriu`). A client repo (under `-- CLIENTS --`, or I say so) is always `propriu`: add the line if it is
     missing, and say so. Never switch a repo from `casa` to `propriu` unasked.
   - House-style rules are recommendations. Bring your own ideas, and say in one line what you left out and
-    what the screen gains. A fixed rule bends only with a written exception and my yes.
+    what the screen gains. The fixed rules, and the values in the design system's `DESIGN.md` (colours, fonts,
+    radii, spacing), change only with a written exception and my yes.
   - Stop for me when there are variants to pick, not for the brief.
   - Look at every visible change in a screenshot before you call it done. Cannot run the app: say "not looked at".
   - A design skill (impeccable, design-taste-frontend) disagrees with the fixed rules or the repo's `DESIGN.md`:
