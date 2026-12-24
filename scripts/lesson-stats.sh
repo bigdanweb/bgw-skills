@@ -24,9 +24,9 @@ limit=30
 # minutes on Windows.
 find "$dir" -name '*.md' -type f -printf '%T@ %p\n' | sort -n | cut -d' ' -f2- |
   tr '\n' '\0' | xargs -0 -r grep -hF -- '- lesson (' |
-  awk -v limit="$limit" -v lessons="$lessons" '
+  LESSONS=$lessons awk -v limit="$limit" '
     BEGIN {
-      while ((getline line < lessons) > 0) {
+      while ((getline line < ENVIRON["LESSONS"]) > 0) {
         sub(/\r$/, "", line)
         if (substr(line, 1, 2) != "- ") continue
         n++

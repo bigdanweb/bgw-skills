@@ -25,12 +25,11 @@ test conventions), those rules win and the skill adds only its process.
 
 ```
 0. /bgw-verify-setup              once per repo
-1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → E2E
+1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → E2E
    or /bgw-debug-flow <symptom>   a bug whose cause is unknown
 2. /bgw-qa-walk                   only if the change is user-facing
-3. /bgw-review-flow               on the branch, before opening the PR
-4. open the PR
-5. /bgw-review-flow               again, after the fixes (re-review)
+3. open the PR
+4. /bgw-review-flow               optional, for a large or risky change
 ```
 
 - Start a ticket with `bgw-task-flow`, not with `bgw-analysis-flow`. Task-flow runs
@@ -38,8 +37,8 @@ test conventions), those rules win and the skill adds only its process.
   not start task-flow. Running it first means the analysis is done twice.
 - Without a verify profile, every step that changes an endpoint ends "not verified
   live". Step 0 fixes that once.
-- Step 3 runs in a fresh sub-agent, so the author does not grade its own work. On
-  your own code it also finds escapes and proposes lessons for `lessons.md`.
+- Step 1 ends with a code review by a fresh sub-agent, so the author does not grade its
+  own work. Step 4 adds the ticket check, other reviewers' comments and a blind pass.
 
 **Someone else's PR:** `/bgw-review-flow <PR>`. It runs `bgw-pr-brief` (sections 1
 to 3) itself, so do not run the brief first. Use `/bgw-pr-brief <PR>` alone when you
@@ -55,7 +54,8 @@ brief starts its own `/bgw-task-flow`.
 ![bgw-analysis-flow](assets/bgw-analysis-flow.svg)
 
 Understands a problem completely before anything is planned or changed. It works
-in rounds and stops after each one, except round 1 when `bgw-review-flow` calls it.
+in rounds. Run on its own, it stops after each one; called by another flow, that flow
+decides.
 
 - It picks a size first: `small` (one area, no schema, contract or process change)
   or `full`. Round 1 covers seven lenses: code, data and contracts, business logic,

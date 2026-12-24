@@ -21,11 +21,12 @@ Always before the PR is opened. Before that, only for a decision that is mine:
 - What personal data is stored, shown, or sent, and to whom.
 - A finding that changes what I asked for, or its scope.
 - A question only I can answer, when the answer changes the plan.
+- A claim the plan rests on that you cannot get to `verified` or `told`.
 
 Not sure whether it is mine: it is. Ask everything in one batch, each with your recommendation.
-Everything else: take your own recommendation, write it in the analysis file under
-`## Decisions` with the reason, and go on. A phase that ends without a decision of mine
-gets a short progress message, no question.
+Everything else: take your own recommendation and go on. A choice I would want to know
+about goes in the analysis file under `## Decisions`, with the reason. A phase that
+ends without a decision of mine gets a short progress message, no question.
 
 The 3-4 loop also stops when a check stays red, a step cannot be verified, or a step
 shows the plan is wrong (phase 3).
@@ -103,24 +104,20 @@ It looks for:
   which do not exist yet. The script runs after the PR is opened (phase 5).
 - Steps that cannot be verified on their own.
 
-Evidence bar. No new code exists yet, so nothing new can be run.
-A `blocker` names what goes wrong if the plan is built as written: wrong behaviour, lost
-data, a security hole, a failed deploy, a broken repo rule, or a step that cannot work.
-A finding only about the plan's form (a table row with no test, a missing doc in a list,
-a label, a missing table) is a `warning`.
+Evidence bar. No new code exists yet, so nothing new can be run. A `blocker` names what
+goes wrong if the plan is built as written. A finding only about the plan's form (a
+missing table, a row with no test, a doc left out of a list) is always a `warning`.
 - `blocker`: a contradiction with both sides cited (file:line, plan row,
   analysis claim, or a lesson by tag and source); a probe on the existing
   system that disproves an assumption the plan rests on; a silent
   behaviour the plan describes, in the table or outside it, with no stated
   reason; or a plan that gives the answer a lesson warns against, with no
-  stated reason. A reason that only
-  restates the silence is no reason.
+  stated reason. A reason that only restates the silence is no reason.
 - `warning`: a failure path missing from the table, with the source that
   shows the path exists; or a step that cannot be verified on its own,
   with the reason.
 - `assumed`: never a finding. It becomes a question for me.
-A finding that fits more than one case takes the higher severity, unless it is only
-about the plan's form.
+A finding that fits more than one case takes the higher severity.
 
 It writes its findings to the analysis file as `## Challenge`, numbered
 C1, C2... in round 1 and R1, R2... in round 2, with the
@@ -134,8 +131,8 @@ forms, `<source>` being the lesson's parenthesis:
 /bgw-review-flow counts these lines to find lessons that stopped catching anything.
 The main session then revises `## Plan`: every `blocker`, and every `warning` whose
 fix stays in the task's scope. It notes, per change, the id of the finding that caused
-it. A silent-behaviour blocker is fixed by making the path loud, never by adding a
-reason. A finding it rejects stays in `## Challenge` with the reason.
+it. A silent-behaviour blocker is fixed by making the path loud; a path that is
+right to stay silent goes in `## Decisions` with the reason. A finding it rejects stays in `## Challenge` with the reason.
 
 A finding whose fix is a decision of mine stops here (see "When to stop"): one line per
 finding, with your recommendation. The rest is applied without asking. No such finding,
@@ -231,7 +228,8 @@ Concise throughout. No detail unless asked.
 
 ### Opening the PR
 
-The PR stop says, short: what changed, the choices made without me (`## Decisions`), what
+The PR stop says, short: what changed, the choices made without me (`## Decisions`), each
+challenge `blocker` you rejected and why, what
 the code review found and what is still open, what was not verified, and any proposed lesson.
 On my yes at the PR stop: push the branch and open the PR in one go. No separate asks for
 push and PR.
