@@ -25,7 +25,7 @@ test conventions), those rules win and the skill adds only its process.
 
 ```
 0. /bgw-verify-setup              once per repo
-1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → E2E → QA walk
+1. /bgw-task-flow <ticket>        analysis → plan → challenge → implement → verify → code review → full gate (`small`) → E2E → QA walk
    or /bgw-debug-flow <symptom>   a bug whose cause is unknown
 2. open the PR
 3. /bgw-review-flow               optional, for a large or risky change
@@ -100,7 +100,8 @@ for step by step to get a stop after research and after the challenge. It takes 
    brief's drift check and re-analyses only what moved, as a `small` task by default.
 2. Plan: written into the analysis file as `## Plan`. Technical and business view,
    a dependencies-and-failure table (one row per external input and case, each
-   marked loud or silent), then small steps that can each be verified.
+   marked loud or silent), then small steps that can each be verified, at most three
+   for a `small` task unless the plan gives a reason.
 
    **2b. Challenge:** a fresh sub-agent, without the chat, attacks the plan using the
    analysis, the repo's rules, and `~/.claude/bgw/lessons.md`. A `blocker` is a
@@ -114,7 +115,9 @@ for step by step to get a stop after research and after the challenge. It takes 
    applies the findings itself and asks only about the ones that are your decision.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
 4. Verify, per step: run the suite (never E2E here), review the diff, say what was
-   and was not verified. A user-facing change gets one `bgw-qa-walk` before the PR.
+   and was not verified. A `small` task runs only the type check and the unit tests per
+   step (integration too when a query changes), and the full gate once, before E2E.
+   A user-facing change gets one `bgw-qa-walk` before the PR.
    Each condition the step adds is broken once: removed, its tests run, one must
    fail, then reverted and checked with `scripts/tree-id.sh`. Each result names
    `HEAD` and the tree id it ran on; a result on an older tree id is run again.

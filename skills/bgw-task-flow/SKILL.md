@@ -51,6 +51,8 @@ Write the plan into that same file as `## Plan`. The chat is not the plan.
 
 Identify happy paths, edge cases, and adjacent areas that will be affected.
 Break the work into small steps that can each be verified on their own.
+A `small` task: at most three steps. Join steps that touch the same files. A fourth
+needs its reason in the plan.
 A step that changes how something looks: the plan shows its options (a sketch, or a
 screenshot of a page already running, with the change marked) and its done check: what
 must look how, at which width. I pick at the 2b stop.
@@ -160,6 +162,9 @@ A design change gets a fresh 2b round on what changed before the next step.
 
 Run the test suite: everything except E2E. E2E does not run here; it runs once,
 before the PR, in phase 5.
+A `small` task runs less per step: the type check and the whole unit suite, plus the
+integration tests when the step changes a query or one of those tests. The full gate
+runs once, before the PR (phase 5). A repo without a unit suite: run the suite it has.
 Tests the suite does not run (E2E, Postman): grep them for every field and
 response value the change touches.
 Break each condition the step adds once: read
