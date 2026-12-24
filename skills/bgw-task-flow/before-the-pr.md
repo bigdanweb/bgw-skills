@@ -40,7 +40,8 @@ at most, in the format from /bgw-review-flow phase 5. It is written to ~/.claude
   docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that, and run
   what its facts file names instead. Log that run the same way.
 - User-facing change: run /bgw-qa-walk once, on the final code. It cannot run: say why at
-  the PR stop. Never skip it silently.
+  the PR stop. Never skip it silently. A path fails because of the change: back to the fix
+  loop, then E2E and the failed paths run again.
 - Red in an area the change touched: back to the fix loop with a fix step. The review
   sub-agent checks that fix only, then E2E runs again. The summary is written once,
   after a green run.
