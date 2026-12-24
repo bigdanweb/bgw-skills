@@ -11,13 +11,30 @@ Phase 5 runs at the end, over the final diff. A red E2E in the touched area
 sends the task back to phases 3 and 4; the summary is still written once.
 The size is the one /bgw-analysis-flow picked: `small` or `full`.
 
-Wait for my confirmation after phase 1, at the 2b checkpoint, and before the PR is opened.
-The steps of the 3-4 loop run on without a stop, unless a check stays red, a step
-cannot be verified, or a step shows the plan is wrong (phase 3).
+## When to stop
+
+Always before the PR is opened. Before that, only for a decision that is mine:
+- A product or business rule the ticket does not settle: what a user sees, can do, or pays.
+- A UX brief, or a visual option to pick (phase 2).
+- Money, a new external service, or a new dependency.
+- Anything irreversible, or on staging or production.
+- What personal data is stored, shown, or sent, and to whom.
+- A finding that changes what I asked for, or its scope.
+- A question only I can answer, when the answer changes the plan.
+
+Not sure whether it is mine: it is. Ask everything in one batch, each with your recommendation.
+Everything else: take your own recommendation, write it in the analysis file under
+`## Decisions` with the reason, and go on. A phase that ends without a decision of mine
+gets a short progress message, no question.
+
+The 3-4 loop also stops when a check stays red, a step cannot be verified, or a step
+shows the plan is wrong (phase 3).
+I ask for step by step: stop after phase 1 and after 2b as well.
 
 ## 1. Research
 
-Run /bgw-analysis-flow. Its rounds and checkpoints are this phase.
+Run /bgw-analysis-flow. Its rounds are this phase; "When to stop" decides which of its
+checkpoints stop.
 The phase ends when its verdict is complete, or I accept what is missing.
 
 Started from a /bgw-improve-flow brief: run its drift check first, and copy the
@@ -35,13 +52,13 @@ Identify happy paths, edge cases, and adjacent areas that will be affected.
 Break the work into small steps that can each be verified on their own.
 A step that changes how something looks: the plan shows its options (a sketch, or a
 screenshot of a page already running, with the change marked) and its done check: what
-must look how, at which width. I pick at the 2b checkpoint.
+must look how, at which width. I pick at the 2b stop.
 How many options, how they must differ and how I compare them: the design system's
 `ghiduri/aplicatii.md`, chapter 0, "Alegi din variante". A pattern the app already has gets none.
 The pick, and why the others fell, goes in the repo's `DESIGN.md`.
 A step that adds an app screen or section, or changes its main action or what is seen first:
 the plan also holds the brief from the design system's `ghiduri/aplicatii.md`, chapter 0,
-above the visual options. I approve both at the 2b checkpoint. The repo's `Stil:` line (`REGULI-FIXE.md` in the
+above the visual options. I approve both at the 2b stop. The repo's `Stil:` line (`REGULI-FIXE.md` in the
 design system) decides where the options start: the house style, or directions of the app's own.
 Each step names its tests, its doc impact, and the table rows it implements.
 Every table row is named by at least one step, and gets a test or a check.
@@ -86,19 +103,24 @@ It looks for:
   which do not exist yet. The script runs after the PR is opened (phase 5).
 - Steps that cannot be verified on their own.
 
-Evidence bar. No new code exists yet, so nothing new can be run:
+Evidence bar. No new code exists yet, so nothing new can be run.
+A `blocker` names what goes wrong if the plan is built as written: wrong behaviour, lost
+data, a security hole, a failed deploy, a broken repo rule, or a step that cannot work.
+A finding only about the plan's form (a table row with no test, a missing doc in a list,
+a label, a missing table) is a `warning`.
 - `blocker`: a contradiction with both sides cited (file:line, plan row,
   analysis claim, or a lesson by tag and source); a probe on the existing
   system that disproves an assumption the plan rests on; a silent
   behaviour the plan describes, in the table or outside it, with no stated
-  reason; a plan without the dependencies table; or a plan that gives the
-  answer a lesson warns against, with no stated reason. A reason that only
+  reason; or a plan that gives the answer a lesson warns against, with no
+  stated reason. A reason that only
   restates the silence is no reason.
 - `warning`: a failure path missing from the table, with the source that
   shows the path exists; or a step that cannot be verified on its own,
   with the reason.
 - `assumed`: never a finding. It becomes a question for me.
-A finding that fits more than one case takes the higher severity.
+A finding that fits more than one case takes the higher severity, unless it is only
+about the plan's form.
 
 It writes its findings to the analysis file as `## Challenge`, numbered
 C1, C2... in round 1 and R1, R2... in round 2, with the
@@ -110,20 +132,21 @@ forms, `<source>` being the lesson's parenthesis:
     - lesson (<source>): not asked - <why>
 
 /bgw-review-flow counts these lines to find lessons that stopped catching anything.
-Checkpoint: I cut, adjust, or accept. List each `blocker` on its own line with your
-recommendation. A one-word answer ("all", "da, toate") covers warnings only: for
-blockers, ask once more with the list, then take the answer. The main session then
-revises `## Plan` and notes, per change, the id of the finding that caused it.
+The main session then revises `## Plan`: every `blocker`, and every `warning` whose
+fix stays in the task's scope. It notes, per change, the id of the finding that caused
+it. A silent-behaviour blocker is fixed by making the path loud, never by adding a
+reason. A finding it rejects stays in `## Challenge` with the reason.
 
-Round 2 only if the revision changed the design: a new decision, not wording
-or docs. For a `small` task, only if that change came from a `blocker`.
+A finding whose fix is a decision of mine stops here (see "When to stop"): one line per
+finding, with your recommendation. The rest is applied without asking. No such finding,
+no UX brief and no visual option: say in a few lines what the plan does and what the
+challenge changed, and go on to phase 3.
+
+Round 2 only for a `full` task, and only if the revision changed the design: a new
+decision, not wording or docs. A `small` task has no round 2; the code review before the
+PR covers it.
 A new fresh sub-agent gets the same brief and attacks only what
 changed in the plan. No round 3, except for a plan change found in phase 3.
-
-When I said to run phases without stopping: apply every `blocker` to the plan,
-citing its id. A silent-behaviour blocker is applied by making the path loud,
-never by adding a reason. Warnings and questions stay in `## Challenge` and
-go into the final summary. Do not wait.
 
 ## 3. Implement (per step)
 
@@ -202,12 +225,14 @@ Aim it at both a future developer and a future Claude session with no context:
   never for a `small` task.
 - Adjacent items, one line each, grouped: good-to-know / should-change /
   must-change. Things you noticed but correctly did not fix.
-- Open challenge items: warnings and questions from `## Challenge` still open.
+- Open items: warnings and questions from `## Challenge` and `## Code review` still open.
 
 Concise throughout. No detail unless asked.
 
 ### Opening the PR
 
+The PR stop says, short: what changed, the choices made without me (`## Decisions`), what
+the code review found and what is still open, what was not verified, and any proposed lesson.
 On my yes at the PR stop: push the branch and open the PR in one go. No separate asks for
 push and PR.
 

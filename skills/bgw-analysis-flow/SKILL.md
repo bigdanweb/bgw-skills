@@ -6,11 +6,15 @@ description: Deep analysis of a problem before implementing or debugging - code,
 # Analysis flow
 
 Understand the problem completely before anything is planned or changed.
-Runs in rounds. Stop and wait for confirmation after every round.
+Runs in rounds. Run on its own, it stops and waits for confirmation after every round.
+When /bgw-task-flow calls it, a round stops only for a decision that is mine, as that
+flow's "When to stop" defines it. No such decision: take the open branches a decision
+claim depends on, and end when the verdict is complete. What would have waited for my
+yes (the facts file draft, a NONE file) waits for the next stop.
 When /bgw-review-flow calls it, it uses the review's size, and round 1 ends
 without a stop: the review's checkpoint carries it.
 When /bgw-debug-flow calls it, round 1 ends without a stop, and its one
-observation is the first run of the repro loop: phase 1's checkpoint carries it.
+observation is the first run of the repro loop: phase 1's output carries it.
 When /bgw-task-flow starts from an improve brief, it uses the size task-flow gives.
 No plan, no fix, no implementation here. Those belong to the flow that called this.
 
@@ -93,7 +97,8 @@ not change.
 
 ## Later rounds
 
-Only the branches I pick at the checkpoint. One level deeper per branch.
+Only the branches I pick at the checkpoint, or, when the round did not stop, the ones a
+decision claim depends on. One level deeper per branch.
 Same labels, same file. Do not repeat the lenses that were settled.
 
 ## What it may do
@@ -125,7 +130,7 @@ In chat, short:
 - Open branches: the level each needs and what it would settle. Recommend which to take.
 - Temporary changes: all removed, `git status` matches the start.
 
-Then stop.
+Then stop, or go on as the top of this skill says.
 
 ## Done
 

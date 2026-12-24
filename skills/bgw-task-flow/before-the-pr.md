@@ -4,6 +4,38 @@ Read by /bgw-task-flow and /bgw-debug-flow at the start of phase 5. Runs on the
 final code, before the summary is written. The fix loop is /bgw-task-flow
 phases 3 and 4, or /bgw-debug-flow phase 4.
 
+## Code review
+
+First, so its fixes land before E2E. The author does not grade its own code: a fresh
+sub-agent reviews the final diff, for `small` and `full` alike.
+Skip it, and say so, when the diff only touches docs that no program or agent follows, or
+when /bgw-review-flow already ran on this tree id.
+
+Its brief is its only context, not the chat:
+- The diff: `git diff <base>...HEAD`, and the repo path.
+- The goal: the analysis file, its Problem and `## Plan`.
+- The repo's rules: CLAUDE.md, docs, comments that state a rule.
+- `<this skill's folder>/../bgw-review-flow/SKILL.md`, section 3 only: the criteria, the
+  evidence bar and the probe rules. Not its lessons (2b asked them), diff gate, spec
+  check, blind pass, escapes or checkpoint.
+
+It never edits the code. It returns findings (B1, W1, N1), and one line on what it
+checked and found fine. The main session writes them to the analysis file as
+`## Code review (<HEAD>)`, and checks each one on the code before it counts.
+- A `blocker` or `warning` that holds: fix it through the fix loop.
+- Its fix is a decision of mine ("When to stop" in /bgw-task-flow): stop and ask.
+- A `nit`: fix it when it is one line in code the change already touches. Else list it.
+- One that does not hold: keep it, with the reason.
+Then the same sub-agent checks the fixes only, through `SendMessage`. No further round:
+what is still open goes to the PR stop.
+The sub-agent cannot run: "code review not run" and why, at the PR stop.
+
+A `blocker` or `warning` that holds, and that neither the plan nor `## Challenge` foresaw,
+is an escape: propose one lesson for it at the PR stop, two at most, in the format from
+/bgw-review-flow phase 5. It is written to ~/.claude/bgw/lessons.md only on my yes.
+
+## E2E and specs
+
 - Run E2E once. Log one line in the analysis file under `## E2E log`, never in
   docs/: `E2E: <result> on <HEAD> <tree id>`. The repo has no E2E: log that, and run
   what its facts file names instead, or tell me to run it if it is /bgw-qa-walk.

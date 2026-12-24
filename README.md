@@ -90,10 +90,12 @@ in rounds and stops after each one, except round 1 when `bgw-review-flow` calls 
 
 ![bgw-task-flow](assets/bgw-task-flow.svg)
 
-Research, plan, challenge, implement, verify, summarise. Stops for confirmation
-after research, at the challenge checkpoint, and before the PR. The steps in between
-run on, unless a check stays red, a step cannot be verified, or the plan turns out
-wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
+Research, plan, challenge, implement, verify, review, summarise. Always stops before
+the PR. Before that it stops only for a decision that is yours: a product rule, a
+design pick, money or a new service, anything irreversible, a change of scope. Other
+choices are made on its own recommendation and listed at the PR stop. It also stops
+when a check stays red, a step cannot be verified, or the plan turns out wrong. Ask
+for step by step to get a stop after research and after the challenge. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
 
 1. Research: runs `bgw-analysis-flow`. Started from an improve brief, it runs the
    brief's drift check and re-analyses only what moved, as a `small` task by default.
@@ -104,13 +106,13 @@ wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
    **2b. Challenge:** a fresh sub-agent, without the chat, attacks the plan using the
    analysis, the repo's rules, and `~/.claude/bgw/lessons.md`. A `blocker` is a
    contradiction with both sides cited, a probe on the existing system, a silent
-   behaviour with no stated reason, a missing dependencies table, or the answer a
-   lesson warns against. A lesson enforced by a script is still asked here; its
-   script runs once the PR is open. At most two rounds; the second only if the
-   design changed, and for a `small` task only if a blocker changed it. A plan
+   behaviour with no stated reason, or the answer a lesson warns against, and it names
+   what goes wrong. A finding only about the plan's form is a `warning`. A lesson enforced by a script is still asked here; its
+   script runs once the PR is open. At most two rounds; the second only for
+   a `full` task whose design changed. A plan
    found wrong during implementation is revised and, if its design changed,
-   challenged again on what changed. Run without stops,
-   it applies blockers itself and leaves the rest for the summary.
+   challenged again on what changed. It
+   applies the findings itself and asks only about the ones that are your decision.
 3. Implement, per step: smallest diff, tests written with the change, docs updated.
 4. Verify, per step: run the suite (never E2E here), review the diff, say what was
    and was not verified. Points you to `bgw-qa-walk` when the change is user-facing.
@@ -120,7 +122,9 @@ wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
    A step that changes an endpoint is also driven live through the repo's verify
    profile, then cleaned up; without a working profile it is "not verified live".
    It commits each verified step, with the step's title, and never pushes.
-5. Summarise: starts with "Before the PR": E2E once on the final code, logged in
+5. Summarise: starts with "Before the PR": a fresh sub-agent reviews the final diff
+   with `bgw-review-flow`'s criteria, its findings are checked and fixed, and a problem
+   the plan missed becomes a proposed lesson. Then E2E once on the final code, logged in
    the analysis file with `HEAD` and the tree id, and every saved spec run again.
    A red E2E in the touched area sends the task back to phases 3 and 4. E2E runs
    again before the PR only if code (not docs) changed since the logged run.
@@ -140,8 +144,9 @@ wrong. It takes the size (`small` or `full`) that `bgw-analysis-flow` picked.
 ![bgw-debug-flow](assets/bgw-debug-flow.svg)
 
 Reproduce, hypothesise, prove the cause, fix with a regression test, summarise.
-No fix before the cause is proven. Stops for confirmation after the repro, after the
-cause is proven, and before the PR; the fix steps run on, as in `bgw-task-flow`.
+No fix before the cause is proven. Always stops before the PR, and when the bug cannot
+be reproduced or its cause cannot be proven. Otherwise it stops only for a decision
+that is yours, as in `bgw-task-flow`.
 
 1. Reproduce: runs `bgw-analysis-flow`, then builds a loop that shows the bug on
    demand; the analysis's one observation is the loop's first run. Stops if it cannot reproduce, instead of guessing. For an endpoint bug
@@ -158,7 +163,7 @@ cause is proven, and before the PR; the fix steps run on, as in `bgw-task-flow`.
    loop runs again on the same surface and must go from fail to pass. Each
    condition the fix adds is broken once, as in `bgw-task-flow`. Each result names
    `HEAD` and the tree id it ran on. Each verified step is committed, never pushed.
-5. Summarise: starts with "Before the PR", as in `bgw-task-flow`: E2E once on the
+5. Summarise: starts with "Before the PR", as in `bgw-task-flow`: the code review, then E2E once on the
    final code, logged with `HEAD` and the tree id; the suite in phase 4 never runs
    E2E. Then `## Summary` in the analysis file only. Symptom, cause, fix, why it was
    missed, and a diagram of the failing path only when it branches or has more than
@@ -204,7 +209,7 @@ phase 3.
 
 2b and review-flow phase 3 write one line per lesson per round: `- lesson (<source>): ` followed
 by a finding id, `does not apply`, or `not asked`. [`scripts/lesson-stats.sh`](scripts/lesson-stats.sh)
-counts those lines; a lesson asked 10 times since its last finding is marked `DELETE?`,
+counts those lines; a lesson asked 30 times since its last finding is marked `DELETE?`,
 and `bgw-review-flow` proposes deleting it at the checkpoint. Only a finding id (B1, W2,
 N3, C4, R5) counts as a hit; any other status, such as `Q1`, counts as asked.
 
