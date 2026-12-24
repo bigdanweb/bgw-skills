@@ -63,7 +63,7 @@ module.exports = { isHeavy, parts, rewrite };
 if (require.main === module) {
   try {
     const { tool_name: tool, tool_input: input } = JSON.parse(fs.readFileSync(0, 'utf8'));
-    if (tool === 'Bash' && !input.command.includes('heavy-queue.sh') && isHeavy(input.command)) {
+    if (tool === 'Bash' && !input.command.startsWith('HEAVY_WAIT=') && isHeavy(input.command)) {
       const script = `${__dirname.replace(/\\/g, '/')}/heavy-queue.sh`;
       // No permissionDecision: the changed command still goes through the normal permission checks.
       const hookSpecificOutput = { hookEventName: 'PreToolUse', updatedInput: rewrite(input, script) };

@@ -77,6 +77,7 @@ test('the hook changes heavy commands only, and only once', () => {
   assert.equal(run('ls'), '');
   assert.equal(run('pnpm test', 'PowerShell'), '');
   assert.equal(run(updatedInput.command), '');
+  assert.notEqual(run('cat heavy-queue.sh; pnpm test'), '');
 });
 test('the hook lets the command through when its input is broken', () => {
   const result = hook('not json');
