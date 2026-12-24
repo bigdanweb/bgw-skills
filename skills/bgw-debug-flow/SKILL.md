@@ -96,7 +96,7 @@ is an E2E test runs again in phase 5 instead. A live loop follows the phase 1
 rules, Cleanup included.
 Break each condition the fix adds once: read
 `<this skill's folder>/../bgw-task-flow/break-a-condition.md` and follow it.
-Unrelated failures: report and stop.
+Unrelated failures: don't fix them. Go on, and list them at the PR stop.
 Remove the temporary logging from phase 2.
 End with an explicit line on what you verified and what you could not.
 Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.

@@ -45,7 +45,9 @@ at most, in the format from /bgw-review-flow phase 5. It is written to ~/.claude
 - Red in an area the change touched: back to the fix loop with a fix step. The review
   sub-agent checks that fix only, then E2E runs again. The summary is written once,
   after a green run.
-- Red only in areas the change did not touch: report and stop.
+- Red only in areas the change did not touch: check on the base branch that it was red
+  before. It was: don't fix it, go on, and list it at the PR stop. It was not: the change
+  caused it, back to the fix loop.
 - Cannot run (environment, access): log "E2E not run" and why. The PR is not
   called ready.
 - Run every spec in ~/.claude/analyses/<repo>/specs/<task>/ again. One fails:

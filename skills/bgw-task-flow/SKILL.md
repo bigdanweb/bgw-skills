@@ -182,7 +182,7 @@ Exit 2 or 127: say so. `=1` for the new wording, `=0` for the wording it replace
 Review your own diff for structure, security, scalability, dead code.
 Confirm the step matches what phase 2 said it would do, and that each table row
 the step names behaves as the table says.
-Unrelated failures: report and stop.
+Unrelated failures: don't fix them. Go on, and list them at the PR stop.
 End with an explicit line on what you verified and what you could not.
 Each result names the code it ran on: `git rev-parse --short HEAD` and the tree id.
 A result whose tree id is not the current one covers older code. Run it again
