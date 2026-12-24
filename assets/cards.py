@@ -45,7 +45,7 @@ CARDS = [
         "columns": [
             ("Few stops", ["Always before the PR.", "Earlier only for a", "decision of yours."]),
             ("Small steps", ["Each step names its", "tests and its doc", "impact up front."]),
-            ("Hands off to QA", ["User-facing change?", "It tells you to run", "/bgw-qa-walk."]),
+            ("Ends with QA", ["User-facing change?", "/bgw-qa-walk runs", "once, before the PR."]),
         ],
         "command": "/bgw-task-flow <ticket> <what to build>",
     },
@@ -131,7 +131,7 @@ CARDS = [
         "title": ["SEE IT.", "DON'T INFER IT."],
         "subtitle": "A browser walkthrough of a UI change.",
         "rows": [
-            ("Before", "you confirm", "URL · route · tenant · role", " · flags · seed data"),
+            ("Before", "asks if not local", "URL · route · tenant · role", " · flags · seed data"),
             ("Walk", "per path", "happy path first", " · then each edge case"),
             ("Capture", "per path", "final state + every failure", " · console · network"),
             ("Report", "## QA", "path | expected | observed | pass/fail", " · HEAD + tree id"),

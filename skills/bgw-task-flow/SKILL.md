@@ -15,7 +15,7 @@ The size is the one /bgw-analysis-flow picked: `small` or `full`.
 
 Always before the PR is opened. Before that, only for a decision that is mine:
 - A product or business rule the ticket does not settle: what a user sees, can do, or pays.
-- A UX brief, or a visual option to pick (phase 2).
+- A visual option to pick (phase 2).
 - Money, a new external service, or a new dependency.
 - Anything irreversible, or on staging or production.
 - What personal data is stored, shown, or sent, and to whom.
@@ -59,7 +59,8 @@ How many options, how they must differ and how I compare them: the design system
 The pick, and why the others fell, goes in the repo's `DESIGN.md`.
 A step that adds an app screen or section, or changes its main action or what is seen first:
 the plan also holds the brief from the design system's `ghiduri/aplicatii.md`, chapter 0,
-above the visual options. I approve both at the 2b stop. The repo's `Stil:` line (`REGULI-FIXE.md` in the
+above the visual options. With options, I get both at the 2b stop. Without, put the brief in the
+progress message and go on. The repo's `Stil:` line (`REGULI-FIXE.md` in the
 design system) decides where the options start: the house style, or directions of the app's own.
 Each step names its tests, its doc impact, and the table rows it implements.
 Every table row is named by at least one step, and gets a test or a check.
@@ -135,8 +136,8 @@ it. A silent-behaviour blocker is fixed by making the path loud; a path that is
 right to stay silent goes in `## Decisions` with the reason. A finding it rejects stays in `## Challenge` with the reason.
 
 A finding whose fix is a decision of mine stops here (see "When to stop"): one line per
-finding, with your recommendation. The rest is applied without asking. No such finding,
-no UX brief and no visual option: say in a few lines what the plan does and what the
+finding, with your recommendation. The rest is applied without asking. No such finding
+and no visual option: say in a few lines what the plan does and what the
 challenge changed, and go on to phase 3.
 
 Round 2 only for a `full` task, and only if the revision changed the design: a new
@@ -192,7 +193,7 @@ the message. Never push here.
 A step that needed a UX brief: run the screenshot loop from the design system's
 `ghiduri/aplicatii.md`, V3 and V4, against the brief and the option I picked. Put the final
 screenshots in the report. It does not replace /bgw-qa-walk.
-If the change is user-facing, tell me to run /bgw-qa-walk. Don't skip it silently.
+If the change is user-facing, /bgw-qa-walk runs once, before the PR (phase 5).
 
 ### Replay a miss (skill changes only)
 

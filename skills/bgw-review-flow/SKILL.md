@@ -101,8 +101,11 @@ Review the diff against these criteria, plus any area skills or plans the repo h
    `~/Desktop/WORK/-- TOOLS --/design-system/REGULI-FIXE.md` and the repo's `DESIGN.md`. Only when that file
    says `Stil: casa` or has no `Stil:` line, and the repo is not a client's: also `ghiduri/aplicatii.md`
    (work screens) or `ghiduri/marketing.md` (public pages), the design-system `DESIGN.md`, and `VOCE.md` for text.
-   Cite the rule (fix 13, R1, G4...). With `Stil: propriu`, a broken
-   house-style rule is not a finding. A deviation listed in DESIGN.md Exceptions is not a finding.
+   A finding is a broken fixed rule, a breach of the repo's `DESIGN.md`, or a value that differs from the
+   design system's without the repo's `DESIGN.md` saying so.
+   Cite the rule (fix 13, G4...). The other rules in `ghiduri/` and `VOCE.md` are recommendations: a
+   departure is not a finding. With `Stil: propriu`, no house-style rule or value is one.
+   A deviation listed in DESIGN.md Exceptions is not a finding.
    Guidelines file missing: say so at the checkpoint, and check `DESIGN.md` only.
    A broken rule in code the diff did not touch goes under "Out of scope".
 
